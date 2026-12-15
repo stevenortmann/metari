@@ -5,7 +5,7 @@ var RM = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').mat
 var clamp = function(x,a,b){ return Math.max(a, Math.min(b, x)); };
 var $ = function(s, r){ return (r||document).querySelector(s); };
 var $$ = function(s, r){ return [].slice.call((r||document).querySelectorAll(s)); };
-var C = { cust:'#3A9BE0', agent:'#18AE74', over:'#DB7F2A', ink:'#E5FFF5', muted:'#A9C4BB', dim:'#8AA39B', mint:'#2EFEA9' };
+var C = { cust:'#3CC8F0', agent:'#2EFEA9', over:'#F2C94C', ink:'#E5FFF5', muted:'#A1B6B7', dim:'#8AA39B', mint:'#2EFEA9' };
 var MONO = '"JetBrains Mono", ui-monospace, Menlo, monospace';
 var SANS = 'Inter, system-ui, sans-serif';
 
@@ -335,8 +335,8 @@ function initMesh(vC, vA){
       if(window.innerWidth < 900) return;
       var CONT = mod.FaceLandmarker.FACE_LANDMARKS_CONTOURS;
       var items = [
-        {v:vC, lm:lms[0], cv:vC.parentNode.querySelector('.mesh'), col:'rgba(58,155,224,0.85)'},
-        {v:vA, lm:lms[1], cv:vA.parentNode.querySelector('.mesh'), col:'rgba(24,174,116,0.85)'}
+        {v:vC, lm:lms[0], cv:vC.parentNode.querySelector('.mesh'), col:'rgba(60,200,240,0.85)'},
+        {v:vA, lm:lms[1], cv:vA.parentNode.querySelector('.mesh'), col:'rgba(46,254,169,0.85)'}
       ];
       var slow = 0, runs = 0, stopped = false;
       var draw = function(it, res){

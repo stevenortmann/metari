@@ -1,10 +1,10 @@
 /* Metari full-duplex homepage */
 :root{
-  --bg:#0A0F10;--panel:#10171A;--line:#22333A;--line-soft:rgba(34,51,58,.55);
-  --ink:#E5FFF5;--muted:#A9C4BB;--dim:#8AA39B;
-  --mint:#2EFEA9;--amber:#FFB36B;
-  /* chart marks (validated on #10171A) */
-  --d-cust:#3A9BE0;--d-agent:#18AE74;--d-over:#DB7F2A;
+  --bg:#0B1012;--panel:#0F191C;--line:#22333A;--line-soft:rgba(34,51,58,.55);
+  --ink:#E5FFF5;--muted:#A1B6B7;--dim:#8AA39B;
+  --mint:#2EFEA9;--amber:#F2C94C;--tool:#FFB17B;
+  /* chart marks: the Training & Evaluation Console palette (lanes are labeled, so color is not the only cue) */
+  --d-cust:#3CC8F0;--d-agent:#2EFEA9;--d-over:#F2C94C;
   --maxw:1240px;--ease:cubic-bezier(.22,1,.36,1);
   --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
   --r-media:14px;
@@ -108,7 +108,7 @@ h3{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .pl-body{display:grid;grid-template-columns:minmax(0,1fr) 292px;gap:12px;margin-top:12px}
 .lanes{min-width:0;background:rgba(10,15,16,.55);border-radius:10px;border:1px solid rgba(34,51,58,.7)}
 #waves{width:100%;height:100%;min-height:196px}
-.tools{border:1px solid rgba(219,127,42,.4);border-radius:10px;padding:10px 12px;background:rgba(219,127,42,.03);display:flex;flex-direction:column;height:384px}
+.tools{border:1px solid rgba(242,201,76,.4);border-radius:10px;padding:10px 12px;background:rgba(242,201,76,.03);display:flex;flex-direction:column;height:384px}
 .tools-h{display:flex;justify-content:space-between;align-items:center;font-size:12.5px;font-weight:600;color:var(--ink);margin-bottom:4px}
 .tools-h .mono{font-size:11px;font-weight:400;color:var(--dim)}
 .tool-list{list-style:none;flex:1;min-height:0;overflow:hidden}
@@ -190,7 +190,7 @@ h3{font-size:20px;line-height:1.3;font-weight:600;letter-spacing:-.01em}
 .ch-plot .ln{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .ch-plot .grid{stroke:#1d2c32;stroke-width:1}
 .ch-plot .base{stroke:#2f444c;stroke-width:1}
-.ch-plot .band{fill:rgba(219,127,42,.18);stroke:rgba(219,127,42,.55);stroke-width:1}
+.ch-plot .band{fill:rgba(242,201,76,.18);stroke:rgba(242,201,76,.55);stroke-width:1}
 .ch-plot .yt{font:400 10.5px var(--mono);fill:var(--dim)}
 .ch-plot .lab{font:500 12px Inter,system-ui,sans-serif;fill:var(--ink)}
 .ch-plot .ann{font:400 11px var(--mono);fill:var(--muted)}
@@ -301,7 +301,7 @@ table.files th .sw{width:8px;height:8px;border-radius:2px;margin-right:10px;vert
 .cform input:not([type=checkbox]),.cform select,.cform textarea{width:100%;font:16px/1.4 Inter,system-ui,sans-serif;color:var(--ink);background:rgba(16,23,26,.92);border:1px solid #2c434b;border-radius:10px;padding:12px 14px;outline:none;transition:border-color .2s}
 .cform select{appearance:none;-webkit-appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--muted) 50%),linear-gradient(135deg,var(--muted) 50%,transparent 50%);background-position:calc(100% - 20px) 55%,calc(100% - 14px) 55%;background-size:6px 6px;background-repeat:no-repeat;padding-right:36px}
 .cform select:invalid{color:var(--dim)}
-.cform option{color:#0A0F10}
+.cform option{color:#0B1012}
 .cform input:focus,.cform select:focus,.cform textarea:focus{border-color:var(--mint);box-shadow:0 0 0 3px rgba(46,254,169,.15)}
 .cform textarea{resize:vertical;min-height:92px}
 .cf-checks{border:0;display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center}
