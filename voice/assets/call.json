@@ -1,0 +1,706 @@
+[
+ {
+  "speaker": "Agent",
+  "start": 100,
+  "end": 1806,
+  "text": "Reservations, this is Maya.",
+  "words": [
+   {
+    "text": "Reservations,",
+    "start": 100,
+    "end": 1023
+   },
+   {
+    "text": "this",
+    "start": 1069,
+    "end": 1223
+   },
+   {
+    "text": "is",
+    "start": 1269,
+    "end": 1373
+   },
+   {
+    "text": "Maya.",
+    "start": 1419,
+    "end": 1806
+   }
+  ]
+ },
+ {
+  "speaker": "Guest",
+  "start": 2400,
+  "end": 2863,
+  "text": "Uh…",
+  "words": [
+   {
+    "text": "Uh…",
+    "start": 2400,
+    "end": 2863
+   }
+  ]
+ },
+ {
+  "speaker": "Guest",
+  "start": 3100,
+  "end": 6828,
+  "text": "I need to cancel my reservation. My flight got canceled.",
+  "words": [
+   {
+    "text": "I",
+    "start": 3100,
+    "end": 3217
+   },
+   {
+    "text": "need",
+    "start": 3263,
+    "end": 3417
+   },
+   {
+    "text": "to",
+    "start": 3438,
+    "end": 3517
+   },
+   {
+    "text": "cancel",
+    "start": 3563,
+    "end": 3967
+   },
+   {
+    "text": "my",
+    "start": 4013,
+    "end": 4167
+   },
+   {
+    "text": "reservation.",
+    "start": 4213,
+    "end": 5292
+   },
+   {
+    "text": "My",
+    "start": 5363,
+    "end": 5517
+   },
+   {
+    "text": "flight",
+    "start": 5613,
+    "end": 5917
+   },
+   {
+    "text": "got",
+    "start": 5963,
+    "end": 6167
+   },
+   {
+    "text": "canceled.",
+    "start": 6238,
+    "end": 6828
+   }
+  ]
+ },
+ {
+  "speaker": "Agent",
+  "start": 6950,
+  "end": 9407,
+  "text": "Oh, I’m sorry. What’s your confirmation number?",
+  "words": [
+   {
+    "text": "Oh,",
+    "start": 6950,
+    "end": 7262
+   },
+   {
+    "text": "I’m",
+    "start": 7308,
+    "end": 7462
+   },
+   {
+    "text": "sorry.",
+    "start": 7533,
+    "end": 8162
+   },
+   {
+    "text": "What’s",
+    "start": 8208,
+    "end": 8337
+   },
+   {
+    "text": "your",
+    "start": 8358,
+    "end": 8437
+   },
+   {
+    "text": "confirmation",
+    "start": 8483,
+    "end": 9012
+   },
+   {
+    "text": "number?",
+    "start": 9033,
+    "end": 9407
+   }
+  ]
+ },
+ {
+  "speaker": "Guest",
+  "start": 10000,
+  "end": 11678,
+  "text": "Eight, four, seven, three, nine.",
+  "words": [
+   {
+    "text": "Eight,",
+    "start": 10000,
+    "end": 10199
+   },
+   {
+    "text": "four,",
+    "start": 10244,
+    "end": 10499
+   },
+   {
+    "text": "seven,",
+    "start": 10544,
+    "end": 10899
+   },
+   {
+    "text": "three,",
+    "start": 10970,
+    "end": 11224
+   },
+   {
+    "text": "nine.",
+    "start": 11270,
+    "end": 11678
+   }
+  ]
+ },
+ {
+  "speaker": "Agent",
+  "start": 12850,
+  "end": 14389,
+  "text": "Thank you. Let me pull that up.",
+  "words": [
+   {
+    "text": "Thank",
+    "start": 12850,
+    "end": 13160
+   },
+   {
+    "text": "you.",
+    "start": 13206,
+    "end": 13460
+   },
+   {
+    "text": "Let",
+    "start": 13506,
+    "end": 13610
+   },
+   {
+    "text": "me",
+    "start": 13631,
+    "end": 13735
+   },
+   {
+    "text": "pull",
+    "start": 13756,
+    "end": 13910
+   },
+   {
+    "text": "that",
+    "start": 13931,
+    "end": 14085
+   },
+   {
+    "text": "up.",
+    "start": 14106,
+    "end": 14389
+   }
+  ]
+ },
+ {
+  "speaker": "Agent",
+  "start": 16496,
+  "end": 19360,
+  "text": "I see you have two rooms for tonight, a king and…",
+  "words": [
+   {
+    "text": "I",
+    "start": 16496,
+    "end": 16625
+   },
+   {
+    "text": "see",
+    "start": 16678,
+    "end": 16797
+   },
+   {
+    "text": "you",
+    "start": 16821,
+    "end": 16911
+   },
+   {
+    "text": "have",
+    "start": 16935,
+    "end": 17111
+   },
+   {
+    "text": "two",
+    "start": 17164,
+    "end": 17312
+   },
+   {
+    "text": "rooms",
+    "start": 17364,
+    "end": 17598
+   },
+   {
+    "text": "for",
+    "start": 17650,
+    "end": 17769
+   },
+   {
+    "text": "tonight,",
+    "start": 17822,
+    "end": 18484
+   },
+   {
+    "text": "a",
+    "start": 18537,
+    "end": 18599
+   },
+   {
+    "text": "king",
+    "start": 18680,
+    "end": 18971
+   },
+   {
+    "text": "and…",
+    "start": 19052,
+    "end": 19360
+   }
+  ]
+ },
+ {
+  "speaker": "Guest",
+  "start": 19000,
+  "end": 22028,
+  "text": "Wait, just cancel one. My wife’s still coming.",
+  "words": [
+   {
+    "text": "Wait,",
+    "start": 19000,
+    "end": 19310
+   },
+   {
+    "text": "just",
+    "start": 19350,
+    "end": 19512
+   },
+   {
+    "text": "cancel",
+    "start": 19560,
+    "end": 19985
+   },
+   {
+    "text": "one.",
+    "start": 20033,
+    "end": 20641
+   },
+   {
+    "text": "My",
+    "start": 20689,
+    "end": 20851
+   },
+   {
+    "text": "wife’s",
+    "start": 20899,
+    "end": 21219
+   },
+   {
+    "text": "still",
+    "start": 21267,
+    "end": 21508
+   },
+   {
+    "text": "coming.",
+    "start": 21582,
+    "end": 22028
+   }
+  ]
+ },
+ {
+  "speaker": "Agent",
+  "start": 23360,
+  "end": 25239,
+  "text": "Of course. Which room should I keep?",
+  "words": [
+   {
+    "text": "Of",
+    "start": 23360,
+    "end": 23486
+   },
+   {
+    "text": "course.",
+    "start": 23534,
+    "end": 24030
+   },
+   {
+    "text": "Which",
+    "start": 24078,
+    "end": 24289
+   },
+   {
+    "text": "room",
+    "start": 24337,
+    "end": 24523
+   },
+   {
+    "text": "should",
+    "start": 24570,
+    "end": 24678
+   },
+   {
+    "text": "I",
+    "start": 24700,
+    "end": 24808
+   },
+   {
+    "text": "keep?",
+    "start": 24855,
+    "end": 25239
+   }
+  ]
+ },
+ {
+  "speaker": "Guest",
+  "start": 26620,
+  "end": 28561,
+  "text": "Keep the king. Can you waive the fee?",
+  "words": [
+   {
+    "text": "Keep",
+    "start": 26620,
+    "end": 26807
+   },
+   {
+    "text": "the",
+    "start": 26829,
+    "end": 26912
+   },
+   {
+    "text": "king.",
+    "start": 26987,
+    "end": 27411
+   },
+   {
+    "text": "Can",
+    "start": 27459,
+    "end": 27568
+   },
+   {
+    "text": "you",
+    "start": 27616,
+    "end": 27699
+   },
+   {
+    "text": "waive",
+    "start": 27747,
+    "end": 27988
+   },
+   {
+    "text": "the",
+    "start": 28010,
+    "end": 28093
+   },
+   {
+    "text": "fee?",
+    "start": 28193,
+    "end": 28561
+   }
+  ]
+ },
+ {
+  "speaker": "Agent",
+  "start": 29350,
+  "end": 30722,
+  "text": "Let me check your membership.",
+  "words": [
+   {
+    "text": "Let",
+    "start": 29350,
+    "end": 29524
+   },
+   {
+    "text": "me",
+    "start": 29546,
+    "end": 29657
+   },
+   {
+    "text": "check",
+    "start": 29706,
+    "end": 29949
+   },
+   {
+    "text": "your",
+    "start": 29971,
+    "end": 30055
+   },
+   {
+    "text": "membership.",
+    "start": 30104,
+    "end": 30722
+   }
+  ]
+ },
+ {
+  "speaker": "Guest",
+  "start": 30500,
+  "end": 31108,
+  "text": "Mm-hmm.",
+  "words": [
+   {
+    "text": "Mm-hmm.",
+    "start": 30500,
+    "end": 31108
+   }
+  ]
+ },
+ {
+  "speaker": "Agent",
+  "start": 32650,
+  "end": 37464,
+  "text": "Yes, I can waive the fee. Should I cancel the double queen at no charge?",
+  "words": [
+   {
+    "text": "Yes,",
+    "start": 32650,
+    "end": 33150
+   },
+   {
+    "text": "I",
+    "start": 33203,
+    "end": 33293
+   },
+   {
+    "text": "can",
+    "start": 33346,
+    "end": 33494
+   },
+   {
+    "text": "waive",
+    "start": 33546,
+    "end": 33808
+   },
+   {
+    "text": "the",
+    "start": 33832,
+    "end": 33894
+   },
+   {
+    "text": "fee.",
+    "start": 33975,
+    "end": 34753
+   },
+   {
+    "text": "Should",
+    "start": 34834,
+    "end": 34953
+   },
+   {
+    "text": "I",
+    "start": 34977,
+    "end": 35096
+   },
+   {
+    "text": "cancel",
+    "start": 35149,
+    "end": 35554
+   },
+   {
+    "text": "the",
+    "start": 35578,
+    "end": 35640
+   },
+   {
+    "text": "double",
+    "start": 35693,
+    "end": 36012
+   },
+   {
+    "text": "queen",
+    "start": 36065,
+    "end": 36384
+   },
+   {
+    "text": "at",
+    "start": 36437,
+    "end": 36499
+   },
+   {
+    "text": "no",
+    "start": 36551,
+    "end": 36756
+   },
+   {
+    "text": "charge?",
+    "start": 36809,
+    "end": 37464
+   }
+  ]
+ },
+ {
+  "speaker": "Guest",
+  "start": 39840,
+  "end": 40802,
+  "text": "Yes, please.",
+  "words": [
+   {
+    "text": "Yes,",
+    "start": 39840,
+    "end": 40128
+   },
+   {
+    "text": "please.",
+    "start": 40174,
+    "end": 40802
+   }
+  ]
+ },
+ {
+  "speaker": "Agent",
+  "start": 41400,
+  "end": 42206,
+  "text": "One moment.",
+  "words": [
+   {
+    "text": "One",
+    "start": 41400,
+    "end": 41648
+   },
+   {
+    "text": "moment.",
+    "start": 41694,
+    "end": 42206
+   }
+  ]
+ },
+ {
+  "speaker": "Agent",
+  "start": 44000,
+  "end": 48296,
+  "text": "Done. Your king room is still confirmed, and there’s no cancellation fee.",
+  "words": [
+   {
+    "text": "Done.",
+    "start": 44000,
+    "end": 44482
+   },
+   {
+    "text": "Your",
+    "start": 44530,
+    "end": 44694
+   },
+   {
+    "text": "king",
+    "start": 44769,
+    "end": 44985
+   },
+   {
+    "text": "room",
+    "start": 45034,
+    "end": 45224
+   },
+   {
+    "text": "is",
+    "start": 45272,
+    "end": 45356
+   },
+   {
+    "text": "still",
+    "start": 45405,
+    "end": 45648
+   },
+   {
+    "text": "confirmed,",
+    "start": 45696,
+    "end": 46602
+   },
+   {
+    "text": "and",
+    "start": 46650,
+    "end": 46734
+   },
+   {
+    "text": "there’s",
+    "start": 46756,
+    "end": 46946
+   },
+   {
+    "text": "no",
+    "start": 46995,
+    "end": 47185
+   },
+   {
+    "text": "cancellation",
+    "start": 47233,
+    "end": 47900
+   },
+   {
+    "text": "fee.",
+    "start": 47975,
+    "end": 48296
+   }
+  ]
+ },
+ {
+  "speaker": "Guest",
+  "start": 48880,
+  "end": 50379,
+  "text": "Perfect. Thanks for your help!",
+  "words": [
+   {
+    "text": "Perfect.",
+    "start": 48880,
+    "end": 49411
+   },
+   {
+    "text": "Thanks",
+    "start": 49457,
+    "end": 49661
+   },
+   {
+    "text": "for",
+    "start": 49707,
+    "end": 49811
+   },
+   {
+    "text": "your",
+    "start": 49832,
+    "end": 49936
+   },
+   {
+    "text": "help!",
+    "start": 49982,
+    "end": 50379
+   }
+  ]
+ },
+ {
+  "speaker": "Agent",
+  "start": 51100,
+  "end": 51890,
+  "text": "You’re welcome!",
+  "words": [
+   {
+    "text": "You’re",
+    "start": 51100,
+    "end": 51268
+   },
+   {
+    "text": "welcome!",
+    "start": 51314,
+    "end": 51890
+   }
+  ]
+ }
+]
