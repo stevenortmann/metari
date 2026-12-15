@@ -196,12 +196,80 @@ function initLabels(S){
   onView(dt, function(v){ if(v && !done){ done = true; rows.forEach(function(r, k){ setTimeout(function(){ r.classList.add('on'); }, 250 + k*450); }); } }, 0.3);
 })();
 
+
+/* ---------- industry trace ---------- */
+function initIndTrace(S){
+  var box = $('#itrace'); if(!box) return;
+  var rows = $$('.it-list li', box);
+  function rng(seed){ var x = seed % 2147483647; if(x <= 0) x += 2147483646; return function(){ x = x*16807 % 2147483647; return (x - 1)/2147483646; }; }
+  // illustrative envelope: N bins per lane, 0..1
+  function synth(kind, at, seed){
+    var N = 160, r = rng(seed), cu = new Array(N).fill(0), ag = new Array(N).fill(0), b = Math.round(at*N);
+    function burst(arr, a, z, amp){ for(var i = Math.max(0,a); i < Math.min(N,z); i++){ var e = Math.sin(Math.PI*(i - a)/(z - a)); arr[i] = Math.max(arr[i], amp*(0.35 + 0.65*r())*(0.4 + 0.6*e)); } }
+    // alternating turns
+    var t = 2, who = 0;
+    while(t < N - 4){ var len = 8 + Math.floor(r()*14); if(t + len > N - 2) len = N - 2 - t; burst(who ? ag : cu, t, t + len, 0.9); t += len + 2 + Math.floor(r()*4); who = 1 - who; }
+    var band = null;
+    if(kind === 'overlap'){ for(var i=b-14;i<b+10;i++){ if(i>=0&&i<N) cu[i]=0; } burst(ag, b-14, b+6, 0.85); burst(cu, b-2, b+12, 1); for(var j=b+6;j<b+20&&j<N;j++) ag[j]=0; band = [b-2, b+6]; }
+    if(kind === 'laugh'){ burst(ag, b-12, b+8, 0.8); for(var k=b-4;k<b+10;k++){ if(k>=0&&k<N) cu[k] = 0.5 + 0.5*r()*((k%3)?1:0.4); } band = [b-4, b+8]; }
+    if(kind === 'pause'){ for(var q=b-8;q<b+16&&q<N;q++){ cu[q]=0; ag[q]=0; } burst(cu, b-16, b-8, 0.9); band = [b-8, b+16]; }
+    if(kind === 'noise'){ for(var n=0;n<N;n++) cu[n] = Math.max(cu[n], 0.12 + 0.12*r()); burst(cu, b-3, b+2, 1); for(var m=b+2;m<b+5;m++) cu[m]=0.15; burst(cu, b+5, b+11, 1); band = [b-3, b+11]; }
+    if(kind === 'slow'){ for(var u=b-20;u<b+20&&u<N;u++){ cu[u]=0; ag[u]=0; } for(var v=b-20; v<b+20; v+=9) burst(cu, v, v+5, 0.7); band = [b-20, b+20]; }
+    return {cu:cu, ag:ag, band:band, n:N};
+  }
+  function real(){
+    var WF = S && S.waveform; if(!WF) return null;
+    var RATE = WF.rate_hz, T0 = 22, T1 = 36, N = 160, cu = [], ag = [];
+    for(var i = 0; i < N; i++){ var a = T0 + i/N*(T1 - T0), z = a + (T1 - T0)/N; cu.push(peakMax(WF.customer, RATE, a, z)); ag.push(peakMax(WF.agent, RATE, a, z)); }
+    var f = function(t){ return Math.round((t - T0)/(T1 - T0)*N); };
+    return {cu:cu, ag:ag, band:[f(29.1), f(29.5) + 1], n:N};
+  }
+  var data = rows.map(function(li, idx){
+    var k = li.getAttribute('data-k');
+    return (k === 'banking' && real()) || synth(li.getAttribute('data-break'), Number(li.getAttribute('data-at')), 4021 + idx*977);
+  });
+  function draw(li, D, prog){
+    var cv = $('canvas', li), f = fitCanvas(cv), ctx = f.ctx, W = f.w, H = f.h, x0 = 8, pw = W - 16;
+    ctx.clearRect(0,0,W,H);
+    var X = function(i){ return x0 + i/D.n*pw; }, lit = prog >= 1 || (D.band && prog*D.n >= D.band[0]);
+    if(D.band){ ctx.fillStyle = rgba(C.over, lit ? 0.32 : 0.10); ctx.fillRect(X(D.band[0]), 3, Math.max(3, X(D.band[1]) - X(D.band[0])), H - 6); }
+    var lanes = [{a:D.cu, col:C.cust, y:H*0.3}, {a:D.ag, col:C.agent, y:H*0.72}], hh = H*0.19, bw = Math.max(1.2, pw/D.n*0.62);
+    lanes.forEach(function(L){
+      ctx.fillStyle = rgba(L.col, 0.25); ctx.fillRect(x0, L.y - 0.5, pw, 1);
+      for(var i = 0; i < D.n; i++){
+        var p = L.a[i]; if(p < 0.03) continue; var h = Math.max(1, p*hh);
+        ctx.fillStyle = (i/D.n <= prog) ? L.col : rgba(L.col, 0.28); ctx.fillRect(X(i), L.y - h, bw, h*2);
+      }
+    });
+    if(prog > 0 && prog < 1){ var px = x0 + prog*pw; ctx.fillStyle = rgba(C.ink, 0.85); ctx.fillRect(px - 0.75, 2, 1.5, H - 4); }
+    if(D.band && lit){ var bx = X((D.band[0] + D.band[1])/2); ctx.beginPath(); ctx.arc(bx, 6, 3, 0, Math.PI*2); ctx.fillStyle = C.over; ctx.fill(); }
+  }
+  var prog = rows.map(function(){ return RM ? 1 : 0; });
+  function all(){ rows.forEach(function(li, i){ draw(li, data[i], prog[i]); }); }
+  all();
+  var rt; window.addEventListener('resize', function(){ clearTimeout(rt); rt = setTimeout(all, 120); });
+  if(RM) return;
+  box.classList.add('anim');
+  var done = false;
+  onView(box, function(v){
+    if(!v || done) return; done = true;
+    rows.forEach(function(li, i){
+      setTimeout(function(){
+        li.classList.add('on');
+        var t0 = performance.now(), dur = 1600;
+        (function step(now){ prog[i] = Math.min(1, (now - t0)/dur); draw(li, data[i], prog[i]); if(prog[i] < 1) requestAnimationFrame(step); })(t0);
+      }, 200 + i*380);
+    });
+  }, 0.25);
+}
+
 /* ---------- session data ---------- */
 fetch('/assets/duplex/data/banking-session.json').then(function(r){ return r.json(); }).then(function(S){
   try{ initHero(S); }catch(e){ console.warn('hero', e); }
   try{ initGap(S); }catch(e){ console.warn('gap', e); }
   try{ initChart(S); }catch(e){ console.warn('chart', e); }
   try{ initLabels(S); }catch(e){ console.warn('labels', e); }
+  try{ initIndTrace(S); }catch(e){ console.warn('itrace', e); }
 }).catch(function(e){ console.warn('session data', e); });
 
 /* waveform helper: max peak over [t0,t1) seconds */

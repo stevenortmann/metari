@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="preload" href="/assets/duplex/data/banking-session.json" as="fetch" type="application/json" crossorigin />
-<link rel="stylesheet" href="/assets/duplex/home.css?v=2" />
+<link rel="stylesheet" href="/assets/duplex/home.css?v=3" />
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {
@@ -216,19 +216,16 @@
 <section class="sec" id="voice">
   <div class="wrap">
     <h2 class="h2">Every industry has a call where agents break.</h2>
-    <p class="sub">One scenario per industry, each built around the moment that trips up voice agents. Banking is shown from our simulated sample session; the other scenes are AI stand-ins until their sessions are recorded.</p>
-    <div class="ind-grid">
-      <figure class="icard"><div class="iimg"><img src="/assets/duplex/img/cs-banking.webp" alt="The banking customer on a video call from a hotel room." width="1400" height="788" loading="lazy" decoding="async" /><span class="tag t-real">Sample session, simulated</span></div><figcaption><b>Banking</b>Duplicate charge while traveling<span class="br">Breaks on: customer corrects the merchant mid-sentence</span></figcaption></figure>
-      <figure class="icard"><div class="iimg"><img src="/assets/duplex/img/cs-airline.webp?v=3" alt="A woman at a crowded airport gate on a call, one hand on her suitcase handle. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div><figcaption><b>Airline</b>Rebooking after a delay<span class="br">Breaks on: interrupts the fare readback</span></figcaption></figure>
-      <figure class="icard"><div class="iimg"><img src="/assets/duplex/img/cs-telecom.webp?v=3" alt="A man holding his phone on speaker while pointing at his Wi-Fi router. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div><figcaption><b>Telecom</b>Internet down, router reset<span class="br">Breaks on: long pauses while he checks the router lights</span></figcaption></figure>
-      <figure class="icard"><div class="iimg"><img src="/assets/duplex/img/cs-insurance.webp?v=3" alt="A woman on a call in a parking lot, checking a scrape on her car. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div><figcaption><b>Insurance</b>First notice of a claim<span class="br">Breaks on: background traffic, self-corrections</span></figcaption></figure>
-      <figure class="icard"><div class="iimg"><img src="/assets/duplex/img/cs-healthcare.webp?v=3" alt="An older woman on a landline at her kitchen table, one hand on an envelope. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div><figcaption><b>Healthcare</b>Appointment and coverage question<span class="br">Breaks on: slow speech, pauses to find her policy details</span></figcaption></figure>
-      <figure class="icard"><div class="iimg"><img src="/assets/duplex/img/cs-retail.webp?v=3" alt="A woman on a call holding up the wrong sweater from a delivery box. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div><figcaption><b>Retail</b>Wrong item delivered<span class="br">Breaks on: laughter and talking over the agent</span></figcaption></figure>
-    </div>
-    <figure class="booth">
-      <div class="pimg"><img src="/assets/duplex/img/agent-booth.webp?v=3" alt="An agent in a headset in a foam-lined booth, working a support console. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div>
+    <p class="sub">One scenario per industry, each built around the moment that trips up voice agents. Every session is recorded with both speakers on their own channel, so the moment it breaks is on the clock.</p>
+    <figure class="booth-hero">
+      <div class="pimg"><img src="/assets/duplex/img/agent-booth-console.webp?v=1" srcset="/assets/duplex/img/agent-booth-console.webp?v=1 1600w, /assets/duplex/img/agent-booth-console-2400.webp?v=1 2400w" sizes="(min-width:1240px) 1160px, 94vw" alt="An agent in a headset in a foam-lined booth, reviewing a session in the Metari console: both speakers' waveforms in blue and green on one timeline, the event log and the decision trace." width="1600" height="1069" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in photo, real Metari console</span></div>
       <figcaption>The agent side: one Metari booth, trained agents, real tools on mock systems.</figcaption>
     </figure>
+    <div class="itrace" id="itrace">
+      <div class="it-head"><h3>Industry trace</h3><p>Where each scenario is built to break a voice agent. Banking is drawn from the simulated sample session; the other strips are illustrative until those sessions are recorded.</p></div>
+      <ol class="it-list"><li data-k="banking" data-break="overlap" data-at="0.62"><div class="it-name"><h3>Banking</h3><p>Duplicate charge while traveling</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="mono">0:29.1</span><p>Customer corrects the merchant mid-sentence</p></div><span class="it-st sim">Sample session</span></li><li data-k="airline" data-break="overlap" data-at="0.48"><div class="it-name"><h3>Airline</h3><p>Rebooking after a delay</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="it-lbl">Breaks on</span><p>Interrupts the fare readback</p></div><span class="it-st scn">Scenario</span></li><li data-k="telecom" data-break="pause" data-at="0.40"><div class="it-name"><h3>Telecom</h3><p>Internet down, router reset</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="it-lbl">Breaks on</span><p>Long pauses while he checks the router lights</p></div><span class="it-st scn">Scenario</span></li><li data-k="insurance" data-break="noise" data-at="0.55"><div class="it-name"><h3>Insurance</h3><p>First notice of a claim</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="it-lbl">Breaks on</span><p>Background traffic and self-corrections</p></div><span class="it-st scn">Scenario</span></li><li data-k="healthcare" data-break="slow" data-at="0.50"><div class="it-name"><h3>Healthcare</h3><p>Appointment and coverage question</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="it-lbl">Breaks on</span><p>Slow speech and pauses to find policy details</p></div><span class="it-st scn">Scenario</span></li><li data-k="retail" data-break="laugh" data-at="0.58"><div class="it-name"><h3>Retail</h3><p>Wrong item delivered</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="it-lbl">Breaks on</span><p>Laughter and talking over the agent</p></div><span class="it-st scn">Scenario</span></li></ol>
+      <div class="it-key" aria-hidden="true"><span><i class="k-c"></i>Customer</span><span><i class="k-a"></i>Agent</span><span><i class="k-o"></i>Break point</span></div>
+    </div>
   </div>
   </div>
 </section>
@@ -472,6 +469,6 @@
 
 <!-- Vercel Web Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
-<script src="/assets/duplex/home.js?v=2" defer></script>
+<script src="/assets/duplex/home.js?v=3" defer></script>
 </body>
 </html>
