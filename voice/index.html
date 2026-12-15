@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#080f10">
+<title>Metari • Training &amp; Evaluation Console</title>
+<meta name="description" content="Explore a hotel reservation change with synchronized audio, conversation timing, booking tools and evaluation results.">
+<link rel="icon" href="/voice/assets/mark.svg"><link rel="preload" href="/voice/assets/inter.woff2" as="font" crossorigin>
+<link rel="stylesheet" href="/voice/style.css">
+</head>
+<body>
+<header><div class="top frame">
+ <div class="brand"><img src="/voice/assets/metari.png" alt="Metari"><span>Training &amp; Evaluation Console</span></div>
+ <nav aria-label="Console view"><button data-view="review" class="active">Call replay</button><button data-view="evaluation">Evaluation</button></nav>
+ <div class="controls"><button id="simulation" class="outline" title="Change simulated booking actions"><i data-icon="sliders"></i>Simulation</button><button id="export" class="primary" aria-expanded="false"><i data-icon="download"></i>Export<i data-icon="down"></i></button><div id="exports" class="menu" hidden></div></div>
+</div></header>
+<main class="frame">
+ <div class="title"><div><h1 id="scene">Hotel reservation change</h1><span id="number">Booking #84739</span></div><button id="score" aria-label="Show evaluation results"></button></div>
+ <div id="alternate" hidden><i data-icon="flask"></i>Test run · Booking actions changed. The original call still plays.<button id="reset">Restore original</button></div>
+ <div id="loading" role="status">Preparing two audio channels…</div>
+ <div id="review" hidden>
+  <section class="audio">
+   <div class="player"><button class="round" id="play" title="Play or pause (Space)" aria-label="Play"></button>
+     <div class="time"><span id="elapsed">00:00</span> <span class="dim">/ 00:53</span></div>
+     <button class="icon replay" title="Start from beginning" aria-label="Start from beginning" id="restart"><i data-icon="reset"></i></button>
+     <button id="rate" aria-label="Playback speed" title="Change playback speed">1×</button>
+     <div class="spacer"></div><div class="mode"><i data-icon="wave"></i> Full duplex <span>2 channels</span></div>
+   </div>
+   <div class="audio-grid">
+     <div class="labels"><button id="guest" aria-label="Mute guest" title="Mute guest"><b><i data-icon="person"></i></b>Guest<i data-icon="volume"></i></button><button id="agent" aria-label="Mute agent" title="Mute agent"><b><i data-icon="headset"></i></b>Agent<i data-icon="volume"></i></button></div>
+     <div class="tracks"><div id="markers"></div>
+     <div id="scrub" role="slider" aria-label="Call timeline" aria-valuemin="0" aria-valuemax="53" tabindex="0"><canvas id="wave"></canvas><div id="interval"></div><div id="cursor"></div><span id="hover" hidden></span></div>
+     <div id="ruler"></div></div>
+   </div>
+  </section>
+  <div class="panes">
+  <section class="text-pane">
+   <div class="bar"><h2><i data-icon="text"></i>Transcript</h2>
+   <div class="choose"><select id="timing" aria-label="Transcript mode"><option value="words">Word timing</option><option value="turns">Speaker turns</option></select><i data-icon="down"></i></div></div>
+   <div id="transcript" tabindex="0" aria-label="Transcript, select any word to seek"></div>
+   <div class="focus" id="word"></div>
+  </section>
+  <section class="tools-pane">
+   <div class="bar trace-bar"><h2><i data-icon="wave"></i>Decision trace</h2>
+    <div id="trace-switch" role="group" aria-label="Activity mode"><button id="stream" aria-pressed="true">Live trace</button><button id="history" aria-pressed="false">Full log</button></div>
+   </div>
+   <div id="trace">
+    <div id="moment" aria-live="polite"></div>
+    <div id="active-tool"></div>
+    <div id="tracebottom"><button id="mock" title="Open simulated hotel booking"><i data-icon="database"></i>Mock booking system</button><button id="open-steps">View timeline<i data-icon="right"></i></button></div>
+   </div>
+   <div id="tools" hidden></div>
+  </section>
+  </div>
+  <div id="progress"></div>
+  <button id="summary" aria-label="Review the evaluation"></button>
+ </div>
+ <div id="evaluation" hidden>
+  <div class="pair">
+   <section class="checks"><div class="bar"><h2><i data-icon="list"></i>Evaluation results</h2></div><div id="matrix"></div></section>
+   <section class="annotation"><div class="bar"><h2><i data-icon="wave"></i>Speech annotations</h2></div>
+    <div id="events"></div>
+    <div class="detail">
+      <div class="zoomtitle"><button id="listen" class="mini" title="Play selection" aria-label="Play selection"></button><strong id="window-label"></strong><button id="locate" aria-label="Open in call review" title="Open in call review"><i data-icon="locate"></i></button></div>
+      <div class="zoom"><div class="zoomlabels"><span>Guest</span><span>Agent</span></div><div id="magnify"><canvas id="detailWave"></canvas><div id="band"></div><div id="needle" hidden></div></div></div>
+    </div>
+   </section>
+   <section class="data"><div class="bar"><h2><i data-icon="database"></i>Data quality</h2><span id="qualityscore"></span></div><div id="quality"></div></section>
+   <section class="files"><div class="bar"><h2><i data-icon="download"></i>Export files</h2></div><div id="formats"></div></section>
+  </div>
+ </div>
+ <footer><span>Simulated call · Synthetic voices · Local booking tools</span><button id="keys"><i data-icon="keyboard"></i>Shortcuts</button></footer>
+</main>
+<dialog id="modal" aria-labelledby="modal-title"><div id="content"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<script type="module" src="/voice/main.js"></script>
+</body></html>

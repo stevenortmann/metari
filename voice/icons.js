@@ -1,0 +1,27 @@
+const drawings={
+check:'<circle cx="12" cy="12" r="9.6"/><path d="m7.5 12.3 3 3 6-6.5"/>',
+cross:'<circle cx="12" cy="12" r="9.6"/><path d="m9 9 6 6m0-6-6 6"/>',
+close:'<path d="m6 6 12 12m0-12L6 18"/>',
+play:'<path fill="currentColor" stroke="none" d="M5.5 4.1q0-2.2 2-1.2l13.1 7.8q1.7 1.1 0 2.3L7.5 21q-2 1.1-2-1.1Z"/>',
+pause:'<path d="M8 5v14m8-14v14" stroke-width="4"/>',
+reset:'<path d="M3 4v6h6M3 10a9 9 0 1 1 1 7"/>',
+sliders:'<path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2.3"/><circle cx="15" cy="17" r="2.3"/>',
+download:'<path d="M12 3v12m-5-5 5 5 5-5M3 15v5h18v-5"/>',
+down:'<path d="m6 9 6 6 6-6"/>',
+right:'<path d="m9 6 6 6-6 6"/>',
+wave:'<path d="M2 10v4M6 6v12M10 2v20M14 4v16M18 8v8M22 10v4"/>',
+person:'<circle cx="12" cy="8" r="4" fill="currentColor" stroke="none"/><path d="M4 21c0-10 16-10 16 0Z" fill="currentColor" stroke="none"/>',
+headset:'<path d="M3 14v-3a9 9 0 1 1 18 0v5q0 5-6 5h-3"/><rect x="3" y="10" width="4" height="7" rx="1.7"/><rect x="17" y="10" width="4" height="7" rx="1.7"/>',
+volume:'<path d="M3 9h4l5-4v14l-5-4H3Zm13-1a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/>',
+mute:'<path d="M3 9h4l5-4v14l-5-4H3Zm13 0 6 6m0-6-6 6"/>',
+text:'<path d="M3 5h18M3 12h14M3 19h9" stroke-width="2.2"/>',
+code:'<path d="m6.5 6-5 6 5 6m11-12 5 6-5 6M14.5 3l-5 18"/>',
+database:'<ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 4 16 4 16 0V5M4 12c0 4 16 4 16 0"/>',
+clock:'<circle cx="12" cy="14" r="8"/><path d="M9 2h6m-3 0v3m0 5v5m6-7 2-2"/>',
+list:'<rect x="3" y="3" width="18" height="18" rx="3"/><path d="m6 8 1.5 1.5L10 6.7M13 8h5M6 15l1.5 1.5 2.5-3M13 15h5"/>',
+keyboard:'<rect x="1" y="5" width="22" height="14" rx="3"/><path d="M5 9h.4m3 0h.4m3 0h.4m3 0h.4m3 0h.4M5 12h.4m3 0h.4m3 0h.4m3 0h.4m3 0h.4M8 15.5h8"/>',
+locate:'<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2"/><path d="M12 1v4m0 14v4M1 12h4m14 0h4"/>',
+flask:'<path d="M9 3h6M10 3v6L3 19q0 2 2 2h14q2 0 2-2L14 9V3M7 14h10"/>',
+box:'<path d="M3 7v13h18V7M2 3h20v4H2ZM9 11h6"/>'
+}
+export function icon(name,cls=''){return '<svg class="'+cls+'" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" fill="none">'+drawings[name]+'</svg>'}
