@@ -611,3 +611,11 @@ table.files th .sw{width:8px;height:8px;border-radius:2px;margin-right:10px;vert
 .sl-side[disabled]{opacity:.35;cursor:default}
 @media (max-width:1320px){.sl-side.prev{left:12px}.sl-side.next{right:12px}}
 @media (max-width:600px){.sl-side{width:48px;height:48px}.sl-side svg{width:20px;height:20px}}
+
+/* feedback loop animation (desktop/tablet); the step list stays on phones */
+.loopfig{position:relative;margin-top:48px}
+.loopfig canvas{display:block;width:100%;height:auto;aspect-ratio:1800/640;border-radius:var(--r-media);cursor:pointer}
+.loop-toggle{position:absolute;right:14px;bottom:14px;padding:8px 13px;background:var(--panel);color:var(--ink);border:1px solid #365A59;border-radius:8px;font:500 13px Inter,system-ui,sans-serif;cursor:pointer;opacity:0;transition:opacity .18s}
+.loopfig:hover .loop-toggle,.loop-toggle:focus-visible{opacity:1;outline:1px solid var(--mint)}
+@media (min-width:821px){#how .steps-wrap{display:none}}
+@media (max-width:820px){.loopfig{display:none}}

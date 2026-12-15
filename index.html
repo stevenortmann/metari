@@ -310,6 +310,11 @@
 <section class="sec" id="how">
   <div class="wrap">
     <h2 class="h2">Brief in. Scored episodes out.</h2>
+    <figure class="loopfig">
+      <canvas id="loopCanvas" width="1800" height="640" aria-hidden="true"></canvas>
+      <button type="button" id="loopToggle" class="loop-toggle" aria-label="Pause animation">Pause</button>
+      <figcaption class="sr-only">Brief: define the skill and what counts as a pass. Capture: record both sides on one clock. Review: reviewers tag overlaps, gaze and tool calls. Score: check the outcome against the brief. Deliver: export recordings, labels, scores and a manifest. Flagged takes shape the next brief.</figcaption>
+    </figure>
     <div class="steps-wrap" id="stepsWrap">
       <svg class="loop" id="loopSvg" aria-hidden="true"><path id="loopPath" d="" /></svg>
       <ol class="steps" id="steps">
@@ -475,6 +480,7 @@
 
 <!-- Vercel Web Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
+<script src="/assets/duplex/loop.js?v=1" defer></script>
 <script src="/assets/duplex/home.js?v=5" defer></script>
 </body>
 </html>
