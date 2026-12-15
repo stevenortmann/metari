@@ -739,4 +739,68 @@ function initChart(S){
   btn.addEventListener('click', function(){ var o = box.hasAttribute('hidden'); if(o) box.removeAttribute('hidden'); else box.setAttribute('hidden',''); btn.setAttribute('aria-expanded', o ? 'true' : 'false'); btn.textContent = o ? 'Hide data' : 'View data'; });
 }
 
+
+/* Sample call player: hotel reservation, guest on channel 0, agent on channel 1 */
+(function initVoiceDemo(){
+  var root = document.getElementById('vdemo'); if(!root) return;
+  var audio = $('audio', root), cv = $('canvas', root), seek = $('.vd-seek', root), btn = $('.vd-play', root);
+  var who = $('.vd-who', root), txt = $('.vd-txt', root), time = $('.vd-time', root), chBtns = $$('.vd-ch button', root);
+  var D = null, ctx = null, gains = null, mode = 'both', raf = null, cur = 0;
+  function fmt(ms){ var s = Math.floor(ms/1000); return Math.floor(s/60) + ':' + String(s%60).padStart(2,'0'); }
+  function size(){ var r = cv.getBoundingClientRect(), d = Math.min(2, window.devicePixelRatio||1); cv.width = Math.round(r.width*d); cv.height = Math.round(r.height*d); draw(); }
+  function lane(g, pk, y, h, col, solo, playedX, W){
+    var n = pk.length, bw = W/n;
+    for(var i=0;i<n;i++){
+      var x = i*bw, a = Math.max(0.02, pk[i])*h;
+      g.fillStyle = col; g.globalAlpha = (x < playedX ? 1 : 0.55) * (solo ? 1 : 0.2);
+      g.fillRect(x + bw*0.15, y - a, Math.max(1, bw*0.7), a*2);
+    }
+    g.globalAlpha = 1;
+  }
+  function draw(){
+    if(!D) return;
+    var g = cv.getContext('2d'), W = cv.width, H = cv.height, px = cur/D.dur*W;
+    g.clearRect(0,0,W,H);
+    D.marks.forEach(function(m){ g.fillStyle = 'rgba(242,201,76,.22)'; var x0 = m.at/D.dur*W, x1 = Math.max(x0+3, (m.to+300)/D.dur*W); g.fillRect(x0, 0, x1-x0, H); });
+    lane(g, D.guest, H*0.28, H*0.2, '#3CC8F0', mode !== 'agent', px, W);
+    lane(g, D.agent, H*0.72, H*0.2, '#2EFEA9', mode !== 'guest', px, W);
+    g.fillStyle = '#E5FFF5'; g.fillRect(Math.round(px), 0, Math.max(1, Math.round(W/600)), H);
+  }
+  function caption(){
+    if(!D) return;
+    var line = null; D.lines.forEach(function(l){ if(cur >= l.a && cur <= l.b + 400) line = l; });
+    var mark = null; D.marks.forEach(function(m){ if(cur >= m.at - 150 && cur <= m.at + 1500) mark = m; });
+    if(mark){ who.className = 'vd-who mono'; who.style.color = 'var(--amber)'; who.textContent = mark.k; txt.textContent = mark.t; }
+    else if(line){ who.style.color = ''; who.className = 'vd-who ' + (line.s === 'Guest' ? 'g' : 'a'); who.textContent = line.s; txt.textContent = line.t; }
+    time.textContent = fmt(cur) + ' / ' + fmt(D.dur);
+  }
+  function tick(){ cur = (audio.currentTime||0)*1000; seek.value = cur; draw(); caption(); raf = audio.paused ? null : requestAnimationFrame(tick); }
+  function wire(){
+    if(ctx) return;
+    var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return;
+    try{
+      ctx = new AC(); var src = ctx.createMediaElementSource(audio), sp = ctx.createChannelSplitter(2);
+      src.connect(sp);
+      gains = [0,1].map(function(i){ var v = ctx.createGain(); sp.connect(v, i); v.connect(ctx.destination); return v; });
+      route();
+    }catch(e){ ctx = null; }
+  }
+  function route(){
+    if(!gains) return;
+    var on = [mode !== 'agent', mode !== 'guest'];
+    gains.forEach(function(v,i){ v.gain.setTargetAtTime(on[i] ? 0.9 : 0, ctx.currentTime, 0.01); });
+  }
+  btn.addEventListener('click', function(){
+    wire(); if(ctx && ctx.state === 'suspended') ctx.resume();
+    if(audio.paused){ audio.play(); } else { audio.pause(); }
+  });
+  audio.addEventListener('play', function(){ root.classList.add('playing'); btn.setAttribute('aria-label','Pause the sample call'); if(!raf) tick(); });
+  audio.addEventListener('pause', function(){ root.classList.remove('playing'); btn.setAttribute('aria-label','Play the sample call'); });
+  audio.addEventListener('ended', function(){ audio.currentTime = 0; cur = 0; seek.value = 0; draw(); caption(); });
+  seek.addEventListener('input', function(){ cur = +seek.value; if(audio.readyState > 0 || !audio.paused) audio.currentTime = cur/1000; else { audio.preload = 'auto'; audio.addEventListener('loadedmetadata', function f(){ audio.currentTime = cur/1000; audio.removeEventListener('loadedmetadata', f); }); audio.load(); } draw(); caption(); });
+  chBtns.forEach(function(b){ b.addEventListener('click', function(){ mode = b.dataset.ch; chBtns.forEach(function(o){ o.setAttribute('aria-pressed', o === b ? 'true' : 'false'); }); wire(); route(); draw(); }); });
+  fetch('/assets/duplex/data/hotel-call.json').then(function(r){ return r.json(); }).then(function(d){ D = d; size(); time.textContent = '0:00 / ' + fmt(D.dur); }).catch(function(){});
+  window.addEventListener('resize', function(){ size(); });
+})();
+
 })();

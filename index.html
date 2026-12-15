@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="preload" href="/assets/duplex/data/banking-session.json" as="fetch" type="application/json" crossorigin />
-<link rel="stylesheet" href="/assets/duplex/home.css?v=5" />
+<link rel="stylesheet" href="/assets/duplex/home.css?v=6" />
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {
@@ -151,7 +151,7 @@
 <!-- 2b · WHAT'S LABELED -->
 <section class="sec" id="labels">
   <div class="wrap">
-    <h2 class="h2">Every behavior Full-Duplex-Bench tests, labeled on the clock.</h2>
+    <h2 class="h2">Every behavior <span class="nw">Full-Duplex-Bench</span> tests, labeled on the clock.</h2>
     <p class="sub">Full-Duplex-Bench scores four behaviors: pause handling, backchanneling, smooth turn-taking and user interruption. Here is where they happen in the banking session, plus the tool calls and the scored end state.</p>
     <div class="lab-grid">
       <ol class="lab-list" id="labList">
@@ -195,7 +195,7 @@
         <p>Both faces recorded, synced to the audio, with face mesh, expression scores, head pose and gaze per frame. Listener behavior (nods, glances, yielding) is the part avatars miss most. For real-time avatar companies.</p>
       </a>
       <a class="scard" href="#physical">
-        <img src="/assets/duplex/img/phys-guardrail.jpg" alt="A housekeeper and a humanoid making a hotel bed together. Concept image." width="1280" height="720" loading="lazy" decoding="async" />
+        <img src="/assets/duplex/img/phys-kitchen-card.jpg" alt="A chef slicing tomatoes while a humanoid works in the kitchen behind him. Concept image." width="1280" height="720" loading="lazy" decoding="async" />
         <span class="k">Physical</span>
         <h3>Expert first, then the humanoid</h3>
         <p>Multi-camera episodes on one clock, expert hands tracked, outcome checked against the lab's criteria. Exports in LeRobot v3 or RLDS, the formats robotics teams already use. For humanoid labs.</p>
@@ -228,8 +228,21 @@
     <p class="sub">One scenario per industry, each built around the moment that trips up voice agents. Every session is recorded with both speakers on their own channel, so the moment it breaks is on the clock.</p>
     <div class="itrace" id="itrace">
       <div class="it-head"><h3>Industry trace</h3><p>Where each scenario is built to break a voice agent. Banking is drawn from the simulated sample session; the other strips are illustrative scenarios, not yet captured.</p></div>
-      <ol class="it-list"><li data-k="banking" data-break="overlap" data-at="0.62"><div class="it-name"><h3>Banking</h3><p>Duplicate charge while traveling</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="mono">0:29.1</span><p>Customer corrects the merchant mid-sentence</p></div><span class="it-st sim">Sample session</span></li><li data-k="airline" data-break="overlap" data-at="0.48"><div class="it-name"><h3>Airline</h3><p>Rebooking after a delay</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="it-lbl">Breaks on</span><p>Interruptions during the fare readback</p></div><span class="it-st scn">Scenario</span></li><li data-k="telecom" data-break="pause" data-at="0.40"><div class="it-name"><h3>Telecom</h3><p>Internet down, router reset</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="it-lbl">Breaks on</span><p>Long pauses while he checks the router lights</p></div><span class="it-st scn">Scenario</span></li><li data-k="insurance" data-break="noise" data-at="0.55"><div class="it-name"><h3>Insurance</h3><p>First notice of a claim</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="it-lbl">Breaks on</span><p>Background traffic and self-corrections</p></div><span class="it-st scn">Scenario</span></li><li data-k="healthcare" data-break="slow" data-at="0.50"><div class="it-name"><h3>Healthcare</h3><p>Appointment and coverage question</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="it-lbl">Breaks on</span><p>Slow speech and pauses to find policy details</p></div><span class="it-st scn">Scenario</span></li><li data-k="retail" data-break="laugh" data-at="0.58"><div class="it-name"><h3>Retail</h3><p>Wrong item delivered</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="it-lbl">Breaks on</span><p>Laughter and talking over the agent</p></div><span class="it-st scn">Scenario</span></li></ol>
+      <ol class="it-list"><li data-k="banking" data-break="overlap" data-at="0.62"><div class="it-name"><h3>Banking</h3><p>Duplicate charge while traveling</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="mono">0:29.1</span><p>Customer corrects the merchant <span class="nw">mid-sentence</span></p></div><span class="it-st sim">Sample session</span></li><li data-k="airline" data-break="overlap" data-at="0.48"><div class="it-name"><h3>Airline</h3><p>Rebooking after a delay</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="it-lbl">Breaks on</span><p>Interruptions during the fare readback</p></div><span class="it-st scn">Scenario</span></li><li data-k="telecom" data-break="pause" data-at="0.40"><div class="it-name"><h3>Telecom</h3><p>Internet down, router reset</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="it-lbl">Breaks on</span><p>Long pauses while he checks the router lights</p></div><span class="it-st scn">Scenario</span></li><li data-k="insurance" data-break="noise" data-at="0.55"><div class="it-name"><h3>Insurance</h3><p>First notice of a claim</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="it-lbl">Breaks on</span><p>Background traffic and self-corrections</p></div><span class="it-st scn">Scenario</span></li><li data-k="healthcare" data-break="slow" data-at="0.50"><div class="it-name"><h3>Healthcare</h3><p>Appointment and coverage question</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="it-lbl">Breaks on</span><p>Slow speech and pauses to find policy details</p></div><span class="it-st scn">Scenario</span></li><li data-k="retail" data-break="laugh" data-at="0.58"><div class="it-name"><h3>Retail</h3><p>Wrong item delivered</p></div><div class="it-wave"><canvas aria-hidden="true"></canvas></div><div class="it-break"><span class="it-lbl">Breaks on</span><p>Laughter and talking over the agent</p></div><span class="it-st scn">Scenario</span></li></ol>
       <div class="it-key" aria-hidden="true"><span><i class="k-c"></i>Customer</span><span><i class="k-a"></i>Agent</span><span><i class="k-o"></i>Break point</span></div>
+    </div>
+    <div class="vdemo" id="vdemo">
+      <div class="vd-head"><div><h3>Listen to a sample call</h3><p>Hotel reservation change. A simulated session, 53 seconds, with the guest and the agent each on their own channel. Solo either side to hear the overlap.</p></div><a class="vd-link" href="/voice/">Open the full replay</a></div>
+      <div class="vd-body">
+        <button class="vd-play" type="button" aria-label="Play the sample call"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg></button>
+        <div class="vd-wave"><canvas aria-hidden="true"></canvas><input class="vd-seek" type="range" min="0" max="53000" step="250" value="0" aria-label="Position in the sample call" /></div>
+      </div>
+      <div class="vd-foot">
+        <div class="vd-ch" role="group" aria-label="Channels"><button type="button" data-ch="both" aria-pressed="true">Both</button><button type="button" data-ch="guest" aria-pressed="false"><i class="k-c"></i>Guest</button><button type="button" data-ch="agent" aria-pressed="false"><i class="k-a"></i>Agent</button></div>
+        <p class="vd-cap"><span class="vd-who"></span><span class="vd-txt">Press play. The guest cuts in at 0:19.</span></p>
+        <span class="vd-time mono">0:00 / 0:53</span>
+      </div>
+      <audio preload="none" src="/assets/duplex/media/hotel-call.m4a"></audio>
     </div>
   </div>
 </section>
@@ -481,6 +494,6 @@
 <!-- Vercel Web Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/assets/duplex/loop.js?v=1" defer></script>
-<script src="/assets/duplex/home.js?v=5" defer></script>
+<script src="/assets/duplex/home.js?v=6" defer></script>
 </body>
 </html>
