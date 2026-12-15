@@ -19,10 +19,6 @@
     {
       "source": "/investors/:path*",
       "destination": "https://metari-command-center.vercel.app/investors/:path*"
-    },
-    {
-      "source": "/assets/duplex/hd/:file",
-      "destination": "https://d2ol7oe51mr4n9.cloudfront.net/user_34AGiB26kOoMTy3uXuKS0z4rWLj/:file"
     }
   ]
 }
