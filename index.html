@@ -24,7 +24,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="preload" href="/assets/duplex/data/banking-session.json" as="fetch" type="application/json" crossorigin />
-<link rel="stylesheet" href="/assets/duplex/home.css?v=3" />
+<link rel="stylesheet" href="/assets/duplex/home.css?v=4" />
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {
@@ -52,6 +52,7 @@
       <a href="#physical">Physical</a>
       <a href="#how">How it works</a>
       <a href="#datasheet">Datasheet</a>
+      <a href="/earn/">Earn</a>
       <a href="#contact" class="btn btn-primary btn-sm" data-inquiry="Request the sample set">Request samples</a>
     </nav>
   </div>
@@ -114,6 +115,14 @@
         <p class="pl-foot">One session, every track on the same clock. Tool calls are marked on the agent lane.</p>
       </div>
     </div>
+  </div>
+  <div class="wrap">
+    <nav class="doors" aria-label="Ways to work with Metari">
+      <a class="door" href="#contact" data-inquiry="Request the sample set"><b>Buy data</b><span>Samples and the datasheet for voice, video and physical sessions.</span></a>
+      <a class="door" href="#contact" data-inquiry="Run evals on my agent"><b>Run evals</b><span>Your voice agent scored on our scenarios, tool calls and end state included.</span></a>
+      <a class="door" href="/earn/"><b>Earn by recording</b><span>For customer service agents, hospitality pros and video support agents.</span></a>
+      <a class="door" href="#contact" data-inquiry="Data partner"><b>Partner your data</b><span>Recorded service calls with consent in place, licensed with you.</span></a>
+    </nav>
   </div>
 </section>
 
@@ -426,6 +435,7 @@
         <select name="inquiry" id="inquirySelect" required>
           <option value="" disabled selected>Choose one</option>
           <option>Request the sample set</option>
+          <option>Run evals on my agent</option>
           <option>Design partner</option>
           <option>Data partner</option>
           <option>Investor</option>
@@ -458,7 +468,7 @@
       <a href="mailto:steve@metari.io">steve@metari.io</a>
     </div>
     <nav class="f-links" aria-label="Footer">
-      <a href="#gap">The gap</a><a href="#labels">Labels</a><a href="#voice">Voice</a><a href="#video">Video</a><a href="#physical">Physical</a><a href="#how">How it works</a><a href="#console">Console</a><a href="#datasheet">Datasheet</a><a href="#consent">Consent</a><a href="#contact">Contact</a>
+      <a href="#gap">The gap</a><a href="#labels">Labels</a><a href="#voice">Voice</a><a href="#video">Video</a><a href="#physical">Physical</a><a href="#how">How it works</a><a href="#console">Console</a><a href="#datasheet">Datasheet</a><a href="/earn/">Earn by recording</a><a href="#consent">Consent</a><a href="#contact">Contact</a>
     </nav>
     <div class="f-legal">
       <p>© 2026 Metari</p>
@@ -469,6 +479,6 @@
 
 <!-- Vercel Web Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
-<script src="/assets/duplex/home.js?v=3" defer></script>
+<script src="/assets/duplex/home.js?v=4" defer></script>
 </body>
 </html>
