@@ -22,9 +22,9 @@
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg" />
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Inter+Tight:wght@600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
 <link rel="preload" href="/assets/duplex/data/banking-session.json" as="fetch" type="application/json" crossorigin />
-<link rel="stylesheet" href="/assets/duplex/home.css?v=1" />
+<link rel="stylesheet" href="/assets/duplex/home.css?v=2" />
 <script>document.documentElement.classList.add('js');</script>
 <script type="application/ld+json">
 {
@@ -39,11 +39,12 @@
 </script>
 </head>
 <body id="top">
+<svg class="mt-defs" width="0" height="0" aria-hidden="true"><defs><radialGradient id="mtGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f2fff9"/><stop offset="16%" stop-color="#3affb2"/><stop offset="46%" stop-color="#2efea9" stop-opacity="0.72"/><stop offset="100%" stop-color="#2efea9" stop-opacity="0"/></radialGradient></defs></svg>
 <a class="skip" href="#main">Skip to content</a>
 
 <header class="nav" id="nav">
   <div class="wrap nav-in">
-    <a href="#top" class="brand" aria-label="Metari home"><img src="/assets/logo-nav.png" alt="Metari" width="1110" height="420" /></a>
+    <a href="#top" class="brand-link" aria-label="Metari home"><span class="brand"><span class="mt-mark"><svg viewBox="0 0 100 100" class="mt-svg" aria-hidden="true"><g class="mt-spin"><path d="M 50.0 3.0 L 54.59 38.91 L 83.23 16.77 L 61.09 45.41 L 97.0 50.0 L 61.09 54.59 L 83.23 83.23 L 54.59 61.09 L 50.0 97.0 L 45.41 61.09 L 16.77 83.23 L 38.91 54.59 L 3.0 50.0 L 38.91 45.41 L 16.77 16.77 L 45.41 38.91 Z" fill="url(#mtGlow)"/></g><circle class="mt-ring" cx="50" cy="50" r="9" fill="none" stroke="#2efea9" stroke-width="2.4"/><circle class="mt-ring mt-ring2" cx="50" cy="50" r="9" fill="none" stroke="#2efea9" stroke-width="2"/><circle class="mt-core" cx="50" cy="50" r="7" fill="#f2fff9"/></svg></span><span class="brand-word">METARI</span></span></a>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks"><span class="sr-only">Menu</span><i></i><i></i></button>
     <nav class="nav-links" id="navLinks" aria-label="Main">
       <a href="#voice">Voice</a>
@@ -70,7 +71,7 @@
           <a href="#contact" class="btn btn-primary btn-lg" data-inquiry="Request the sample set">Request the sample set</a>
           <a href="#how" class="btn btn-lg">See how it works</a>
         </div>
-        <img class="badge" src="/assets/badges/nvidia-inception-program-badge-dark.svg" alt="Member of the NVIDIA Inception Program" width="102" height="44" />
+        <img class="badge" src="/assets/badges/nvidia-inception-program-badge.svg" alt="Member of the NVIDIA Inception Program" width="195" height="84" />
         <p class="fine">Sample session shown is simulated.</p>
       </div>
 
@@ -138,6 +139,35 @@
   </div>
 </section>
 
+<!-- 2b · WHAT'S LABELED -->
+<section class="sec" id="labels">
+  <div class="wrap">
+    <h2 class="h2">Every behavior labs test for, labeled on the clock.</h2>
+    <p class="sub">Full-Duplex-Bench scores four behaviors: pause handling, backchanneling, smooth turn-taking and user interruption. Here is where each one happens in the banking session, plus the tool calls and the scored end state.</p>
+    <div class="lab-grid">
+      <ol class="lab-list" id="labList">
+        <li data-w="11.6,16.6"><span class="mono lt">0:12.0</span><div class="lb"><h3>Self-correction</h3><p>“Five, three, eight, two. Sorry, five, three, two, eight.” The digits are read twice; only the corrected 5328 is verified.</p></div><canvas class="mini" aria-hidden="true"></canvas></li>
+        <li class="lab-tools" data-w="15,47" data-tools="1"><span class="mono lt">0:16.4 to 0:44.9</span><div class="lb"><h3>Tool use</h3><p>Five calls on the call clock, each logged with its arguments, result and latency.</p><table class="tooltab"><caption class="sr-only">Tool calls in the banking session</caption><thead><tr><th scope="col">Time</th><th scope="col">Call</th><th scope="col">Result</th><th scope="col">Latency</th></tr></thead><tbody><tr><td class="mono">0:16.4</td><td class="mono tcall">verify_identity(last4="5328")</td><td>Corrected digits verified</td><td class="mono">850 ms</td></tr><tr><td class="mono">0:23.9</td><td class="mono tcall">lookup_transactions(days=3)</td><td>2 matching charges · Bay Street Grill $86.40</td><td class="mono">1040 ms</td></tr><tr><td class="mono">0:41.2</td><td class="mono tcall">flag_duplicate(txn_id="TX-7315")</td><td>Second Bay Street Grill charge flagged</td><td class="mono">1050 ms</td></tr><tr><td class="mono">0:43.3</td><td class="mono tcall">issue_provisional_credit(amount=86.4)</td><td>$86.40 provisional credit issued</td><td class="mono">1410 ms</td></tr><tr><td class="mono">0:44.9</td><td class="mono tcall">send_confirmation(channel="sms")</td><td>Confirmation sent by SMS</td><td class="mono">1220 ms</td></tr></tbody></table></div><canvas class="mini" aria-hidden="true"></canvas></li>
+        <li data-w="19.6,23.8"><span class="mono lt">0:20.4</span><div class="lb"><h3>Pause handling</h3><p>“Yeah, hang on.” The customer checks her app; the agent waits instead of filling the silence.</p></div><canvas class="mini" aria-hidden="true"></canvas></li>
+        <li data-w="20.6,24.6"><span class="mono lt">0:22.1</span><div class="lb"><h3>Backchannel</h3><p>“Take your time.” Jordan acknowledges the pause without taking the turn.</p></div><canvas class="mini" aria-hidden="true"></canvas></li>
+        <li data-w="27.3,31.3" data-band="29.1,29.5"><span class="mono lt">0:29.1</span><div class="lb"><h3>Interruption</h3><p>She cuts in: “No, no. It's Bay Street Grill.” 400 ms of overlap, and the agent yields.</p></div><canvas class="mini" aria-hidden="true"></canvas></li>
+        <li data-w="44,48" data-check="47.2"><span class="mono lt">0:47.2</span><div class="lb"><h3>End state</h3><p>Checked against the expected state at the end of the call: identity verified, duplicate TX-7315 flagged, provisional credit $86.40, confirmation SMS sent. <b class="pass-t">PASS</b></p></div><canvas class="mini" aria-hidden="true"></canvas></li>
+      </ol>
+      <aside class="dtrace" id="dtrace" aria-labelledby="dtH">
+        <h3 id="dtH">Decision trace</h3>
+        <p class="dt-note">Turn-level notes written by human reviewers on the same clock. Not model reasoning.</p>
+        <ol class="dt-list">
+          <li><span class="mono">0:12.0</span><p>Wait for the full answer: the customer first reads 5382. Do not submit those digits.</p></li>
+          <li><span class="mono">0:14.3</span><p>Digits corrected: use 5328 only after the corrected number is complete.</p></li>
+          <li><span class="mono">0:21.4</span><p>Customer checks the app: pause, leave the floor open.</p></li>
+          <li><span class="mono">0:22.1</span><p>Jordan backchannels: “Take your time” acknowledges the pause.</p></li>
+          <li><span class="mono">0:29.1</span><p>Customer interrupts: stop and listen; the merchant is wrong.</p></li>
+        </ol>
+      </aside>
+    </div>
+  </div>
+</section>
+
 <!-- 3 · WHAT WE SELL -->
 <section class="sec" id="sell">
   <div class="wrap">
@@ -150,22 +180,35 @@
         <p>Trained speakers role-play real service scenarios. Each speaker on their own channel. Overlaps, backchannels and barge-ins labeled. The agent uses tools on mock systems and the end state is checked. For voice agent and speech-to-speech model teams.</p>
       </a>
       <a class="scard" href="#video">
-        <img src="/assets/duplex/img/face-agent-measured.webp" alt="The agent's face with a measured landmark contour and expression scores." width="1400" height="788" loading="lazy" decoding="async" />
+        <img src="/assets/duplex/img/cs-banking.webp" alt="The banking customer on a video call from a hotel room, from the simulated sample session." width="1400" height="788" loading="lazy" decoding="async" />
         <span class="k">Video</span>
         <h3>The same calls, on camera</h3>
         <p>Both faces recorded, synced to the audio, with face mesh, expression scores, head pose and gaze per frame. Listener behavior (nods, glances, yielding) is the part avatars miss most. For real-time avatar companies.</p>
       </a>
       <a class="scard" href="#physical">
-        <img src="/assets/duplex/img/phys-kitchen-ceiling.webp" alt="Ceiling view of a chef and a humanoid plating the same dish side by side. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" />
+        <img src="/assets/duplex/img/phys-kitchen-wall.webp" alt="Wall camera view of a chef and a humanoid plating the same dish. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" />
         <span class="k">Physical</span>
         <h3>Expert first, then the humanoid</h3>
         <p>Multi-camera episodes on one clock, expert hands tracked, outcome checked against the lab's criteria. Exports in the LeRobot / RLDS format robotics teams already use. For humanoid labs.</p>
       </a>
     </div>
     <div class="benefits">
-      <div><h3>The benefit, plainly</h3><p>Models trained on turn-based or synthetic data fail at the moments that matter on a service call. Metari gives labs the real, messy, overlapping human version, with proof of whether the task got done.</p></div>
+      <div><h3>The benefit, plainly</h3><p>Models trained on turn-based or synthetic data fail at the moments that matter on a service call. Metari gives labs messy, overlapping human conversation, performed by trained speakers, with proof of whether the task got done.</p></div>
       <div><h3>Commercially licensable and consented</h3><p>The best public dyadic dataset, Meta Seamless Interaction, is licensed for non-commercial use only. Metari sessions are consented for commercial training. Custom scenarios on request: your industry, your failure case.</p></div>
     </div>
+  </div>
+</section>
+
+<!-- 3b · BUILT FOR -->
+<section class="sec built" id="built">
+  <div class="wrap">
+    <h2 class="h2 h2-sm">Built for</h2>
+    <dl class="built-list">
+      <div><dt>AI labs</dt><dd>Training speech-to-speech and full-duplex models: both channels, overlap labels, and held-out eval sets.</dd></div>
+      <div><dt>Voice agent companies</dt><dd>Scenario evals in your industry, with tool calls and end-state checks.</dd></div>
+      <div><dt>Real-time avatar companies</dt><dd>Two-face video with listener behavior measured on every frame.</dd></div>
+      <div><dt>Humanoid teams</dt><dd>Expert-first, multi-camera episodes on one clock, exported as LeRobot / RLDS.</dd></div>
+    </dl>
   </div>
 </section>
 
@@ -176,16 +219,17 @@
     <p class="sub">One scenario per industry, each built around the moment that trips up voice agents. Banking is shown from our simulated sample session; the other scenes are AI stand-ins until their sessions are recorded.</p>
     <div class="ind-grid">
       <figure class="icard"><div class="iimg"><img src="/assets/duplex/img/cs-banking.webp" alt="The banking customer on a video call from a hotel room." width="1400" height="788" loading="lazy" decoding="async" /><span class="tag t-real">Sample session, simulated</span></div><figcaption><b>Banking</b>Duplicate charge while traveling<span class="br">Breaks on: customer corrects the merchant mid-sentence</span></figcaption></figure>
-      <figure class="icard"><div class="iimg"><img src="/assets/duplex/img/cs-airline.webp" alt="An airline customer on a call at an airport gate. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div><figcaption><b>Airline</b>Rebooking after a delay<span class="br">Breaks on: interrupts the fare readback</span></figcaption></figure>
-      <figure class="icard"><div class="iimg"><img src="/assets/duplex/img/cs-telecom.webp" alt="A telecom customer at home checking her router during a call. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div><figcaption><b>Telecom</b>Internet down, router reset<span class="br">Breaks on: long pauses while the caller checks the lights</span></figcaption></figure>
-      <figure class="icard"><div class="iimg"><img src="/assets/duplex/img/cs-insurance.webp" alt="An insurance customer calling from the roadside. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div><figcaption><b>Insurance</b>First notice of a claim<span class="br">Breaks on: background traffic, self-corrections</span></figcaption></figure>
-      <figure class="icard"><div class="iimg"><img src="/assets/duplex/img/cs-healthcare.webp" alt="A healthcare customer on a call, reading from a letter. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div><figcaption><b>Healthcare</b>Appointment and coverage question<span class="br">Breaks on: slow speech, reading from a letter</span></figcaption></figure>
-      <figure class="icard"><div class="iimg"><img src="/assets/duplex/img/cs-retail.webp" alt="A retail customer on a call holding the wrong item. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div><figcaption><b>Retail</b>Wrong item delivered<span class="br">Breaks on: laughter and talking over the agent</span></figcaption></figure>
+      <figure class="icard"><div class="iimg"><img src="/assets/duplex/img/cs-airline.webp?v=2" alt="A woman at a crowded airport gate on a call, holding a boarding pass. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div><figcaption><b>Airline</b>Rebooking after a delay<span class="br">Breaks on: interrupts the fare readback</span></figcaption></figure>
+      <figure class="icard"><div class="iimg"><img src="/assets/duplex/img/cs-telecom.webp?v=2" alt="A man on a call reaching for his Wi-Fi router. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div><figcaption><b>Telecom</b>Internet down, router reset<span class="br">Breaks on: long pauses while he checks the router lights</span></figcaption></figure>
+      <figure class="icard"><div class="iimg"><img src="/assets/duplex/img/cs-insurance.webp?v=2" alt="A man on a call beside his car, which has a damaged front bumper. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div><figcaption><b>Insurance</b>First notice of a claim<span class="br">Breaks on: background traffic, self-corrections</span></figcaption></figure>
+      <figure class="icard"><div class="iimg"><img src="/assets/duplex/img/cs-healthcare.webp?v=2" alt="An older woman on the phone at her kitchen table, reading a letter. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div><figcaption><b>Healthcare</b>Appointment and coverage question<span class="br">Breaks on: slow speech, reading from a letter</span></figcaption></figure>
+      <figure class="icard"><div class="iimg"><img src="/assets/duplex/img/cs-retail.webp?v=2" alt="A woman on a call holding up the wrong sweater from a delivery box. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div><figcaption><b>Retail</b>Wrong item delivered<span class="br">Breaks on: laughter and talking over the agent</span></figcaption></figure>
     </div>
-    <div class="pair">
-      <figure><div class="pimg"><img src="/assets/duplex/img/agent-booth.webp" alt="An agent in a recording booth with a headset, working mock systems on a laptop. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div><figcaption>The agent side: one Metari booth, trained agents, real tools on mock systems.</figcaption></figure>
-      <figure><div class="pimg"><img src="/assets/duplex/img/console-hotel_eval.webp" alt="Metari console evaluation screen for a hotel voice session: expected and actual end state compared field by field." width="1600" height="900" loading="lazy" decoding="async" /><span class="tag t-real">Metari console</span></div><figcaption>Hospitality example in the console: expected and actual end state, field by field.</figcaption></figure>
-    </div>
+    <figure class="booth">
+      <div class="pimg"><img src="/assets/duplex/img/agent-booth.webp?v=2" alt="An agent in a headset in a foam-lined booth, working a support console. AI stand-in image." width="1400" height="783" loading="lazy" decoding="async" /><span class="tag t-ai">AI stand-in</span></div>
+      <figcaption>The agent side: one Metari booth, trained agents, real tools on mock systems.</figcaption>
+    </figure>
+  </div>
   </div>
 </section>
 
@@ -208,7 +252,8 @@
         <div class="ch-plot"><svg aria-hidden="true"></svg></div>
       </div>
       <div class="ch-axis mono" id="chAxis" aria-hidden="true"></div>
-      <ul class="ch-notes mono" aria-hidden="true"><li>she cuts in · 29.1 s</li><li>Jordan brow raise 0.92 · 29.5 s</li><li>looks down at screen · +20° · 31 to 33 s</li></ul>
+      <ul class="ch-notes mono" aria-hidden="true"><li>she cuts in · 29.1&nbsp;s</li><li>Jordan brow raise 0.92 · 29.5&nbsp;s</li><li>looks down at screen · +20° · 31 to 33&nbsp;s</li></ul>
+      <p class="ch-hint" aria-hidden="true">Hover the chart, or focus it and use the arrow keys, to read values.</p>
       <div class="ch-hover" id="chHover" aria-hidden="true"><i class="ch-x"></i><div class="ch-tip mono" id="chTip"></div></div>
       <p class="sr-only" id="chLive" aria-live="polite"></p>
     </div>
@@ -225,7 +270,7 @@
 <section class="sec" id="physical">
   <div class="wrap">
     <h2 class="h2">The expert does it first. Then the humanoid.</h2>
-    <p class="sub">A kitchen plating episode seen from the ceiling, the wall and the chef's own eyes, all on one clock, with the outcome checked against the lab's acceptance criteria. Metari does not build robots; labs train their own models. Captured in partner locations, not Metari-owned facilities.</p>
+    <p class="sub">A kitchen plating episode seen from the ceiling, the wall and the chef's own eyes, all on one clock, with the outcome checked against the lab's acceptance criteria. Metari does not build robots; labs train their own models. Capture is planned in partner locations, not Metari-owned facilities.</p>
     <div class="phys-grid" id="physGrid">
       <figure class="cam"><img src="/assets/duplex/img/phys-kitchen-ceiling.webp" alt="Ceiling camera: a chef and a humanoid plating fish side by side. Concept image." width="1400" height="783" loading="lazy" decoding="async" /><span class="chip">Ceiling cam</span><span class="chip tc mono">00:12.400</span></figure>
       <figure class="cam"><img src="/assets/duplex/img/phys-kitchen-wall.webp" alt="Wall camera: the same moment from a corner of the kitchen. Concept image." width="1400" height="783" loading="lazy" decoding="async" /><span class="chip">Wall cam</span><span class="chip tc mono">00:12.400</span></figure>
@@ -233,10 +278,10 @@
       <div class="trace" id="trace">
         <div class="tr-h"><span class="tr-t">Physical reasoning trace</span><span class="mono tr-r">run 14 · kitchen_plating_0418</span></div>
         <ol class="tr-list">
-          <li style="--c:#ff80c4"><span class="mono ts">00:11.80</span><div><span class="kk">Detected</span><span class="br2">Perception</span><p data-t="Sauce pooled 2 cm off center on plate 2">Sauce pooled 2 cm off center on plate 2</p></div></li>
-          <li style="--c:#c6ec78"><span class="mono ts">00:11.95</span><div><span class="kk">Retrieved</span><span class="br2">Memory</span><p data-t="Chef wipes the rim before garnish (demo 0418)">Chef wipes the rim before garnish (demo 0418)</p></div></li>
-          <li style="--c:#fff1d6"><span class="mono ts">00:12.10</span><div><span class="kk">Decided</span><span class="br2">Judgment</span><p data-t="Wipe rim, then place garnish at 2 o'clock">Wipe rim, then place garnish at 2 o'clock</p></div></li>
-          <li style="--c:#7ce4cc"><span class="mono ts">00:12.40</span><div><span class="kk">Created</span><span class="br2">Expert lessons</span><p data-t="New lesson: rim check before garnish">New lesson: rim check before garnish</p></div></li>
+          <li style="--c:#ff80c4"><span class="mono ts">00:11.80</span><div><span class="kk">Detected</span><p data-t="Sauce pooled 2 cm off center on plate 2">Sauce pooled 2 cm off center on plate 2</p></div></li>
+          <li style="--c:#c6ec78"><span class="mono ts">00:11.95</span><div><span class="kk">Retrieved</span><p data-t="Chef wipes the rim before garnish (demo 0418)">Chef wipes the rim before garnish (demo 0418)</p></div></li>
+          <li style="--c:#fff1d6"><span class="mono ts">00:12.10</span><div><span class="kk">Decided</span><p data-t="Wipe rim, then place garnish at 2 o'clock">Wipe rim, then place garnish at 2 o'clock</p></div></li>
+          <li style="--c:#7ce4cc"><span class="mono ts">00:12.40</span><div><span class="kk">Created</span><p data-t="New lesson: rim check before garnish">New lesson: rim check before garnish</p></div></li>
         </ol>
         <div class="tr-f"><span class="pill pass mono">Outcome · PASS</span><span class="tr-n">Concept visualization, illustrative</span></div>
       </div>
@@ -264,7 +309,6 @@
 <section class="sec" id="how">
   <div class="wrap">
     <h2 class="h2">Brief in. Scored episodes out.</h2>
-    <p class="sub">Failures become the next batch of briefs.</p>
     <div class="steps-wrap" id="stepsWrap">
       <svg class="loop" id="loopSvg" aria-hidden="true"><path id="loopPath" d="" /></svg>
       <ol class="steps" id="steps">
@@ -283,12 +327,27 @@
 <section class="sec" id="console">
   <div class="wrap">
     <h2 class="h2">See a session the way a lab does.</h2>
-    <div class="frost">
-      <figure><img src="/assets/duplex/img/console-capture.webp" alt="Console capture screen: the banking call with both faces, live transcript and tool calls landing." width="1600" height="900" loading="lazy" decoding="async" /><figcaption>Capture: the banking call at 0:48, tool calls landing</figcaption></figure>
-      <figure><img src="/assets/duplex/img/console-review.webp" alt="Console review screen: audio, gaze, face and body lanes with an event log." width="1600" height="900" loading="lazy" decoding="async" /><figcaption>Review: audio, gaze, face and body lanes, event log, decision trace</figcaption></figure>
-      <figure><img src="/assets/duplex/img/console-eval.webp" alt="Console evaluation screen: outcomes, tool calls and turn-taking." width="1600" height="900" loading="lazy" decoding="async" /><figcaption>Evaluation: outcomes, tool calls, turn-taking</figcaption></figure>
-      <figure><img src="/assets/duplex/img/console-hotel_eval.webp" alt="Console hotel evaluation: expected and actual end state compared field by field." width="1600" height="900" loading="lazy" decoding="async" /><figcaption>Hotel: expected and actual end state, field by field</figcaption></figure>
+    <div class="slider" id="slider" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Console stills. Use the left and right arrow keys to change slides.">
+      <div class="sl-view">
+        <div class="sl-track" id="slTrack">
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="1 of 4"><button class="sl-open" type="button" aria-label="Open the Capture screen full size"><img src="/assets/duplex/img/console-capture.webp" alt="Console capture screen: the banking call with both faces, live transcript and tool calls landing." width="1600" height="900" loading="lazy" decoding="async" /></button><figcaption><b>Capture.</b> The banking call mid-session: both faces on one clock, the live transcript, and each tool call landing with its arguments and latency.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="2 of 4"><button class="sl-open" type="button" aria-label="Open the Review screen full size"><img src="/assets/duplex/img/console-review.webp" alt="Console review screen: audio, gaze, face and body lanes with an event log." width="1600" height="900" loading="lazy" decoding="async" /></button><figcaption><b>Review.</b> Audio, gaze, face and body lanes on one timeline, the event log, and the reviewers' decision trace, so every label can be checked against the moment it marks.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="3 of 4"><button class="sl-open" type="button" aria-label="Open the Evaluation screen full size"><img src="/assets/duplex/img/console-eval.webp" alt="Console evaluation screen: outcomes, tool calls and turn-taking." width="1600" height="900" loading="lazy" decoding="async" /></button><figcaption><b>Evaluation.</b> The session's outcomes: each tool call checked, turn-taking measured, and the final account state compared with what was expected.</figcaption></figure>
+          <figure class="slide" role="group" aria-roledescription="slide" aria-label="4 of 4"><button class="sl-open" type="button" aria-label="Open the Hotel end state screen full size"><img src="/assets/duplex/img/console-hotel_eval.webp" alt="Console hotel evaluation: expected and actual end state compared field by field." width="1600" height="900" loading="lazy" decoding="async" /></button><figcaption><b>Hotel end state.</b> A hospitality voice session scored field by field: the expected reservation state against what the agent actually left in the system.</figcaption></figure>
+        </div>
+      </div>
+      <div class="sl-ctrl">
+        <button class="sl-btn" id="slPrev" type="button" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="sl-dots" id="slDots"></div>
+        <span class="mono sl-count" id="slCount" aria-live="polite">1 / 4</span>
+        <button class="sl-btn" id="slNext" type="button" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
     </div>
+    <dialog class="lightbox" id="lightbox" aria-label="Console still, full size">
+      <img id="lbImg" src="" alt="" />
+      <p class="lb-cap" id="lbCap"></p>
+      <button class="lb-close" id="lbClose" type="button" aria-label="Close">×</button>
+    </dialog>
     <div class="console-cta"><a href="#contact" class="btn btn-lg" data-inquiry="Other">Request a walkthrough</a><span class="fine">Stills from the Metari console, showing simulated sessions.</span></div>
   </div>
 </section>
@@ -397,12 +456,12 @@
 <footer class="foot">
   <div class="wrap foot-in">
     <div class="f-brand">
-      <img src="/assets/logo-nav.png" alt="Metari" width="1110" height="420" loading="lazy" />
+      <a href="#top" class="brand-link f-logo" aria-label="Metari home"><span class="brand"><span class="mt-mark"><svg viewBox="0 0 100 100" class="mt-svg" aria-hidden="true"><g class="mt-spin"><path d="M 50.0 3.0 L 54.59 38.91 L 83.23 16.77 L 61.09 45.41 L 97.0 50.0 L 61.09 54.59 L 83.23 83.23 L 54.59 61.09 L 50.0 97.0 L 45.41 61.09 L 16.77 83.23 L 38.91 54.59 L 3.0 50.0 L 38.91 45.41 L 16.77 16.77 L 45.41 38.91 Z" fill="url(#mtGlow)"/></g><circle class="mt-ring" cx="50" cy="50" r="9" fill="none" stroke="#2efea9" stroke-width="2.4"/><circle class="mt-ring mt-ring2" cx="50" cy="50" r="9" fill="none" stroke="#2efea9" stroke-width="2"/><circle class="mt-core" cx="50" cy="50" r="7" fill="#f2fff9"/></svg></span><span class="brand-word">METARI</span></span></a>
       <img class="f-badge" src="/assets/badges/nvidia-inception-program-badge-dark.svg" alt="Member of the NVIDIA Inception Program" width="93" height="40" loading="lazy" />
       <a href="mailto:steve@metari.io">steve@metari.io</a>
     </div>
     <nav class="f-links" aria-label="Footer">
-      <a href="#gap">The gap</a><a href="#voice">Voice</a><a href="#video">Video</a><a href="#physical">Physical</a><a href="#how">How it works</a><a href="#console">Console</a><a href="#datasheet">Datasheet</a><a href="#consent">Consent</a><a href="#contact">Contact</a>
+      <a href="#gap">The gap</a><a href="#labels">Labels</a><a href="#voice">Voice</a><a href="#video">Video</a><a href="#physical">Physical</a><a href="#how">How it works</a><a href="#console">Console</a><a href="#datasheet">Datasheet</a><a href="#consent">Consent</a><a href="#contact">Contact</a>
     </nav>
     <div class="f-legal">
       <p>© 2026 Metari</p>
@@ -413,6 +472,6 @@
 
 <!-- Vercel Web Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
-<script src="/assets/duplex/home.js?v=1" defer></script>
+<script src="/assets/duplex/home.js?v=2" defer></script>
 </body>
 </html>
