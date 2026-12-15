@@ -239,7 +239,7 @@ function initHero(S){
       else { ctx.strokeStyle = C.over; ctx.lineWidth = 1.3; ctx.stroke(); }
     });
     ctx.fillStyle = C.dim; ctx.font = '400 10.5px ' + SANS; ctx.textBaseline = 'middle';
-    var tl0 = 'tool calls'; ctx.fillText(tl0, x1 - ctx.measureText(tl0).width, dy);
+    var tl0 = 'Tool calls'; ctx.fillText(tl0, x0, dy - 14*k);
     // playhead
     var px0 = X(t);
     ctx.fillStyle = rgba(C.ink, 0.85); ctx.fillRect(Math.round(px0) - 0.5, 24*k, 1.5, dy - 30*k);
@@ -335,8 +335,8 @@ function initMesh(vC, vA){
       if(window.innerWidth < 900) return;
       var CONT = mod.FaceLandmarker.FACE_LANDMARKS_CONTOURS;
       var items = [
-        {v:vC, lm:lms[0], cv:vC.parentNode.querySelector('.mesh'), col:'rgba(58,155,224,0.6)'},
-        {v:vA, lm:lms[1], cv:vA.parentNode.querySelector('.mesh'), col:'rgba(24,174,116,0.6)'}
+        {v:vC, lm:lms[0], cv:vC.parentNode.querySelector('.mesh'), col:'rgba(58,155,224,0.85)'},
+        {v:vA, lm:lms[1], cv:vA.parentNode.querySelector('.mesh'), col:'rgba(24,174,116,0.85)'}
       ];
       var slow = 0, runs = 0, stopped = false;
       var draw = function(it, res){
@@ -346,22 +346,26 @@ function initMesh(vC, vA){
         ctx.clearRect(0,0,r.width,r.height);
         if(!res || !res.faceLandmarks || !res.faceLandmarks[0]) return;
         var p = res.faceLandmarks[0], W = r.width, H = r.height;
-        ctx.strokeStyle = it.col; ctx.lineWidth = 1; ctx.beginPath();
+        ctx.strokeStyle = it.col; ctx.lineWidth = 1.25; ctx.beginPath();
         CONT.forEach(function(c){ var a = p[c.start], b = p[c.end]; if(!a || !b) return; ctx.moveTo(a.x*W, a.y*H); ctx.lineTo(b.x*W, b.y*H); });
         ctx.stroke();
       };
+      var turn = 0, gap = 70;
       var step = function(){
         if(stopped) return;
         if(window.innerWidth < 900){ items.forEach(function(it){ it.cv.getContext('2d').clearRect(0,0,it.cv.width,it.cv.height); }); setTimeout(step, 500); return; }
-        var t0 = performance.now();
-        items.forEach(function(it){
-          if(it.v.readyState < 2 || it.v.paused) return;
+        if(document.hidden){ setTimeout(step, 500); return; }
+        var it = items[turn++ % 2], t0 = performance.now();
+        if(it.v.readyState >= 2 && !it.v.paused){
           try{ draw(it, it.lm.detectForVideo(it.v, performance.now())); }catch(e){}
-        });
+        }
         var dt = performance.now() - t0; runs++;
-        if(dt > 60) slow++;
-        if(runs > 10 && slow/runs > 0.5){ stopped = true; items.forEach(function(it){ it.cv.getContext('2d').clearRect(0,0,it.cv.width,it.cv.height); }); return; }
-        setTimeout(step, Math.max(40, 100 - dt));
+        if(runs > 12){                                   // ignore model warm-up
+          if(dt > 90) slow++; else slow = Math.max(0, slow - 1);
+          gap = slow > 8 ? 220 : slow > 3 ? 140 : 70;    // slow down on weak machines instead of stopping
+          if(slow > 40){ stopped = true; items.forEach(function(it){ it.cv.getContext('2d').clearRect(0,0,it.cv.width,it.cv.height); }); return; }
+        }
+        setTimeout(step, Math.max(16, gap - dt));
       };
       step();
     })
