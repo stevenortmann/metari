@@ -264,7 +264,7 @@ function initHero(S){
     mode = 'play'; toolSig = ''; esDone = null; rvfcT = null;
     try{ vC.currentTime = 0; vA.currentTime = 0; }catch(e){}
     var p1 = vC.play(), p2 = vA.play();
-    if(p1 && p1.catch) p1.catch(function(){ goStatic(); });
+    if(p1 && p1.catch) p1.catch(function(err){ if(err && err.name === 'NotAllowedError') goStatic(); });
     if(p2 && p2.catch) p2.catch(function(){});
   }
   function goStatic(){ staticMode = true; render(); }
@@ -305,9 +305,12 @@ function initHero(S){
   }
   onView($('#player'), function(v){ visible = v; }, 0);
   // autoplay can be refused (power saving); then show the still
-  var tryPlay = function(){ var p = vC.play(); if(p && p.catch) p.catch(function(){ goStatic(); }); var q = vA.play(); if(q && q.catch) q.catch(function(){}); };
+  var tryPlay = function(){ var p = vC.play(); if(p && p.catch) p.catch(function(err){ if(err && err.name === 'NotAllowedError') goStatic(); }); var q = vA.play(); if(q && q.catch) q.catch(function(){}); };
   if(vC.readyState >= 2) tryPlay(); else vC.addEventListener('loadeddata', tryPlay, {once:true});
   setTimeout(function(){ if(vC.paused && mode === 'play' && vC.currentTime === 0) goStatic(); }, 4000);
+  // leave the still as soon as playback actually runs (e.g. tab opened in background, or a late start)
+  vC.addEventListener('playing', function(){ if(staticMode){ staticMode = false; mode = 'play'; toolSig = ''; esDone = null; } });
+  document.addEventListener('visibilitychange', function(){ if(!document.hidden && staticMode && !RM){ tryPlay(); } });
   render();
   requestAnimationFrame(loop);
 
