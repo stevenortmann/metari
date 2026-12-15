@@ -55,9 +55,19 @@ $$('[data-inquiry]').forEach(function(el){ el.addEventListener('click', function
 /* ---------- physical: timecode + reasoning trace ---------- */
 (function(){
   var grid = $('#physGrid'); if(!grid) return;
-  var chips = $$('.chip.tc', grid), timer = null, t0 = 0;
-  function tick(){ var ms = 12000 + Math.floor((performance.now() - t0) % 900); var txt = '00:12.' + String(ms % 1000).padStart(3,'0'); chips.forEach(function(c){ c.textContent = txt; }); }
-  if(!RM){ onView(grid, function(v){ if(v && !timer){ t0 = performance.now(); timer = setInterval(tick, 33); } else if(!v && timer){ clearInterval(timer); timer = null; } }, 0.15); }
+  var cams = $$('figure.cam', grid).map(function(f){ return {v: $('video', f), c: $('.chip.tc', f)}; }), raf = null;
+  function fmt(t){ var s = Math.floor(t), ms = Math.floor((t - s)*1000); return '00:' + String(s).padStart(2,'0') + '.' + String(ms).padStart(3,'0'); }
+  function tick(){
+    var lead = cams[0] && cams[0].v, t = lead ? (lead.currentTime || 0) : 0;
+    cams.forEach(function(k, n){ if(!k.v) return; if(n && !k.v.paused && Math.abs(k.v.currentTime - t) > 0.12) k.v.currentTime = t; if(k.c) k.c.textContent = fmt(t); });
+    raf = requestAnimationFrame(tick);
+  }
+  if(!RM){
+    onView(grid, function(v){
+      cams.forEach(function(k){ if(!k.v) return; if(v){ var p = k.v.play(); if(p && p.catch) p.catch(function(){}); } else k.v.pause(); });
+      if(v && !raf) raf = requestAnimationFrame(tick); else if(!v && raf){ cancelAnimationFrame(raf); raf = null; }
+    }, 0.15);
+  }
 
   var tr = $('#trace'); if(!tr || RM) return;
   var items = $$('.tr-list li', tr), started = false;
@@ -138,6 +148,9 @@ $$('[data-inquiry]').forEach(function(el){ el.addEventListener('click', function
   }
   $('#slPrev').addEventListener('click', function(){ go(i-1); });
   $('#slNext').addEventListener('click', function(){ go(i+1); });
+  var sp = $('#slSidePrev'), sn = $('#slSideNext');
+  if(sp) sp.addEventListener('click', function(){ go(i-1); });
+  if(sn) sn.addEventListener('click', function(){ go(i+1); });
   sl.addEventListener('keydown', function(e){
     if(e.key === 'ArrowLeft'){ e.preventDefault(); go(i-1); } else if(e.key === 'ArrowRight'){ e.preventDefault(); go(i+1); }
   });
