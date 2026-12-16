@@ -3,6 +3,7 @@
 import { next, waitUntil } from '@vercel/functions';
 
 export const config = {
+  runtime: 'nodejs',
   matcher: ['/', '/((?!admin(?:/|$)|api/|_vercel/|assets/|.*\\.(?!html?$)[^/]+$).*)']
 };
 
