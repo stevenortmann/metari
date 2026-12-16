@@ -6,7 +6,7 @@
   /* chart marks: the Training & Evaluation Console palette (lanes are labeled, so color is not the only cue) */
   --d-cust:#3CC8F0;--d-agent:#2EFEA9;--d-over:#F2C94C;
   --maxw:1240px;--ease:cubic-bezier(.22,1,.36,1);
-  --mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;
+  --mono:"DM Mono",ui-monospace,Menlo,Consolas,monospace;
   --r-media:14px;
 }
 *{margin:0;padding:0;box-sizing:border-box}

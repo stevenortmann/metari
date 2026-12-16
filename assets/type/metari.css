@@ -1,0 +1,65 @@
+/* Metari typography. Local Latin fonts, with system fallbacks for other scripts.
+   The font licenses are included alongside these files. */
+@font-face {
+  font-family: "Bricolage Grotesque";
+  src: url("./bricolage-700.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Sans";
+  src: url("./dm-sans.woff2") format("woff2");
+  font-weight: 100 1000;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("./dm-mono.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "DM Mono";
+  src: url("./dm-mono-medium.woff2") format("woff2");
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("./instrument-italic.woff2") format("woff2");
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+}
+:root {
+  --mt-body: "DM Sans", system-ui, sans-serif;
+  --mt-heading: "Bricolage Grotesque", "DM Sans", system-ui, sans-serif;
+  --mt-mono: "DM Mono", ui-monospace, monospace;
+}
+body { font-family: var(--mt-body); }
+body :is(h1,h2,h3,h4,.h2,.disp) {
+  font-family: var(--mt-heading);
+  font-weight: 700;
+  font-optical-sizing: auto;
+}
+body h1 { letter-spacing: -.0234em; }
+body :is(h2,.h2) { letter-spacing: -.025em; }
+body :is(h3,h4) { letter-spacing: -.01em; }
+body :is(code,pre,kbd,samp,.mono) { font-family: var(--mt-mono); }
+/* Preserve the original wordmark and the type already inside graphics. */
+.brand-word { font-family: Inter,system-ui,sans-serif; }
+body :is(.btn,.tag,.nav-links .nav-login,.loop-toggle,.vd-ch button,.cform input,.cform select,.cform textarea) { font-family:var(--mt-body); }
+body :is(.built-list dt,.step .n,.earn-hero h1,.gate-card h1,.hero h1,.hero2 h1) {
+  font-family:var(--mt-heading);
+  font-weight:700;
+}
+body .eyebrow { font-family:var(--mt-mono); }
+body .xside h3 { font-family:var(--mt-mono);font-weight:500; }
+body.ws { font-family:var(--mt-body); }
+body .ws-title { font-family:var(--mt-heading);font-weight:700; }
+body .mono,body .ws-order { font-family:var(--mt-mono); }
+/* Keep the first line readable on narrow phones. */
+@media(max-width:380px) {
+  .hero-grid .hero-copy h1 { font-size:clamp(30px,9.2vw,35px); }
+  header.hero .hero-copy h1 { font-size:clamp(29px,8.6vw,32px); }
+}
