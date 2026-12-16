@@ -9,6 +9,81 @@
       "source": "/investor",
       "destination": "/investors",
       "permanent": false
+    },
+    {
+      "source": "/hospitality",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hospitality/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/hospitality/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/retail",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/retail/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/retail/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/health",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/health/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/health/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/food-service",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/food-service/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/food-service/index.html",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/gov",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/gov/",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/gov/index.html",
+      "destination": "/",
+      "permanent": true
     }
   ],
   "rewrites": [
