@@ -1,5 +1,5 @@
-// Only normal document navigations generate owner notifications. No browser scripts,
-// cookies, referrers, query strings or identity data are collected by this handler.
+// Normal document navigations only. The private console validates the signature
+// and keeps the activity log behind its owner check. No tracking cookie or script.
 import { next, waitUntil } from '@vercel/functions';
 
 export const config = {
@@ -27,8 +27,18 @@ function pageName(request) {
   return documents.has(path) ? path : undefined;
 }
 
-async function notify(path, key) {
-  const payload = JSON.stringify({ path, id: crypto.randomUUID(), at: Date.now() });
+function details(request) {
+  const h=request.headers;
+  let city='';
+  try { city=decodeURIComponent(h.get('x-vercel-ip-city')||'').slice(0,70); } catch {}
+  return {ip:(h.get('x-real-ip')||h.get('x-vercel-forwarded-for')||'').slice(0,48),
+    city,region:(h.get('x-vercel-ip-country-region')||'').slice(0,3),
+    country:(h.get('x-vercel-ip-country')||'').slice(0,2),
+    ua:(h.get('user-agent')||'').slice(0,360)};
+}
+
+async function notify(path, key, request) {
+  const payload = JSON.stringify({ path, id: crypto.randomUUID(), at: Date.now(), visitor: details(request) });
   const encoder = new TextEncoder();
   const secret = await crypto.subtle.importKey('raw', encoder.encode(key), { name: 'HMAC', hash: 'SHA-256' }, false, ['sign']);
   const bytes = await crypto.subtle.sign('HMAC', secret, encoder.encode(payload));
@@ -52,7 +62,7 @@ export default function middleware(request) {
     const secret = process.env.METARI_VIEW_SIGNING_KEY;
     if (process.env.VERCEL_ENV === 'production' && secret) {
       const path = pageName(request);
-      if (path) waitUntil(notify(path, secret).catch(() => console.warn('Page notification delayed')));
+      if (path) waitUntil(notify(path, secret, request).catch(() => console.warn('Page notification delayed')));
     }
   } catch {}
   return next();
