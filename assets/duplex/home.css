@@ -664,3 +664,11 @@ table.files th .sw{width:8px;height:8px;border-radius:2px;margin-right:10px;vert
   .vd-ch button{padding:7px 10px}
   .vd-cap{grid-column:1 / -1;order:3;white-space:normal}
 }
+
+/* console login (secondary to the primary CTA) */
+.nav-links .nav-login{display:inline-flex;align-items:center;justify-content:center;gap:7px;background:transparent;border:1px solid #2EFEA9;color:#2EFEA9;border-radius:8px;font:500 14px/1 Inter,system-ui,sans-serif;padding:8px 14px;text-decoration:none;transition:background-color .2s ease,color .2s ease,box-shadow .2s ease}
+.nav-links .nav-login .lock{width:14px;height:14px;flex-shrink:0}
+.nav-links .nav-login:hover,.nav-links .nav-login:focus-visible{background:#2EFEA9;border-color:#2EFEA9;color:#071611;box-shadow:0 0 0 4px rgba(46,254,169,.15),0 6px 22px rgba(46,254,169,.15)}
+@media (max-width:1000px){.nav-links .nav-login{padding:12px 16px;font-size:15px}.nav-links .nav-login+.btn{margin-top:10px}}
+.f-links .f-console{opacity:.75}
+@media (min-width:1001px) and (max-width:1180px){.nav-links{gap:20px}}
