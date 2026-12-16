@@ -1,0 +1,1597 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex">
+<title>Metari &mdash; An API to the physical world.</title>
+<meta name="description" content="Metari builds and operates the environments where physical work happens, then holds them still so humanoid progress can be measured. Collect, train, deploy." />
+<meta property="og:title" content="An API to the physical world." />
+<meta property="og:description" content="Metari builds and operates the environments where physical work happens, then holds them still so humanoid progress can be measured. Collect, train, deploy." />
+<meta property="og:image" content="https://metari.io/assets/og-brain.jpg?v=3" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:url" content="https://metari.io/" />
+<meta property="og:type" content="website" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="An API to the physical world." />
+<meta name="twitter:description" content="Metari builds and operates the environments where physical work happens, then holds them still so humanoid progress can be measured. Collect, train, deploy." />
+<meta name="twitter:image" content="https://metari.io/assets/og-brain.jpg?v=3" />
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --bg:#060709; --bg-2:#0E0F13; --panel:#121319; --line:rgba(255,255,255,0.09); --line-soft:rgba(255,255,255,0.055);
+    --text:#EEF0F3; --dim:#9BA0AB; --faint:#63666f; --accent:#2EFEA9; --accent-glow:rgba(46,254,169,0.45);
+    --maxw:1240px; --ease:cubic-bezier(0.22,1,0.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+  body{background:var(--bg);color:var(--text);font-family:'Inter',-apple-system,BlinkMacSystemFont,sans-serif;line-height:1.6;overflow-x:hidden;letter-spacing:-0.01em}
+  ::selection{background:var(--accent);color:#04120e}
+  a{color:inherit;text-decoration:none}
+  img{max-width:100%;height:auto;display:block}
+  .wrap{width:100%;max-width:var(--maxw);margin:0 auto;padding:0 32px}
+  .mono{font-family:'JetBrains Mono',monospace;letter-spacing:0}
+  .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
+  .eyebrow{display:inline-block;font-size:12px;letter-spacing:0.24em;text-transform:uppercase;color:var(--accent);margin-bottom:22px}
+  h1,h2,h3{letter-spacing:-0.03em;font-weight:600;line-height:1.06}
+  .reveal{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+  .reveal.d1{transition-delay:.08s}.reveal.d2{transition-delay:.16s}.reveal.d3{transition-delay:.24s}
+
+  /* NAV */
+  nav{position:fixed;top:0;left:0;right:0;z-index:60;transition:background .4s var(--ease),border-color .4s var(--ease);border-bottom:1px solid transparent}
+  nav.scrolled{background:rgba(6,7,9,0.78);backdrop-filter:blur(20px) saturate(140%);-webkit-backdrop-filter:blur(20px) saturate(140%);border-bottom:1px solid var(--line-soft)}
+  nav .wrap{display:flex;align-items:center;justify-content:space-between;height:76px}
+  .brand-logo{height:34px;width:auto}
+  .nav-links{display:flex;align-items:center;gap:26px}
+  .nav-links a.link{font-size:14px;color:var(--dim);transition:color .25s;white-space:nowrap}
+  .nav-links .btn{padding:10px 16px;font-size:13.5px}
+  .nav-links a.link:hover{color:var(--text)}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-size:14.5px;font-weight:500;padding:12px 22px;border-radius:10px;border:1px solid var(--line);color:var(--text);transition:all .25s var(--ease);white-space:nowrap;cursor:pointer;background:transparent;font-family:inherit}
+  .btn:hover{border-color:rgba(255,255,255,.3);background:rgba(255,255,255,.03);transform:translateY(-1px)}
+  .btn-primary{background:var(--accent);color:#03130c;border-color:var(--accent);font-weight:600}
+  .btn-primary:hover{background:#4affba;box-shadow:0 10px 34px var(--accent-glow)}
+  .btn-lg{padding:15px 28px;font-size:15px}
+  .nav-toggle{display:none;background:none;border:0;color:var(--text);cursor:pointer;font-size:22px}
+
+  section{position:relative}
+  .block{padding:130px 0;border-top:1px solid var(--line-soft)}
+  .sec-head{max-width:22ch}
+  h2.big{font-size:clamp(30px,4.2vw,54px)}
+  h2.big .dim{color:var(--faint)}
+  h2.big .accent{color:var(--accent)}
+  .lead{margin-top:22px;max-width:64ch;font-size:clamp(16px,1.4vw,19px);color:var(--dim)}
+  .concept-tag{display:inline-flex;align-items:center;gap:7px;font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:0.12em;text-transform:uppercase;color:var(--faint);border:1px solid var(--line-soft);border-radius:20px;padding:4px 10px}
+  .concept-tag::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--accent)}
+
+  /* HERO */
+  .hero{position:relative;min-height:100vh;display:flex;align-items:flex-end;overflow:hidden}
+  .hero-bg{position:absolute;inset:0;z-index:0}
+  .hero-bg img{width:100%;height:100%;object-fit:cover}
+  .hero-scrim{position:absolute;inset:0;z-index:1;background:linear-gradient(180deg,rgba(6,7,9,.55) 0%,rgba(6,7,9,.35) 40%,rgba(6,7,9,.85) 100%),linear-gradient(90deg,rgba(6,7,9,.7),rgba(6,7,9,.2) 70%)}
+  .hero .wrap{position:relative;z-index:3;padding-bottom:90px;padding-top:120px}
+  h1.hero-title{font-size:clamp(38px,6vw,76px);max-width:17ch}
+  h1.hero-title .accent{color:var(--accent)}
+  .hero-sub{margin-top:26px;max-width:56ch;font-size:clamp(16px,1.5vw,20px);color:var(--text);opacity:.92}
+  .hero-cta{margin-top:36px;display:flex;gap:14px;flex-wrap:wrap}
+  .hero-proc{margin-top:34px;font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--dim);letter-spacing:0.02em}
+  .hero-proc b{color:var(--accent);font-weight:500}
+
+  /* generic media */
+  .figure{position:relative;border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;background:var(--bg-2)}
+  .figure img{width:100%;height:100%;object-fit:cover}
+  .figure .cap{position:absolute;left:16px;bottom:14px;z-index:2}
+
+  /* MODEL 3 cols */
+  .cols3{margin-top:60px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .mcol{padding:34px 30px;border:1px solid var(--line-soft);border-radius:18px;background:var(--bg-2);transition:border-color .4s,transform .4s var(--ease)}
+  .mcol:hover{border-color:rgba(46,254,169,.28);transform:translateY(-3px)}
+  .mcol .ic{width:34px;height:34px;color:var(--accent);margin-bottom:20px}
+  .mcol .step{font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--faint)}
+  .mcol h3{margin-top:8px;font-size:22px}
+  .mcol p{margin-top:12px;font-size:15px;color:var(--dim)}
+
+  /* CAMPUS selector */
+  .campus-stage{margin-top:56px;display:grid;grid-template-columns:1.5fr 1fr;gap:28px;align-items:stretch}
+  .campus-media{position:relative;border:1px solid var(--line-soft);border-radius:20px;overflow:hidden;aspect-ratio:16/10;background:var(--bg-2)}
+  .campus-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .7s var(--ease)}
+  .campus-media img.on{opacity:1}
+  .campus-media .cscrim{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,transparent 55%,rgba(6,7,9,.75))}
+  .campus-media .clabel{position:absolute;left:22px;bottom:20px;z-index:3;max-width:80%}
+  .campus-media .clabel h3{font-size:22px}
+  .campus-media .clabel p{margin-top:6px;font-size:14px;color:var(--dim)}
+  .campus-media .concept-tag{position:absolute;right:16px;top:16px;z-index:3;background:rgba(6,7,9,.5)}
+  .campus-picker{display:flex;flex-direction:column;gap:12px;justify-content:center}
+  .cpick{text-align:left;padding:20px 22px;border:1px solid var(--line-soft);border-radius:14px;background:transparent;color:var(--text);cursor:pointer;transition:all .3s var(--ease);font-family:inherit}
+  .cpick:hover{border-color:var(--line)}
+  .cpick.active{border-color:var(--accent);background:rgba(46,254,169,.06)}
+  .cpick .k{font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .cpick.active .k{color:var(--accent)}
+  .cpick .t{margin-top:6px;font-size:18px;font-weight:600}
+  .campus-more{margin-top:28px}
+
+  /* GALLERY modal */
+  .modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;background:rgba(3,4,6,.9);backdrop-filter:blur(6px);padding:24px}
+  .modal.open{display:flex}
+  .modal-close{position:absolute;top:20px;right:24px;background:none;border:0;color:var(--text);font-size:30px;cursor:pointer;line-height:1;z-index:5}
+  .gallery-inner{width:100%;max-width:1200px;max-height:90vh;overflow:auto}
+  .gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+  .gitem{border:1px solid var(--line-soft);border-radius:14px;overflow:hidden;background:var(--bg-2)}
+  .gitem img{width:100%;aspect-ratio:16/10;object-fit:cover}
+  .gitem .gc{padding:12px 14px}
+  .gitem .gc h4{font-size:14.5px;font-weight:600}
+  .gitem .gc p{font-size:12.5px;color:var(--dim);margin-top:3px}
+
+  /* FILM modal */
+  .film-modal .film-box{width:100%;max-width:1100px}
+  .film-modal video{width:100%;border-radius:14px;border:1px solid var(--line-soft);background:#000}
+  .hero-film-poster{position:relative}
+#brain{--panel:rgba(8,16,19,.86);--line:rgba(170,255,225,.12);--line2:rgba(170,255,225,.28);--hold:#ffb36b;--mono:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace;background:#05080a;color:var(--text)}
+#brain .mb-eyebrow{font-family:var(--mono);font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--accent)}
+#brain h2,#brain h3,#brain h4{margin:0}#brain p{margin:0}#brain ol{margin:0;padding:0}
+#brain{position:relative;height:640vh}
+#brain .pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden}
+#brain .pin canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#brain .pin .vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(60% 60% at 50% 50%,transparent 40%,rgba(5,8,10,.75) 100%)}
+#brain .title{position:absolute;left:0;right:0;top:12vh;text-align:center;pointer-events:none;padding:0 16px}
+#brain .title h2{font-size:clamp(30px,4.6vw,60px);font-weight:600;letter-spacing:-.035em;line-height:1.05;text-wrap:balance}
+#brain .title p{margin:12px auto 0;color:var(--dim);font-size:clamp(15px,1.4vw,18px);max-width:52ch}
+#brain .closing{position:absolute;left:0;right:0;bottom:0;padding-top:120px!important;padding-bottom:11vh!important;background:linear-gradient(180deg,transparent,rgba(5,8,10,.92) 55%);text-align:center;pointer-events:none;padding:0 16px}
+#brain .closing h3{font-size:clamp(26px,3.6vw,46px);font-weight:600;letter-spacing:-.03em;line-height:1.1;text-wrap:balance}
+#brain .closing h3 span{color:var(--faint)}
+#brain .layer{position:absolute;inset:0;pointer-events:none}
+#brain .card{position:absolute;left:0;top:0;transform-origin:0 0;border-radius:10px;overflow:hidden;border:1px solid rgba(132,202,255,.8);box-shadow:0 20px 70px rgba(0,0,0,.55);will-change:transform,width,height;background:#000}
+#brain .card img{width:100%;height:100%;object-fit:cover;display:block}
+#brain .card .hud{position:absolute;left:12px;top:10px;display:flex;align-items:center;gap:8px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:#fff;text-shadow:0 1px 6px #000}
+#brain .card .hud i{width:7px;height:7px;border-radius:50%;background:#ff5a4f;box-shadow:0 0 8px #ff5a4f}
+#brain .card .tagx{position:absolute;right:12px;top:10px;font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.75)}
+#brain .card .inset{position:absolute;right:12px;bottom:12px;width:34%;aspect-ratio:16/9;border-radius:6px;overflow:hidden;border:1.5px solid var(--accent);box-shadow:0 0 24px rgba(46,254,169,.4);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .4s}
+#brain .card .inset.on{opacity:1;transform:none}
+#brain .card .inset span{position:absolute;left:6px;bottom:4px;font-family:var(--mono);font-size:9.5px;color:#fff;text-shadow:0 1px 4px #000;letter-spacing:.08em;text-transform:uppercase}
+#brain .mb-trace{position:absolute;width:min(360px,calc(100vw - 32px));background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 16px 14px;backdrop-filter:blur(8px);opacity:0;transition:opacity .35s}
+#brain .mb-trace .mb-k{font-family:var(--mono);font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+#brain .mb-trace h4{font-size:20px;font-weight:600;letter-spacing:-.02em;margin:4px 0 10px;line-height:1.2}
+#brain .mb-trace ol{list-style:none;display:flex;flex-direction:column;gap:2px}
+#brain .mb-trace li{display:grid;grid-template-columns:10px minmax(0,1fr);gap:10px;padding:6px 6px;border-radius:8px;opacity:.28;transition:opacity .3s,background .3s}
+#brain .mb-trace li.on{opacity:1}
+#brain .mb-trace li.cur{background:rgba(255,255,255,.05)}
+#brain .mb-trace li i{width:7px;height:7px;border-radius:50%;margin-top:6px;background:var(--c)}
+#brain .mb-trace li b{display:block;font-family:var(--mono);font-size:9.5px;letter-spacing:.12em;text-transform:uppercase;font-weight:500;color:var(--c)}
+#brain .mb-trace li span{font-size:13.5px;line-height:1.35}
+#brain .out{margin-top:10px;font-size:13px;font-weight:600;color:var(--o);opacity:0;transition:opacity .4s}
+#brain .out.on{opacity:1}
+#brain .prog{position:absolute;right:max(16px,env(safe-area-inset-right,0px));top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:10px}
+#brain .prog i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.18);transition:background .3s,transform .3s}
+#brain .prog i.on{background:var(--accent);transform:scale(1.4)}
+@media (max-width:820px){#brain .prog{display:none}#brain .mb-trace li:not(.cur){display:none}#brain .mb-trace ol{min-height:44px}#brain .mb-trace{padding:12px}#brain .mb-trace h4{font-size:17px}#brain .mb-trace li span{font-size:12.5px}}
+
+.hero.cover .hero-bg{display:none}
+.hero.cover{background:transparent!important;z-index:2}
+.hero.cover .hero-scrim{background:linear-gradient(90deg,rgba(4,7,8,.85) 0%,rgba(4,7,8,.55) 32%,rgba(4,7,8,0) 58%)!important}
+@media (max-width:820px){.hero.cover .hero-scrim{background:linear-gradient(180deg,rgba(4,7,8,0) 0%,rgba(4,7,8,.35) 35%,rgba(4,7,8,.9) 70%)!important}}
+#brain{z-index:1}
+</style>
+<style>
+.envx-grid{margin-top:50px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.envx{padding:22px;border:1px solid var(--line-soft);border-radius:15px;background:var(--bg-2);min-height:190px;position:relative;overflow:hidden}.envx:after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--accent);opacity:.45}.envx .ek{font:10px 'JetBrains Mono',monospace;letter-spacing:.13em;color:var(--accent);text-transform:uppercase}.envx h3{font-size:18px;margin-top:10px}.envx p{font-size:13px;color:var(--dim);margin-top:9px}.envx .es{font:10px 'JetBrains Mono',monospace;color:var(--faint);margin-top:14px}.care-grid{margin-top:46px;display:grid;grid-template-columns:1fr 1fr;gap:24px}.care-card{padding:28px;border:1px solid var(--line-soft);border-radius:16px;background:var(--bg-2)}.care-card h3{font-size:22px}.care-list{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}.care-list span{padding:7px 9px;border:1px solid var(--line-soft);border-radius:999px;font:10px 'JetBrains Mono',monospace;color:var(--dim)}.care-flow{margin-top:22px;padding:18px;border:1px solid rgba(46,254,169,.18);border-radius:12px;font:11px 'JetBrains Mono',monospace;color:var(--dim)}.care-flow b{color:var(--accent)}.readiness{margin-top:30px;display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.ready-m{padding:18px;border:1px solid var(--line-soft);border-radius:12px;background:var(--bg-2)}.ready-m b{font-size:24px}.ready-m span{display:block;color:var(--dim);font-size:12px;margin-top:4px}.sensor-strip{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}.sensor-strip span{padding:8px 10px;border:1px solid var(--line-soft);border-radius:999px;font:10px 'JetBrains Mono',monospace;color:var(--dim)}@media(max-width:960px){.envx-grid{grid-template-columns:1fr 1fr}.care-grid{grid-template-columns:1fr}.readiness{grid-template-columns:1fr 1fr}}@media(max-width:560px){.envx-grid,.readiness{grid-template-columns:1fr}}
+</style></head>
+<body>
+<style>
+  /* DATA EXAMPLE */
+  .data-ex{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .de-media{position:relative;border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;aspect-ratio:16/11;background:var(--bg-2)}
+  .de-media img{width:100%;height:100%;object-fit:cover}
+  .de-media .concept-tag{position:absolute;left:16px;top:16px;z-index:3;background:rgba(6,7,9,.5)}
+  .de-steps{display:flex;gap:10px;margin-bottom:24px}
+  .de-tab{flex:1;text-align:left;padding:14px 16px;border:1px solid var(--line-soft);border-radius:12px;background:transparent;color:var(--dim);cursor:pointer;transition:all .3s;font-family:inherit}
+  .de-tab .n{font-family:'JetBrains Mono',monospace;font-size:11px;color:var(--faint)}
+  .de-tab .l{display:block;margin-top:5px;font-size:15px;font-weight:600;color:var(--text)}
+  .de-tab.active{border-color:var(--accent);background:rgba(46,254,169,.06)}
+  .de-tab.active .n{color:var(--accent)}
+  .de-panel{border:1px solid var(--line-soft);border-radius:14px;background:var(--bg-2);overflow:hidden}
+  .de-row{display:flex;justify-content:space-between;gap:16px;padding:16px 20px;border-top:1px solid var(--line-soft);font-size:14.5px}
+  .de-row:first-child{border-top:0}
+  .de-row .rk{color:var(--faint);font-family:'JetBrains Mono',monospace;font-size:12px;letter-spacing:.06em}
+  .de-row .rv{text-align:right;color:var(--text)}
+  .de-row .rv.ok{color:var(--accent)}
+
+  /* EVALUATION */
+  .eval-grid{margin-top:56px;display:grid;grid-template-columns:1fr 1fr 1fr;gap:20px}
+  .eval-card{border:1px solid var(--line-soft);border-radius:16px;background:var(--bg-2);overflow:hidden}
+  .eval-card .ehead{padding:16px 20px;border-bottom:1px solid var(--line-soft);font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--dim)}
+  .eval-card.obs .ehead{color:var(--accent)}
+  .eval-card .fig{aspect-ratio:16/11;overflow:hidden}
+  .eval-card .fig img{width:100%;height:100%;object-fit:cover}
+  .eval-card .ebody{padding:20px}
+  .eval-card p{font-size:14.5px;color:var(--dim)}
+  .obs-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+  .obs-list li{font-size:14.5px;color:var(--text);padding-left:22px;position:relative}
+  .obs-list li::before{content:"";position:absolute;left:2px;top:8px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .obs-list li span{display:block;color:var(--faint);font-size:12.5px;margin-top:2px}
+
+  /* WHY */
+  .why-grid{margin-top:56px;display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+  .why-card{padding:32px;border:1px solid var(--line-soft);border-radius:16px;background:var(--bg-2)}
+  .why-card .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .why-card h3{margin-top:14px;font-size:21px}
+  .why-card p{margin-top:11px;font-size:15px;color:var(--dim)}
+  .loop{margin-top:34px;display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:26px 28px;border:1px solid var(--line-soft);border-radius:16px;background:linear-gradient(150deg,rgba(46,254,169,.06),transparent)}
+  .loop .node{font-size:14.5px;font-weight:600}
+  .loop .arw{color:var(--accent);font-family:'JetBrains Mono',monospace}
+  .loop .ret{width:100%;margin-top:6px;font-size:12.5px;color:var(--faint);font-family:'JetBrains Mono',monospace}
+  .loopfig{margin:34px 0 0;padding:26px 28px;border:1px solid var(--line-soft);border-radius:16px;
+    background:linear-gradient(150deg,rgba(46,254,169,.06),transparent);overflow-x:auto}
+  .loopdia{width:100%;min-width:560px;height:auto;display:block}
+  .ld-ring{fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:3 6}
+  .ld-arc{fill:none;stroke:var(--accent);stroke-width:2;opacity:.75}
+  .ld-head{fill:var(--accent)}
+  .ld-box{fill:var(--panel);stroke:var(--accent);stroke-width:1.4;opacity:.95}
+  .ld-box-x{fill:var(--bg-2);stroke:var(--dim);stroke-width:1.4}
+  .ld-num{fill:var(--accent);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em}
+  .ld-num-x{fill:var(--dim);font-family:'JetBrains Mono',monospace;font-size:11px;letter-spacing:.12em}
+  .ld-title{fill:var(--text);font-size:14px;font-weight:600}
+  .ld-edge{fill:var(--faint);font-family:'JetBrains Mono',monospace;font-size:10.5px;letter-spacing:.1em}
+  .ld-mid{fill:var(--text);font-size:14.5px;font-weight:600}
+  .ld-sub{fill:var(--accent);font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:.14em}
+  .loop-steps{display:none}
+  @media(max-width:700px){
+    .loopfig{overflow-x:visible;padding:22px}
+    .loopdia{display:none}
+    .loop-steps{display:grid;gap:14px}
+    .loop-step{padding-left:14px;border-left:2px solid var(--accent)}
+    .loop-step .n{font-size:11px;letter-spacing:.12em;color:var(--accent);font-family:'JetBrains Mono',monospace;text-transform:uppercase}
+    .loop-step h4{margin:4px 0 0;font-size:15px;font-weight:600;color:var(--text)}
+  }
+
+  /* ENGAGEMENT */
+  .engage-grid{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .engage-card{padding:32px;border:1px solid var(--line-soft);border-radius:16px;background:var(--bg-2);display:flex;flex-direction:column}
+  .engage-card .k{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .engage-card h3{margin-top:14px;font-size:20px}
+  .engage-card p{margin-top:11px;font-size:14.5px;color:var(--dim);flex:1}
+  .engage-card .btn{margin-top:22px;width:100%}
+
+  /* FOUNDER */
+  .founder-inner{margin-top:52px;max-width:900px}
+  .f-quote{font-size:clamp(22px,2.4vw,30px);font-weight:500;line-height:1.3;letter-spacing:-.02em}
+  .f-quote .accent{color:var(--accent)}
+  .f-bio{margin-top:22px;font-size:15.5px;color:var(--dim);max-width:64ch}
+  .f-name{margin-top:24px;display:flex;align-items:center;gap:14px}
+  .f-name .nm{font-weight:600}
+  .f-name .rl{color:var(--faint);font-size:14px}
+
+  /* CONTACT */
+  .contact{border-top:1px solid var(--line-soft);padding:130px 0}
+  .contact-inner{max-width:720px;margin:0 auto;text-align:center}
+  .cform{max-width:560px;margin:40px auto 0;text-align:left;display:flex;flex-direction:column;gap:14px}
+  .cf-row{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  .cform input,.cform select,.cform textarea{width:100%;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:10px;padding:13px 15px;color:var(--text);font-family:inherit;font-size:15px;transition:border-color .25s,background .25s}
+  .cform input::placeholder,.cform textarea::placeholder{color:var(--faint)}
+  .cform select{color:var(--dim)}
+  .cform input:focus,.cform select:focus,.cform textarea:focus{outline:none;border-color:var(--accent);background:rgba(255,255,255,.05)}
+  .cform textarea{resize:vertical;min-height:96px}
+  .cf-hp{position:absolute;left:-9999px}
+  .cf-status{min-height:20px;font-size:14px;color:var(--dim);text-align:center}
+  .cf-status.ok{color:var(--accent)}
+
+  /* FOOTER */
+  footer{border-top:1px solid var(--line-soft);padding:56px 0 46px}
+  footer .wrap{display:flex;justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:36px}
+  footer .fnote{font-size:13px;color:var(--faint);max-width:36ch;margin-top:16px;line-height:1.6}
+  footer .fcols{display:flex;gap:64px;flex-wrap:wrap}
+  footer .fcol h4{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:14px}
+  footer .fcol a{display:block;font-size:14px;color:var(--dim);margin-bottom:10px;transition:color .25s}
+  footer .fcol a:hover{color:var(--text)}
+  .fbottom{margin-top:46px;padding-top:24px;border-top:1px solid var(--line-soft);display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--faint)}
+
+  @media (max-width:960px){
+    .wrap{padding:0 22px}
+    .nav-links{position:fixed;top:76px;left:0;right:0;background:rgba(6,7,9,.97);backdrop-filter:blur(20px);flex-direction:column;align-items:flex-start;gap:0;padding:12px 22px 22px;border-bottom:1px solid var(--line-soft);transform:translateY(-140%);transition:transform .35s var(--ease);height:auto}
+    .nav-links.open{transform:none}
+    .nav-links a.link{width:100%;padding:14px 0;border-bottom:1px solid var(--line-soft);font-size:16px}
+    .nav-links .btn{width:100%;margin-top:14px}
+    .nav-toggle{display:block}
+    .block{padding:88px 0}
+    .cols3,.eval-grid,.engage-grid{grid-template-columns:1fr}
+    .why-grid{grid-template-columns:1fr}
+    .campus-stage{grid-template-columns:1fr}
+    .data-ex{grid-template-columns:1fr}
+    .gallery-grid{grid-template-columns:1fr 1fr}
+    .cf-row{grid-template-columns:1fr}
+  }
+  @media (max-width:560px){ .gallery-grid{grid-template-columns:1fr} .hero-cta{flex-direction:column;align-items:stretch} .de-steps{flex-direction:column} }
+  @media (prefers-reduced-motion:reduce){ .reveal{opacity:1!important;transform:none!important} *{scroll-behavior:auto} .campus-media img{transition:none} }
+  .brand{display:flex;align-items:center;gap:12px}
+  .brand-word{font-weight:600;font-size:21px;letter-spacing:.16em;color:var(--text)}
+  .mt-defs{position:absolute;width:0;height:0;overflow:hidden}
+  .mt-mark{display:inline-flex;width:36px;height:36px;align-items:center;justify-content:center;filter:drop-shadow(0 0 5px rgba(46,254,169,.7));animation:mtBreathe 2.8s ease-in-out infinite}
+  .mt-mark .mt-svg{width:100%;height:100%;display:block}
+  .mt-spin{transform-box:fill-box;transform-origin:center;animation:mtSpin 20s linear infinite}
+  .mt-core{transform-box:fill-box;transform-origin:center;animation:mtCorePulse 2.6s ease-in-out infinite}
+  .mt-ring{transform-box:fill-box;transform-origin:center;animation:mtPing 2.6s ease-out infinite}
+  .mt-ring2{animation-delay:1.3s}
+  @keyframes mtSpin{to{transform:rotate(360deg)}}
+  @keyframes mtPing{0%{transform:scale(.5);opacity:.9}65%{opacity:0}100%{transform:scale(2.8);opacity:0}}
+  @keyframes mtCorePulse{0%,100%{transform:scale(.82)}50%{transform:scale(1.12)}}
+  @keyframes mtBreathe{0%,100%{transform:scale(.9);opacity:.82}50%{transform:scale(1.07);opacity:1}}
+  @media (prefers-reduced-motion:reduce){.mt-mark,.mt-spin,.mt-core,.mt-ring{animation:none}}
+  .carousel{position:relative;margin-top:44px}
+  .car-track{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-behavior:smooth;padding:0 max(32px,calc((100vw - var(--maxw))/2 + 32px));-ms-overflow-style:none;scrollbar-width:none}
+  .car-track::-webkit-scrollbar{display:none}
+  .car-slide{flex:0 0 auto;width:min(62vw,760px);scroll-snap-align:center;border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;background:var(--bg-2)}
+  .car-slide img{width:100%;aspect-ratio:16/9;object-fit:cover}
+  .car-slide figcaption{padding:15px 20px}
+  .car-slide figcaption h4{font-size:15.5px;font-weight:600}
+  .car-slide figcaption p{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint);margin-top:3px;font-family:'JetBrains Mono',monospace}
+  .car-btn{position:absolute;top:38%;transform:translateY(-50%);z-index:5;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:rgba(6,7,9,.7);backdrop-filter:blur(8px);color:var(--text);font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all .25s}
+  .car-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .car-btn.prev{left:20px}.car-btn.next{right:20px}
+  .split2{margin-top:56px;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
+  .split2 .fig{border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;aspect-ratio:16/11;position:relative}
+  .split2 .fig img{width:100%;height:100%;object-fit:cover}
+  .split2 .fig .concept-tag{position:absolute;left:16px;top:16px;background:rgba(6,7,9,.5)}
+  .pt-list{list-style:none;display:flex;flex-direction:column;gap:18px}
+  .pt-list li{padding-left:26px;position:relative;font-size:15.5px;color:var(--text)}
+  .pt-list li::before{content:"";position:absolute;left:2px;top:9px;width:7px;height:7px;border-radius:50%;background:var(--accent)}
+  .pt-list li span{display:block;color:var(--dim);font-size:14px;margin-top:3px}
+  .rev-grid{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+  .rev-card.rev-wide{grid-column:1/-1}
+  .rev-card{padding:30px;border:1px solid var(--line-soft);border-radius:16px;background:var(--bg-2)}
+  .rev-card .ph{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+  .rev-card.soon .ph{color:var(--faint)}
+  .rev-card h3{margin-top:14px;font-size:19px}
+  .rev-card p{margin-top:10px;font-size:14.5px;color:var(--dim)}
+  @media (max-width:960px){.split2{grid-template-columns:1fr}.rev-grid{grid-template-columns:1fr}}
+  @media (max-width:700px){.car-slide{width:85vw}.car-btn{display:none}}
+  .block-tight{padding:70px 0}
+  /* ===== STORY PASS ===== */
+  /* brand mark animates (slow spin, breathing glow, pulse rings); off under reduced motion */
+  @media (prefers-reduced-motion:reduce){.mt-ring{display:none}}
+
+  /* hero: deck cover */
+  .hero.cover{min-height:100svh;align-items:center}
+  .hero.cover .hero-bg{overflow:hidden;background:#05080a}
+  .hero.cover .hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:22% 50%;transform-origin:62% 55%}
+  @media (prefers-reduced-motion:no-preference){.hero.cover .hero-bg img{animation:heroPush 16s cubic-bezier(.2,.7,.2,1) both}}
+  @keyframes heroPush{from{transform:scale(1.07)}to{transform:scale(1)}}
+  .hero.cover .hero-scrim{background:linear-gradient(90deg,rgba(4,7,8,.92) 0%,rgba(4,7,8,.72) 30%,rgba(4,7,8,.18) 52%,rgba(4,7,8,0) 70%),linear-gradient(180deg,rgba(4,7,8,.55) 0%,rgba(4,7,8,0) 18%,rgba(4,7,8,0) 70%,rgba(4,7,8,.95) 100%)}
+  .hero.cover .wrap{padding-top:140px;padding-bottom:120px}
+  .hero.cover h1.hero-title{font-size:clamp(44px,6.2vw,92px);line-height:.98;letter-spacing:-.035em;max-width:11ch}
+  .hero.cover .hero-sub{max-width:44ch;color:#D6DEDA}
+  .hero.cover .hero-tag{top:auto;bottom:24px;right:28px}
+  .aud2{margin-top:56px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:820px;border-top:1px solid rgba(255,255,255,.14)}
+  .aud2 a{display:block;padding:18px 22px 4px 0;margin-right:22px;transition:color .25s}
+  .aud2 a+a{padding-left:22px;border-left:1px solid rgba(255,255,255,.1)}
+  .aud2 .k{display:block;font:10.5px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .aud2 b{display:block;margin-top:8px;font-size:15px;font-weight:500;line-height:1.35;color:#E7EEEA}
+  .aud2 a:hover b{color:#fff}
+  .aud2 i{font-style:normal;color:var(--accent);margin-left:4px;transition:margin .25s}
+  .aud2 a:hover i{margin-left:9px}
+  @media (max-width:960px){
+    .hero.cover{align-items:flex-end}
+    .hero.cover .hero-bg{bottom:auto;height:86svh}
+    .hero.cover .hero-bg:after{content:"";position:absolute;left:0;right:0;bottom:0;height:30%;background:linear-gradient(180deg,rgba(5,8,10,0),#05080a)}
+    .hero.cover{background:#05080a}
+    .hero.cover .hero-bg img{object-position:50% 40%}
+    .hero.cover .hero-scrim{background:linear-gradient(180deg,rgba(4,7,8,.55) 0%,rgba(4,7,8,0) 22%,rgba(4,7,8,.35) 48%,rgba(4,7,8,.96) 76%)}
+    .hero.cover .wrap{padding-top:52vh;padding-bottom:64px}
+    .aud2{grid-template-columns:1fr;margin-top:36px}
+    .aud2 a,.aud2 a+a{padding:14px 0;margin:0;border-left:0;border-bottom:1px solid rgba(255,255,255,.08)}
+    .hero.cover .hero-tag{bottom:auto;top:88px;right:16px}
+  }
+
+  /* problem */
+  .prob{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+  .prob figure{margin:0}
+  .prob .ph{position:relative;aspect-ratio:16/10;border-radius:14px;overflow:hidden;background:var(--bg-2)}
+  .prob .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+  .prob figure:hover .ph img{transform:scale(1.03)}
+  .prob figcaption{margin-top:18px}
+  .prob figcaption .n{display:block;font:12px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--accent)}
+  .prob figcaption b{display:block;margin-top:6px;font-size:21px;font-weight:600;letter-spacing:-.015em}
+  .prob figcaption .d{display:block;margin-top:4px;font-size:15px;color:var(--dim)}
+  .prob-close{margin-top:52px;font-size:clamp(20px,2.2vw,28px);font-weight:600;letter-spacing:-.02em;line-height:1.3;max-width:34ch;color:#fff}
+  .prob-close em{font-style:normal;color:var(--accent)}
+  @media (max-width:960px){.prob{grid-template-columns:1fr;gap:30px}}
+
+  /* film */
+  .film-frame{position:relative;margin-top:48px;border-radius:20px;overflow:hidden;background:#05080a;aspect-ratio:16/9;box-shadow:0 50px 140px rgba(0,0,0,.55)}
+  .film-frame video,.film-frame>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .film-frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(5,8,10,0) 55%,rgba(5,8,10,.82) 100%)}
+  .film-ov{position:absolute;left:28px;right:28px;bottom:24px;z-index:2;display:flex;justify-content:space-between;align-items:flex-end;gap:18px;flex-wrap:wrap}
+  .film-steps{display:flex;gap:8px;flex-wrap:wrap}
+  .film-steps span{padding:7px 11px;border:1px solid rgba(255,255,255,.18);border-radius:999px;background:rgba(5,8,10,.45);backdrop-filter:blur(8px);font:10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#cfe0d8;transition:all .4s}
+  .film-steps span.on{border-color:var(--accent);color:#fff;background:rgba(46,254,169,.16)}
+  .film-ctl{display:flex;gap:10px;align-items:center}
+  .film-ctl .btn:not(.btn-primary){background:rgba(5,8,10,.55);backdrop-filter:blur(8px)}
+  .film-tag{position:absolute;left:20px;top:18px;z-index:2;background:rgba(5,8,10,.5)}
+  @media (max-width:700px){.film-frame{border-radius:14px}.film-ov{left:14px;right:14px;bottom:12px}.film-steps{display:none}.film-tag{left:12px;top:12px}#storyPause{display:none}.film-ctl .btn{padding:10px 16px;font-size:13.5px}}
+
+  /* program trace: a scripted sequence that follows the film playhead */
+  .trace-stage{margin-top:48px;display:grid;grid-template-columns:minmax(320px,400px) minmax(0,1fr);border-radius:20px;overflow:hidden;background:#05080a;border:1px solid var(--line-soft);box-shadow:0 50px 140px rgba(0,0,0,.55)}
+  .trace-stage .film-frame{margin-top:0;border-radius:0;box-shadow:none;width:100%;min-width:0;min-height:100%}
+  .trace{display:flex;flex-direction:column;padding:22px 22px 18px;border-right:1px solid var(--line-soft);background:linear-gradient(180deg,#0c0f12,#07090b)}
+  .trace-head{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line-soft);font:10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#cfe0d8}
+  .trace-head b{color:var(--accent);font-weight:500}
+  .trace-head>span:first-child{white-space:nowrap;letter-spacing:.1em}
+  .trace-head .tag{flex:none;color:var(--faint);letter-spacing:.12em;border:1px solid var(--line-soft);border-radius:20px;padding:3px 9px;font-size:9.5px}
+  .trace-body{position:relative;margin-top:12px;flex:1;display:flex}
+  .trace-steps{list-style:none;flex:1;display:flex;flex-direction:column;justify-content:space-between}
+  .trace-body:before{content:"";position:absolute;left:5px;top:var(--r0,16px);height:var(--r1,calc(100% - 60px));width:1px;background:rgba(255,255,255,.13)}
+  .trace-fill{position:absolute;left:5px;top:var(--r0,16px);width:1px;height:var(--h,0px);background:var(--accent);transition:height .6s var(--ease);pointer-events:none}
+  .trace-dot{position:absolute;left:1px;top:0;width:9px;height:9px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px rgba(46,254,169,.16),0 0 16px var(--accent-glow);transform:translateY(var(--y,0px));transition:transform .6s var(--ease),opacity .4s;opacity:0;z-index:2;pointer-events:none}
+  .trace.run .trace-dot{opacity:1}
+  .trace-steps button{display:grid;grid-template-columns:11px minmax(0,1fr) auto;column-gap:14px;align-items:start;width:100%;text-align:left;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;padding:7px 0;cursor:pointer;transition:opacity .4s}
+  .trace-steps .tn{width:11px;height:11px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:#090c0e;margin-top:3px;position:relative;z-index:1;transition:background .4s,border-color .4s}
+  .trace-steps .tt{display:block;font:11px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#cfe0d8;transition:color .4s}
+  .trace-steps .tt i{font-style:normal;color:var(--accent);margin-right:8px}
+  .trace-steps .td{display:block;margin-top:3px;font-size:13px;line-height:1.4;color:var(--dim);transition:color .4s}
+  .trace-steps .ts{font:9.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);margin-top:2px;min-width:46px;text-align:right;visibility:hidden}
+  .trace.run .ts{visibility:visible}
+  .trace.run li:not(.on):not(.done) button{opacity:.48}
+  .trace.run li:not(.on) .td{display:none}
+  .trace.run li.done .tt{color:#9fb3aa}
+  .trace-steps button:hover{opacity:1!important}
+  .trace-steps button:hover .tt{color:#fff}
+  .trace-steps li.done .tn{background:var(--accent);border-color:var(--accent)}
+  .trace-steps li.on .tn{border-color:var(--accent)}
+  .trace-steps li.on .tt{color:#fff}
+  .trace-steps li.on .td{color:#D6DEDA}
+  .trace-steps li.on .ts{color:var(--accent)}
+  .trace-loop{margin-top:10px;padding-top:13px;border-top:1px solid var(--line-soft);display:flex;align-items:center;gap:10px;font:10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--faint);transition:color .4s}
+  .trace-loop i{font-style:normal;font-size:15px;line-height:1;display:inline-block;transition:transform .9s var(--ease)}
+  .trace-loop.on{color:var(--accent)}
+  .trace-loop.on i{transform:rotate(360deg)}
+  .trace-note{margin-top:9px;font-size:11.5px;line-height:1.45;color:var(--faint)}
+  .film-now{padding:7px 11px;border:1px solid var(--accent);border-radius:999px;background:rgba(5,8,10,.55);backdrop-filter:blur(8px);font:10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:#fff}
+  .film-now:empty{visibility:hidden}
+  .cfg-grid{margin-top:52px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px 20px}
+  .cfg{margin:0}
+  .cfg .ph{aspect-ratio:4/3;border-radius:14px;overflow:hidden;background:var(--bg-2)}
+  .cfg .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+  .cfg:hover .ph img{transform:scale(1.03)}
+  .cfg figcaption{margin-top:14px}
+  .cfg figcaption b{display:block;font-size:18px;font-weight:600;letter-spacing:-.015em}
+  .cfg figcaption span{display:block;margin-top:3px;font-size:14.5px;color:var(--dim)}
+  .cfg-note{margin-top:40px;font-size:14px;color:var(--faint);max-width:80ch;line-height:1.7}
+  .cfg-note .concept-tag{margin-right:10px;vertical-align:middle}
+  @media (max-width:960px){.cfg-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+  @media (max-width:560px){.cfg-grid{grid-template-columns:1fr;gap:26px}}
+  @media (prefers-reduced-motion:reduce){.cfg .ph img{transition:none}}
+  .founder-grid{margin-top:52px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:56px;align-items:center}
+  .founder-grid .founder-inner{margin-top:0;max-width:none}
+  .founder-fig{margin:0;position:relative;aspect-ratio:16/10;border-radius:18px;overflow:hidden;border:1px solid var(--line-soft);background:var(--bg-2)}
+  .founder-fig img{width:100%;height:100%;object-fit:cover;object-position:20% 50%}
+  .founder-fig .concept-tag{position:absolute;right:14px;bottom:14px;background:rgba(6,7,9,.62);backdrop-filter:blur(8px);color:#cfe0d8}
+  @media (max-width:960px){.founder-grid{grid-template-columns:1fr;gap:32px}.founder-fig{order:-1}}
+  .shift-card .sfig{margin:-30px -30px 26px;aspect-ratio:16/9;overflow:hidden;border-radius:15px 15px 0 0;background:var(--bg-2)}
+  .shift-card .sfig img{width:100%;height:100%;object-fit:cover}
+  #network-scale .scale-fig{margin-top:44px;position:relative;aspect-ratio:2/1;border:1px solid var(--line-soft);border-radius:18px;overflow:hidden;background:var(--bg-2)}
+  #network-scale .scale-fig img{width:100%;height:100%;object-fit:cover;object-position:50% 18%}
+  #network-scale .scale-fig .concept-tag{position:absolute;left:16px;top:16px;background:rgba(6,7,9,.6);backdrop-filter:blur(8px)}
+  @media (max-width:700px){#network-scale .scale-fig{aspect-ratio:16/10;margin-top:32px}}
+  .trace-stage .film-tag{left:auto;right:18px;background:rgba(5,8,10,.78);backdrop-filter:blur(8px);color:#cfe0d8}
+  .hero.cover .hero-proc{margin-top:22px;max-width:600px;font-size:12.5px;line-height:1.75;color:#B9C4BF}
+  @media (max-width:1040px){
+    .trace-stage{grid-template-columns:1fr}
+    .trace-stage .film-frame{order:-1;min-height:0}
+    .trace{border-right:0;border-top:1px solid var(--line-soft)}
+    .trace-steps{display:block}
+    .trace.run li.on .td{min-height:2.8em}
+  }
+  @media (max-width:700px){.trace-stage .film-tag{right:10px;left:auto}.trace-stage{border-radius:14px;margin-top:36px}.trace{padding:18px 16px 16px}.film-now{display:none}.trace-head{font-size:10px}.trace-head>span:first-child{white-space:normal}.hero.cover .hero-proc{font-size:11.5px}}
+  @media (prefers-reduced-motion:reduce){.trace-fill,.trace-dot,.trace-loop i{transition:none}}
+
+
+  /* ===== HERO (film) ===== */
+  .hero{min-height:100svh}
+  .hero-bg video,.hero-bg img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+  .hero-scrim{background:linear-gradient(180deg,rgba(6,7,9,.62) 0%,rgba(6,7,9,.08) 26%,rgba(6,7,9,.18) 52%,rgba(6,7,9,.92) 100%),linear-gradient(90deg,rgba(6,7,9,.78) 0%,rgba(6,7,9,.35) 45%,rgba(6,7,9,0) 75%)}
+  .hero .wrap{padding-bottom:40px}
+  .hero-tag{position:absolute;right:28px;top:96px;z-index:3;background:rgba(6,7,9,.45);backdrop-filter:blur(8px)}
+  .hero-pause{position:absolute;right:28px;bottom:28px;z-index:4;width:38px;height:38px;border-radius:50%;border:1px solid rgba(255,255,255,.22);background:rgba(6,7,9,.45);backdrop-filter:blur(8px);color:var(--text);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:12px}
+  .hero-pause:hover{border-color:var(--accent);color:var(--accent)}
+  .aud{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:14px;max-width:1080px}
+  .aud a{display:block;padding:18px 20px 16px;border:1px solid rgba(255,255,255,.12);border-radius:16px;background:rgba(8,12,14,.52);backdrop-filter:blur(16px) saturate(140%);-webkit-backdrop-filter:blur(16px) saturate(140%);transition:border-color .3s,transform .3s var(--ease),background .3s}
+  .aud a:hover{border-color:rgba(46,254,169,.55);transform:translateY(-3px);background:rgba(8,18,16,.62)}
+  .aud .k{font:10.5px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+  .aud b{display:block;margin-top:8px;font-size:16.5px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+  .aud span.go{display:block;margin-top:10px;font-size:13px;color:var(--dim)}
+  .aud a:hover span.go{color:var(--text)}
+  @media (max-width:960px){.aud{grid-template-columns:1fr;gap:10px;margin-top:30px}.hero-tag{top:88px;right:16px}.hero-pause{right:16px;bottom:16px}}
+
+  /* ===== SLIDES (deck recreations) ===== */
+  .slide-sec{position:relative;overflow:hidden;border-top:1px solid var(--line-soft)}
+  .slide-sec.cream{background:#FAF6ED;color:#0B1F1A;border-top:0}
+  .slide-sec.dark{background:#03090A}
+  .slide-sec.split{background:#FAF6ED}
+  @media (min-width:1100px){.slide-sec.split{background:linear-gradient(90deg,#FAF6ED 50%,#0A1612 50%)}}
+  .slide{position:relative;max-width:1920px;margin:0 auto;padding:88px 22px 80px;display:flex;flex-direction:column}
+  .slide .art{display:block;width:100%;height:auto;margin:30px 0 26px;border-radius:14px}
+  .slide .art img{width:100%;height:auto;display:block;border-radius:14px}
+  .s-eyebrow{font-size:11.5px;font-weight:600;letter-spacing:.26em;text-transform:uppercase;color:#009C78}
+  .dark .s-eyebrow{color:var(--accent)}
+  .s-title{margin-top:14px;font-size:clamp(36px,9vw,58px);font-weight:700;line-height:.98;letter-spacing:-.025em;color:#041D19}
+  .dark .s-title{color:#fff}
+  .s-sub{margin-top:16px;font-size:16.5px;line-height:1.5;color:#4E6159;max-width:40ch}
+  .dark .s-sub{color:var(--dim)}
+  .s-note{margin-top:22px;font-size:13px;font-style:italic;color:#6B7D75}
+  .dark .s-note{color:var(--faint)}
+  .s-list{list-style:none;display:grid;gap:10px}
+  .s-list li a,.s-list li>div{display:block;padding:14px 16px;border:1px solid rgba(4,29,25,.1);border-radius:12px;background:rgba(255,255,255,.55);transition:border-color .25s,background .25s}
+  .s-list li a:hover{border-color:#00B488;background:#fff}
+  .s-list b{display:block;font-size:15.5px;font-weight:700;color:#041D19;letter-spacing:-.01em}
+  .s-list span{display:block;margin-top:3px;font-size:13.5px;color:#4E6159;line-height:1.45}
+  .s-list em{display:inline-block;margin-top:7px;font:normal 11px 'JetBrains Mono',monospace;letter-spacing:.06em;color:#009C78}
+  .dark .s-list li>div{border-color:var(--line);background:rgba(255,255,255,.03)}
+  .dark .s-list b{color:#fff}.dark .s-list span{color:var(--dim)}
+  .s-shade{display:none}
+  .chips-s{display:flex;flex-wrap:wrap;gap:8px}
+  .chips-s span{padding:8px 12px;border:1px solid var(--line);border-radius:999px;font-size:10.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:#fff;background:rgba(255,255,255,.03)}
+  .net{margin-top:22px;padding:26px 22px 24px;border-radius:16px;background:#0A1612 url(assets/slides/cycle-globe.webp) right -60px bottom 10px/auto 78% no-repeat;color:#fff;min-height:320px;display:flex;flex-direction:column}
+  .net h3{font-size:22px;font-weight:700;letter-spacing:-.01em}
+  .net ul{margin-top:12px;padding-left:18px;font-size:14.5px;line-height:1.75;color:#D9E6E0}
+  .net p{margin-top:auto;padding-top:28px;font-size:14.5px;font-style:italic;color:#D9E6E0;max-width:30ch;text-shadow:0 1px 12px rgba(0,0,0,.6)}
+  .loop-steps-s li>div.on{border-color:#00B488;background:#fff}
+  @media (max-width:1099px){.brain .art,.loopx .art{max-width:520px;width:100%;align-self:center}}
+  @media (min-width:700px) and (max-width:1099px){.slide{padding:96px 40px 88px}.s-list{grid-template-columns:1fr 1fr}.strip .art{margin-top:36px}}
+
+  @media (min-width:1100px){
+    .slide{padding:0;aspect-ratio:16/9;container-type:inline-size;display:block}
+    .slide .art{position:absolute;inset:0;margin:0;border-radius:0}
+    .slide .art img{width:100%;height:100%;object-fit:cover;border-radius:0}
+    .slide .ov{position:absolute;left:var(--x);top:var(--y);width:var(--w,auto);margin:0;z-index:2}
+    .s-eyebrow{font-size:1.04cqw;letter-spacing:.32em}
+    .s-sub{font-size:var(--fs,1.46cqw);line-height:1.38;max-width:none}
+    .s-note{font-size:.99cqw}
+    .s-list{display:block}
+    .s-list li a,.s-list li>div{padding:0;border:0;background:none;border-radius:0}
+    .s-list li a:hover{background:none}
+    .s-list b{font-size:1.25cqw;line-height:1.2}
+    .s-list span{font-size:.99cqw;margin-top:.15cqw;line-height:1.3}
+    .s-list em{font-size:.78cqw;margin-top:.35cqw;opacity:.7;transition:opacity .25s}
+    .s-list li a:hover em,.s-list li a:focus-visible em{opacity:1}
+    .s-list li a:hover b{color:#007A5E}
+    .brain .s-title{font-size:4.17cqw;line-height:1.02;letter-spacing:-.005em;margin:0}
+    .loopx .s-title{font-size:2.71cqw;margin:0;line-height:1.1}
+    .strip .s-title{font-size:3.33cqw;margin:0;line-height:1.1}
+    .loopx .s-list li>div{text-align:var(--al,left)}
+    .loopx .s-list b{font-size:1.25cqw;letter-spacing:.02em;transition:color .35s}
+    .loopx .s-list span{font-size:1.04cqw}
+    .loopx .s-list li>div.on b{color:#009C78}
+    .loopx .s-list li>div.on{background:none}
+    .net{position:absolute;left:73.1%;top:6%;width:23.4%;height:88%;margin:0;padding:0;background:none;min-height:0;border-radius:0}
+    .net h3{font-size:1.67cqw}
+    .net ul{margin-top:.6cqw;padding-left:1.1cqw;font-size:1.09cqw;line-height:1.55;text-shadow:0 1px 10px rgba(0,0,0,.7)}
+    .net p{font-size:1.15cqw;max-width:none;padding-top:0}
+    .strip .chips-s{display:block}
+    .strip .chips-s span{position:absolute;top:78%;padding:0;border:0;background:none;border-radius:0;font-size:.94cqw;letter-spacing:.24em;white-space:nowrap;z-index:2;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+    .s-shade{display:block;position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(3,9,7,.62) 0%,rgba(3,9,7,.5) 22%,rgba(3,9,7,0) 38%,rgba(3,9,7,0) 72%,rgba(3,9,7,.35) 100%)}
+    .strip .s-note{font-size:1.04cqw;color:#B9C6C0}
+  }
+  @media (min-width:1100px) and (prefers-reduced-motion:no-preference){
+    .slide .ov{transition:opacity .9s var(--ease),transform .9s var(--ease)}
+    .slide:not(.in) .ov{opacity:0;transform:translateY(14px)}
+  }
+
+  /* ===== COMMAND CENTER TOUR ===== */
+  .tour{margin-top:48px}
+  .tour-tabs{display:grid;grid-template-columns:repeat(7,1fr);gap:8px}
+  .tour-tab{position:relative;text-align:left;padding:12px 12px 14px;border:1px solid var(--line-soft);border-radius:12px;background:var(--bg-2);color:var(--dim);cursor:pointer;font:inherit;overflow:hidden;transition:border-color .25s,color .25s,background .25s}
+  .tour-tab:hover{border-color:var(--line);color:var(--text)}
+  .tour-tab .n{display:block;font:10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;color:var(--faint)}
+  .tour-tab .t{display:block;margin-top:4px;font-size:13.5px;font-weight:600;line-height:1.25}
+  .tour-tab .bar{position:absolute;left:0;right:0;bottom:0;height:2px;background:transparent}
+  .tour-tab .bar b{display:block;height:100%;width:0;background:var(--accent)}
+  .tour-tab.on{border-color:rgba(46,254,169,.45);background:linear-gradient(180deg,rgba(46,254,169,.08),var(--bg-2));color:var(--text)}
+  .tour-tab.on .n{color:var(--accent)}
+  .tour-tab.on .bar b{width:100%}
+  .tour.playing .tour-tab.on .bar b{width:0;animation:tourBar var(--dur,6.5s) linear forwards}
+  @keyframes tourBar{to{width:100%}}
+  .tour-frame{position:relative;margin-top:16px;border:1px solid rgba(46,254,169,.28);border-radius:20px;background:#0b1012;overflow:hidden;box-shadow:0 50px 140px rgba(0,0,0,.55),0 0 0 1px rgba(46,254,169,.05),0 0 120px rgba(46,254,169,.10)}
+  .tour-bar{display:flex;align-items:center;gap:8px;padding:11px 16px;border-bottom:1px solid var(--line);background:#10171a;font:11px 'JetBrains Mono',monospace;letter-spacing:.08em;color:var(--dim)}
+  .tour-bar i{width:9px;height:9px;border-radius:50%;background:#2a3b3b}
+  .tour-bar i:nth-child(3){background:var(--accent);opacity:.8;margin-right:8px}
+  .tour-bar .url{flex:1;max-width:460px;padding:5px 12px;border:1px solid var(--line-soft);border-radius:999px;background:#0b1012;text-transform:none;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .tour-bar .url b{color:var(--text);font-weight:500}
+  .tour-bar .sim{margin-left:auto;color:var(--accent);text-transform:uppercase;letter-spacing:.12em;font-size:10.5px}
+  .tour-screens{position:relative;aspect-ratio:16/10;background:#0b1012}
+  .tour-screens img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.012);transition:opacity .7s var(--ease),transform 1.2s var(--ease)}
+  .tour-screens img.on{opacity:1;transform:none}
+  .tour-cap{margin-top:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px;align-items:end}
+  .tour-cap .k{font:11px 'JetBrains Mono',monospace;letter-spacing:.14em;color:var(--accent)}
+  .tour-cap h3{margin-top:8px;font-size:clamp(22px,2.4vw,30px)}
+  .tour-cap p{margin-top:8px;font-size:15.5px;color:var(--dim);max-width:62ch;min-height:3.1em}
+  .tour-cap .acts{display:flex;gap:10px;flex-wrap:wrap;justify-content:flex-end}
+  .tour-note{margin-top:18px;font:11px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  @media (max-width:960px){
+    .tour-tabs{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-ms-overflow-style:none;scrollbar-width:none;margin:0 -22px;padding:0 22px}
+    .tour-tabs::-webkit-scrollbar{display:none}
+    .tour-tab{flex:0 0 auto;min-width:132px;scroll-snap-align:start}
+    .tour-cap{grid-template-columns:1fr}.tour-cap .acts{justify-content:flex-start}
+    .tour-bar .url{max-width:none}.tour-bar .sim{display:none}
+  }
+
+  /* ===== CONTACT (art) ===== */
+  .contact.art{position:relative;overflow:hidden;padding:150px 0 140px;border-top:0}
+  .contact.art .c-bg{position:absolute;inset:0;z-index:0}
+  .contact.art .c-bg img{width:100%;height:100%;object-fit:cover;object-position:28% 50%}
+  .contact.art .c-bg:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(4,8,9,.94) 0%,rgba(4,8,9,.86) 38%,rgba(4,8,9,.35) 66%,rgba(4,8,9,.15) 100%),linear-gradient(180deg,rgba(6,7,9,.7),rgba(6,7,9,0) 22%,rgba(6,7,9,0) 75%,rgba(6,7,9,.9))}
+  .contact.art .contact-inner{position:relative;z-index:2;max-width:var(--maxw);text-align:left}
+  .contact.art .c-col{max-width:560px}
+  .contact.art h2.big{margin:0!important}
+  .contact.art .lead{margin-left:0!important}
+  .contact.art .cform{margin:34px 0 0;max-width:none;padding:24px;border:1px solid rgba(255,255,255,.1);border-radius:18px;background:rgba(8,12,14,.6);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px)}
+  .contact.art .contact-direct{text-align:left}
+  .contact.art .c-tag{position:absolute;right:28px;bottom:24px;z-index:2;background:rgba(6,7,9,.5)}
+  @media (max-width:960px){.contact.art{padding:110px 0 100px}.contact.art .c-bg img{object-position:70% 50%}.contact.art .c-bg:after{background:linear-gradient(180deg,rgba(4,8,9,.75),rgba(4,8,9,.92) 40%,rgba(4,8,9,.96))}.contact.art .cform{padding:18px}}
+
+  /* STATUS */
+  .status-grid{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+  .st{padding:24px 24px 22px;border:1px solid var(--line-soft);border-radius:16px;background:var(--bg-2);position:relative}
+  .st .sk{display:flex;align-items:center;gap:8px;font:11px 'JetBrains Mono',monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--faint)}
+  .st .sk i{width:7px;height:7px;border-radius:50%;background:var(--faint);flex:0 0 auto}
+  .st.live .sk{color:var(--accent)}.st.live .sk i{background:var(--accent);box-shadow:0 0 12px var(--accent)}
+  .st h3{margin-top:14px;font-size:19px}
+  .st p{margin-top:9px;font-size:14px;color:var(--dim)}
+  .st a{color:var(--accent);font-weight:500}
+  /* SHIFT split */
+  .shift{margin-top:48px;display:grid;grid-template-columns:1fr 1fr;gap:20px}
+  .shift-card{padding:30px;border:1px solid var(--line-soft);border-radius:16px;background:var(--bg-2)}
+  .shift-card.on{border-color:rgba(46,254,169,.3);background:linear-gradient(150deg,rgba(46,254,169,.07),var(--bg-2) 60%)}
+  .shift-card .ph{font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--faint)}
+  .shift-card.on .ph{color:var(--accent)}
+  .shift-card h3{margin-top:12px;font-size:21px}
+  .shift-card p{margin-top:12px;font-size:15px;color:var(--dim)}
+  /* COMMAND CENTER access band */
+  .cc-access{margin-top:22px;display:grid;grid-template-columns:1.15fr 1fr;gap:0;border:1px solid rgba(46,254,169,.3);border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#0b1a16,#0b1012 55%)}
+  .cc-access .shot{position:relative;min-height:360px;background:#0b1012}
+  .cc-access .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:left top;opacity:.95}
+  .cc-access .shot:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,#0b1012)}
+  .cc-access .copy{padding:40px 40px 36px;display:flex;flex-direction:column;justify-content:center}
+  .cc-access .copy h3{font-size:clamp(24px,2.4vw,32px);line-height:1.1}
+  .cc-access .copy p{margin-top:14px;font-size:15px;color:var(--dim);max-width:44ch}
+  .cc-access .acts{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+  .cc-access .fine{margin-top:18px;font:11px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  .btn-ext:after{content:"\2197";font-size:13px;opacity:.8}
+  /* DELIVERABLE spec */
+  .spec{margin-top:56px;display:grid;grid-template-columns:1.05fr 1fr;gap:28px;align-items:start}
+  .manifest{border:1px solid rgba(46,254,169,.22);border-radius:18px;background:#0b1012;overflow:hidden;font-family:'JetBrains Mono',monospace}
+  .manifest .mh{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;border-bottom:1px solid var(--line);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--dim);background:#10171a}
+  .manifest .mh b{color:var(--accent);font-weight:500}
+  .manifest .mv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding:14px 18px 0}
+  .manifest .cam{aspect-ratio:16/10;border:1px solid var(--line);border-radius:8px;overflow:hidden;position:relative;background:#142123}
+  .manifest .cam img{width:100%;height:100%;object-fit:cover;opacity:.85}
+  .manifest .cam span{position:absolute;left:7px;bottom:6px;font-size:9.5px;letter-spacing:.1em;color:#e5fff5;background:rgba(6,7,9,.65);padding:3px 6px;border-radius:4px}
+  .manifest .cam:after{content:"";position:absolute;top:7px;right:7px;width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px var(--accent)}
+  .manifest dl{padding:12px 18px 18px}
+  .manifest dl div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line-soft);font-size:12px}
+  .manifest dl div:last-child{border-bottom:0}
+  .manifest dt{color:var(--faint);letter-spacing:.06em}.manifest dd{color:var(--text);text-align:right}
+  .manifest dd.tag span{display:inline-block;margin-left:5px;padding:2px 7px;border:1px solid var(--line);border-radius:999px;font-size:10.5px;color:var(--dim)}
+  .manifest dd.ok{color:var(--accent)}
+  .spec-list{list-style:none;display:flex;flex-direction:column;gap:14px}
+  .spec-list li{padding:18px 20px;border:1px solid var(--line-soft);border-radius:14px;background:var(--bg-2)}
+  .spec-list li b{display:block;font-size:15.5px;font-weight:600}
+  .spec-list li span{display:block;margin-top:5px;font-size:14px;color:var(--dim)}
+  .spec-list li .n{float:right;font:11px 'JetBrains Mono',monospace;color:var(--faint);letter-spacing:.1em}
+  /* PRODUCT FRAME */
+  .pframe{position:relative;margin-top:48px;border:1px solid rgba(46,254,169,.28);border-radius:20px;background:#0b1012;overflow:hidden;box-shadow:0 40px 120px rgba(0,0,0,.45),0 0 0 1px rgba(46,254,169,.06),0 0 90px rgba(46,254,169,.10)}
+  .pframe .pbar{display:flex;align-items:center;gap:14px;padding:12px 18px;border-bottom:1px solid var(--line);background:#10171a}
+  .pframe .pbar i{width:9px;height:9px;border-radius:50%;background:#2a3b3b;display:inline-block}.pframe .pbar i+i{margin-left:-8px}
+  .pframe .pbar i:nth-child(1){background:#2f4a44}.pframe .pbar i:nth-child(2){background:#243c37}.pframe .pbar i:nth-child(3){background:var(--accent);opacity:.8}
+  .pframe .pbar span{font:11px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--dim);margin-left:6px}
+  .pframe .pbar b{margin-left:auto;font:10.5px 'JetBrains Mono',monospace;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:500}
+  .pframe .pimg{position:relative;overflow:hidden}
+  .pframe .pimg img{width:100%;height:auto;display:block}
+  .pframe .pimg.fade:after{content:"";position:absolute;left:0;right:0;bottom:0;height:52%;background:linear-gradient(180deg,transparent,rgba(11,16,18,.85) 55%,#0b1012)}
+  .pframe .pcap{position:absolute;left:22px;right:22px;bottom:20px;z-index:3;display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
+  .pframe .pcap h3{font-size:clamp(20px,2vw,26px);max-width:22ch}
+  .pframe .pcap p{margin-top:6px;font-size:14px;color:var(--dim);max-width:52ch}
+  .pframe .chips{display:flex;gap:8px;flex-wrap:wrap}
+  .pframe .chips span{padding:7px 10px;border:1px solid rgba(46,254,169,.3);border-radius:999px;background:rgba(6,7,9,.6);backdrop-filter:blur(6px);font:10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#e5fff5}
+  .env-strip{margin-top:26px;display:flex;flex-wrap:wrap;gap:8px}
+  .env-strip span{padding:9px 13px;border:1px solid var(--line-soft);border-radius:999px;background:var(--bg-2);font-size:13.5px;color:var(--text)}
+  .env-strip span small{color:var(--faint);font-size:12px;margin-left:6px}
+  .env-strip span.more{border-style:dashed;color:var(--dim)}
+  .sec-cta{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+  .sec-cta .note{font:11px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  @media (max-width:700px){.pframe .pcap{position:static;padding:18px 18px 20px}.pframe .pimg.fade:after{display:none}.pframe .pbar span{display:none}}
+  /* readiness placeholders */
+  .ready-m b.ph{color:var(--faint);letter-spacing:.1em}
+  /* sticky contact */
+  .contact-now{position:fixed;right:22px;bottom:22px;z-index:55;display:inline-flex;align-items:center;gap:9px;padding:13px 18px;border-radius:999px;background:var(--accent);color:#03130c;font-weight:600;font-size:14px;box-shadow:0 14px 40px rgba(46,254,169,.3);transform:translateY(90px);opacity:0;transition:transform .5s var(--ease),opacity .5s var(--ease)}
+  .contact-now.show{transform:none;opacity:1}
+  .contact-now:hover{background:#4affba}
+  .contact-now i{width:8px;height:8px;border-radius:50%;background:#03130c;opacity:.7}
+  .contact-direct{margin-top:22px;font-size:14px;color:var(--dim)}
+  .contact-direct a{color:var(--accent);font-weight:500}
+  @media (max-width:960px){.status-grid,.status-grid[style]{grid-template-columns:1fr 1fr!important}.shift{grid-template-columns:1fr}.cc-access{grid-template-columns:1fr}.cc-access .shot{min-height:220px}.cc-access .shot:after{background:linear-gradient(180deg,transparent 60%,#0b1012)}.cc-access .copy{padding:28px 24px}.spec{grid-template-columns:1fr}}
+  @media (max-width:560px){.status-grid,.status-grid[style]{grid-template-columns:1fr!important}.contact-now{right:14px;bottom:14px;padding:12px 16px}}
+  .wrap.narrow{max-width:820px}
+  .vision-lead{font-size:clamp(24px,3.4vw,36px);line-height:1.28;letter-spacing:-.01em;color:var(--text);margin-top:14px;font-weight:600}
+  .vision-body{font-size:17px;line-height:1.72;color:var(--dim);margin-top:22px}
+  .concept-note{margin-top:22px;font-family:'JetBrains Mono',monospace;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--faint)}
+  /* COMMAND CENTER PREVIEW */
+  .cc-shell{margin-top:48px;border:1px solid rgba(46,254,169,.25);border-radius:20px;overflow:hidden;background:#0b1012;box-shadow:0 32px 100px rgba(0,0,0,.28)}
+  .cc-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:18px 22px;border-bottom:1px solid var(--line);background:#10171a}
+  .cc-brand{display:flex;align-items:center;gap:12px;font-size:14px;font-weight:600;letter-spacing:.02em}.cc-brand i{width:12px;height:12px;border-radius:50%;background:var(--accent);box-shadow:0 0 18px var(--accent)}
+  .cc-label{font:11px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.12em;color:var(--dim)}
+  .cc-body{display:grid;grid-template-columns:250px minmax(0,1fr) 300px;min-height:480px}
+  .cc-orders,.cc-detail{padding:22px;border-right:1px solid var(--line)}.cc-detail{border-right:0;border-left:1px solid var(--line)}
+  .cc-orders h3,.cc-map h3,.cc-detail h3{font-size:18px;margin:10px 0 20px;line-height:1.25}
+  .cc-order{width:100%;text-align:left;color:var(--text);background:#11191b;border:1px solid var(--line);border-radius:11px;padding:14px;margin:0 0 10px;cursor:pointer;font:inherit;transition:border-color .2s,background .2s}
+  .cc-order:hover,.cc-order.active{border-color:var(--accent);background:#10221c}.cc-order strong{display:block;font-size:14px;line-height:1.35}.cc-order small{display:block;color:var(--dim);font-size:12px;margin-top:6px}
+  .cc-map{padding:22px;min-width:0}.cc-map-head{display:flex;align-items:start;justify-content:space-between;gap:15px}.cc-stage{display:grid;grid-template-columns:repeat(3,1fr);grid-template-rows:repeat(2,minmax(115px,1fr));gap:9px;min-height:270px;margin-top:6px;padding:12px;border:1px solid #2c4140;border-radius:12px;background:linear-gradient(135deg,#142123,#0d1719)}
+  .cc-room{position:relative;text-align:left;border:1px solid #35504c;border-radius:8px;padding:13px;background:rgba(16,31,31,.8);color:#a9c1bb;font:12px 'JetBrains Mono',monospace;cursor:pointer;transition:all .25s}.cc-room:hover{border-color:#8edbc3}.cc-room.active{border-color:var(--accent);background:rgba(46,254,169,.11);color:#ecfff6;box-shadow:inset 0 0 0 1px rgba(46,254,169,.18),0 0 24px rgba(46,254,169,.1)}.cc-room.active:after{content:"";position:absolute;right:12px;bottom:12px;width:9px;height:9px;background:var(--accent);border-radius:50%;box-shadow:0 0 0 0 rgba(46,254,169,.45);animation:ccPulse 2.4s infinite}
+  @keyframes ccPulse{50%{box-shadow:0 0 0 12px rgba(46,254,169,0)}}
+  .cc-room span{display:block;margin-top:8px;font:600 14px Inter,sans-serif}.cc-foot{margin-top:15px;color:var(--dim);font-size:13px}.cc-foot b{color:var(--accent);font-weight:500}
+  .cc-camera{position:relative;aspect-ratio:16/10;border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#142123}.cc-camera img{width:100%;height:100%;object-fit:cover}.cc-camera:after{content:"CONCEPT VIEW";position:absolute;top:10px;left:10px;padding:5px 7px;background:rgba(6,7,9,.7);font:10px 'JetBrains Mono',monospace;letter-spacing:.1em;color:#fff}
+  .cc-detail dl{margin-top:19px}.cc-detail dl div{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line-soft);font-size:12px}.cc-detail dt{color:var(--dim)}.cc-detail dd{text-align:right;color:var(--text)}.cc-detail p{margin-top:18px;font-size:13px;line-height:1.5;color:var(--dim)}
+  .cc-note{font:12px 'JetBrains Mono',monospace;color:var(--faint);margin-top:16px}
+  .cc-heatmap{position:relative;aspect-ratio:1205/794;overflow:hidden;border:1px solid #31504a;border-radius:12px;background:#10201c}
+  .cc-heatmap>img{width:100%;height:100%;display:block;object-fit:cover}.cc-heatmap:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 68%,rgba(2,14,13,.28))}
+  .cc-hotspot{position:absolute;z-index:2;width:34px;height:34px;border-radius:50%;border:2px solid #e5fff5;background:rgba(46,254,169,.28);box-shadow:0 0 0 6px rgba(46,254,169,.14),0 0 22px #2efea9;cursor:pointer;transform:translate(-50%,-50%);opacity:.65;transition:all .3s}.cc-hotspot:hover,.cc-hotspot.active{opacity:1;box-shadow:0 0 0 9px rgba(46,254,169,.19),0 0 32px #2efea9}.cc-hotspot.active{animation:ccPulse 2.4s infinite}
+  .cc-hotspot[data-order="0"]{left:21%;top:23%}.cc-hotspot[data-order="1"]{left:48%;top:23%}.cc-hotspot[data-order="2"]{left:23%;top:74%}
+  .cc-progress{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:18px}.cc-phase{padding:10px 7px;border-top:2px solid #31504a;color:var(--dim);font:11px 'JetBrains Mono',monospace;line-height:1.45}.cc-phase.active{border-color:var(--accent);color:#e5fff5;background:linear-gradient(rgba(46,254,169,.07),transparent)}.cc-phase.done{border-color:#8de5c4}
+  .cc-order-arrival{color:var(--accent);font:11px 'JetBrains Mono',monospace;letter-spacing:.08em;text-transform:uppercase;min-height:18px}
+  @media(max-width:700px){.cc-hotspot{width:25px;height:25px}.cc-progress{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:1050px){.cc-body{grid-template-columns:220px minmax(0,1fr)}.cc-detail{grid-column:1/-1;border-left:0;border-top:1px solid var(--line)}.cc-detail-inner{display:grid;grid-template-columns:260px 1fr;gap:24px;align-items:start}.cc-detail dl{margin-top:0}}
+  @media(max-width:700px){.cc-top{align-items:flex-start;flex-direction:column}.cc-body{display:block}.cc-orders,.cc-map,.cc-detail{padding:20px;border:0;border-bottom:1px solid var(--line)}.cc-orders{display:flex;gap:9px;overflow-x:auto}.cc-orders .cc-heading{min-width:100%;display:none}.cc-order{min-width:190px;margin:0}.cc-stage{grid-template-rows:repeat(2,90px);min-height:0}.cc-room{padding:8px;font-size:10px}.cc-room span{font-size:11px}.cc-detail-inner{display:block}.cc-detail dl{margin-top:18px}}
+  @media(prefers-reduced-motion:reduce){.cc-room.active:after{animation:none}}
+  /* editorial: cards become ruled columns */
+  .cols3{gap:36px}
+  .cols3 .mcol{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:28px 0 0}
+  .cols3 .mcol:hover{transform:none;border-color:var(--accent)}
+  .cols3 .mcol .step{font-size:12px;color:var(--accent)}
+  .cols3 .mcol h3{font-size:24px}
+  #status .status-grid{gap:0 32px}
+  #status .st{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:24px 0 6px}
+  .program-row{margin-top:40px;padding-top:28px;border-top:1px solid var(--line-soft);display:flex;align-items:center;gap:28px;flex-wrap:wrap}
+  .program-row img{height:64px;width:auto;display:block;flex:0 0 auto}
+  .program-row p{font-size:14px;color:var(--dim);max-width:60ch;margin:0}
+  .hero-badge{margin-bottom:18px}
+  .hero-badge img{display:block;height:56px;width:auto;margin-left:-7px}
+  footer .f-badge{display:block;height:48px;width:auto;margin-top:22px}
+  #status .st.live{border-top-color:rgba(46,254,169,.55)}
+  #revenue .rev-grid,#network-scale .rev-grid{gap:0 32px}
+  #revenue .rev-card,#network-scale .rev-card{background:none;border:0;border-top:1px solid var(--line);border-radius:0;padding:26px 0 18px}
+  #network-scale .rev-card.rev-wide{margin-top:12px}
+  #revenue .rev-card:first-child{border-top-color:rgba(46,254,169,.55)}
+  #network-scale .figure{border:0;border-radius:18px}
+  .shift-card{border-radius:14px}
+
+  /* NAV v2: grouped menus (Nov 2026) */
+  .brand{margin-right:28px}
+  .nav-links{gap:0}
+  .nav-main{display:flex;align-items:center;gap:6px}
+  .nav-actions{display:flex;align-items:center;gap:22px;margin-left:34px}
+  .nav-main>a.link,.nav-trigger{display:inline-flex;align-items:center;gap:6px;padding:9px 12px;border-radius:8px;font-size:14px;color:var(--dim);background:none;border:0;font-family:inherit;cursor:pointer;white-space:nowrap;transition:color .25s,background .25s}
+  .nav-main>a.link:hover,.nav-trigger:hover,.nav-group.open .nav-trigger{color:var(--text);background:rgba(255,255,255,.04)}
+  .nav-chev{width:12px;height:12px;opacity:.7;transition:transform .25s var(--ease)}
+  .nav-group{position:relative}
+  .nav-group.open .nav-chev{transform:rotate(180deg)}
+  .nav-menu{position:absolute;top:calc(100% + 10px);left:-6px;min-width:290px;padding:8px;border-radius:14px;background:rgba(14,15,19,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid var(--line);box-shadow:0 24px 60px rgba(0,0,0,.55);opacity:0;visibility:hidden;transform:translateY(-6px);transition:opacity .2s var(--ease),transform .2s var(--ease),visibility 0s linear .2s}
+  .nav-menu:before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
+  .nav-group.open .nav-menu{opacity:1;visibility:visible;transform:none;transition:opacity .2s var(--ease),transform .2s var(--ease),visibility 0s}
+  .nav-item{display:block;padding:11px 12px;border-radius:9px;transition:background .2s}
+  .nav-item:hover,.nav-item:focus-visible{background:rgba(255,255,255,.05)}
+  .nav-item b{display:block;font-size:14px;font-weight:500;color:var(--text)}
+  .nav-item span{display:block;margin-top:2px;font-size:12.5px;color:var(--faint)}
+  .nav-item.nav-all{margin-top:4px;border-top:1px solid var(--line-soft);border-radius:0 0 9px 9px}
+  .nav-item.nav-all b{font-size:13px;color:var(--dim)}
+  .nav-signin{font-size:14px;color:var(--dim)}
+  .nav-signin:hover{color:var(--text)}
+  .nav-actions .btn{padding:10px 18px;font-size:13.5px}
+  @media (max-width:980px){
+    .brand{margin-right:0}
+    .nav-links{position:fixed;top:76px;left:0;right:0;max-height:calc(100vh - 76px);overflow-y:auto;background:rgba(6,7,9,.97);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);flex-direction:column;align-items:stretch;padding:8px 22px 24px;border-bottom:1px solid var(--line-soft);transform:translateY(-140%);visibility:hidden;transition:transform .35s var(--ease),visibility 0s linear .35s}
+    .nav-links.open{transform:none;visibility:visible;transition:transform .35s var(--ease),visibility 0s}
+    .nav-main{flex-direction:column;align-items:stretch;gap:0}
+    .nav-group{border-bottom:1px solid var(--line-soft);padding:14px 0 8px}
+    .nav-trigger{padding:0 0 6px;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);cursor:default;pointer-events:none}
+    .nav-trigger:hover{background:none;color:var(--faint)}
+    .nav-chev{display:none}
+    .nav-menu{position:static;opacity:1;visibility:visible;transform:none;min-width:0;padding:0;background:none;border:0;box-shadow:none;backdrop-filter:none;-webkit-backdrop-filter:none}
+    .nav-item{padding:10px 0}
+    .nav-item span{display:none}
+    .nav-item b{font-size:16px}
+    .nav-main>a.link{padding:16px 0;border-radius:0;border-bottom:1px solid var(--line-soft);font-size:16px;color:var(--text)}
+    .nav-main>a.link:hover{background:none}
+    .nav-actions{margin:18px 0 0;flex-direction:column;align-items:stretch;gap:12px}
+    .nav-links .nav-actions a.nav-signin{width:auto;font-size:16px;display:flex;justify-content:center;padding:12px;border:1px solid var(--line);border-radius:10px;color:var(--text)}
+    .nav-links .nav-actions .btn{width:100%;margin-top:0;padding:13px;font-size:15px}
+    .nav-toggle{display:block}
+  }
+</style>
+<svg class="mt-defs" width="0" height="0" aria-hidden="true"><defs><radialGradient id="mtGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f2fff9"/><stop offset="16%" stop-color="#3affb2"/><stop offset="46%" stop-color="#2efea9" stop-opacity="0.72"/><stop offset="100%" stop-color="#2efea9" stop-opacity="0"/></radialGradient></defs></svg>
+<nav id="nav">
+  <div class="wrap">
+    <a href="#top" aria-label="Metari home"><span class="brand"><span class="mt-mark"><svg viewBox="0 0 100 100" class="mt-svg" aria-hidden="true"><g class="mt-spin"><path d="M 50.0 3.0 L 54.59 38.91 L 83.23 16.77 L 61.09 45.41 L 97.0 50.0 L 61.09 54.59 L 83.23 83.23 L 54.59 61.09 L 50.0 97.0 L 45.41 61.09 L 16.77 83.23 L 38.91 54.59 L 3.0 50.0 L 38.91 45.41 L 16.77 16.77 L 45.41 38.91 Z" fill="url(#mtGlow)"/></g><circle class="mt-ring" cx="50" cy="50" r="9" fill="none" stroke="#2efea9" stroke-width="2.4"/><circle class="mt-ring mt-ring2" cx="50" cy="50" r="9" fill="none" stroke="#2efea9" stroke-width="2"/><circle class="mt-core" cx="50" cy="50" r="7" fill="#f2fff9"/></svg></span><span class="brand-word">METARI</span></span></a>
+    <button class="nav-toggle" id="navToggle" aria-label="Menu" aria-expanded="false">&#9776;</button>
+    <div class="nav-links" id="navLinks">
+      <div class="nav-main">
+        <div class="nav-group">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menuPlatform">Platform<svg class="nav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-menu" id="menuPlatform"><a href="#brain" class="nav-item"><b>Metari Brain</b><span>How every run informs the next</span></a><a href="#command-center" class="nav-item"><b>Command Center</b><span>Orders, capture and evidence in one place</span></a><a href="#configurations" class="nav-item"><b>Environments</b><span>Real rooms, configured for humanoids</span></a></div>
+        </div>
+        <div class="nav-group">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menuSectors">Sectors<svg class="nav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-menu" id="menuSectors"><a href="/hospitality" class="nav-item"><b>Hospitality</b><span>Hotels, rooms, laundry and events</span></a><a href="/food-service" class="nav-item"><b>Food service</b><span>Kitchens, restaurants and coffee</span></a><a href="/retail" class="nav-item"><b>Retail</b><span>Stores, delivery and distribution centers</span></a><a href="/health" class="nav-item"><b>Health</b><span>Controlled mock care environments</span></a><a href="/gov" class="nav-item"><b>Government</b><span>Programs for public facilities and logistics</span></a><a href="#environments" class="nav-item nav-all"><b>All environments &rarr;</b></a></div>
+        </div>
+        <a href="#problem" class="link">Why now</a>
+        <div class="nav-group">
+          <button type="button" class="nav-trigger" aria-expanded="false" aria-controls="menuCompany">Company<svg class="nav-chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5 6 7.5 9 4.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <div class="nav-menu" id="menuCompany"><a href="#status" class="nav-item"><b>About</b><span>Where Metari is today</span></a><a href="#founder" class="nav-item"><b>Founder</b><span>Steven Ortmann</span></a></div>
+        </div>
+      </div>
+      <div class="nav-actions">
+        <a href="https://command.metari.io" class="link nav-signin" target="_blank" rel="noopener">Sign in</a>
+        <a href="#contact" class="btn btn-primary" data-inquiry="">Contact</a>
+      </div>
+    </div>
+  </div>
+</nav>
+
+<header class="hero cover" id="top">
+  <div class="hero-bg"><picture><source media="(max-width:700px)" srcset="assets/story/hero-clean-portrait.webp" width="900" height="1451"><img src="assets/story/hero-clean-2560.webp" srcset="assets/story/hero-clean-1280.webp 1280w, assets/story/hero-clean-2560.webp 2560w" sizes="100vw" width="2560" height="1440" alt="Concept rendering of a Metari campus building at night, with humanoids and people visible inside." fetchpriority="high" /></picture></div>
+  <div class="hero-scrim"></div>
+  <div class="wrap">
+    <div class="hero-badge reveal in"><img src="assets/badges/nvidia-inception-program-badge.svg" alt="Member of the NVIDIA Inception Program" width="130" height="56"></div>
+    <span class="eyebrow reveal in">Physical intelligence infrastructure</span>
+    <h1 class="hero-title reveal in d1">An API to the <span class="accent">physical world.</span></h1>
+    <p class="hero-sub reveal in d2">Robots cannot learn work they have never seen. Metari builds and operates the environments where that work happens, then holds them still so progress can be measured. Collect, train, deploy.</p>
+    <p class="hero-proc reveal in d2">Task order <b>&rarr;</b> instrumented environment <b>&rarr;</b> expert + humanoid interaction <b>&rarr;</b> structured data <b>&rarr;</b> evaluation <b>&rarr;</b> deployment <b>&rarr;</b> repeat</p>
+    <div class="hero-cta reveal in d2">
+      <a href="https://command.metari.io" class="btn btn-primary btn-lg btn-ext" target="_blank" rel="noopener">Open the Command Center</a>
+      <a href="#contact" class="btn btn-lg" data-inquiry="">Discuss a project</a>
+    </div>
+    <div class="aud2 reveal in d3">
+      <a href="#deliverable"><span class="k">Physical-AI &amp; data teams</span><b>Expert data and repeatable evaluation, made to order<i>&rarr;</i></b></a>
+      <a href="#deployment"><span class="k">Enterprise operators</span><b>See it work in your kind of room before you buy<i>&rarr;</i></b></a>
+      <a href="#revenue"><span class="k">Investors</span><b>Software today. Facilities on demand<i>&rarr;</i></b></a>
+    </div>
+  </div>
+</header>
+<!-- THE METARI BRAIN -->
+<section id="brain" aria-label="The Metari Brain">
+  <div class="pin">
+    <canvas id="mbcv" aria-label="The Metari Brain: rooms, standards, expert lessons and guardrails, with reasoning traces firing as humanoid runs happen"></canvas>
+    <div class="vig"></div>
+    <div class="title" id="mbtitle"><div class="mb-eyebrow">The Metari Brain</div><h2>Every run makes it smarter.</h2><p>Rooms, standards, expert lessons and guardrails, connected. When a humanoid works, the brain traces what happened and why.</p></div>
+    <div class="layer" id="mblayer"></div>
+    <div class="closing" id="mbclosing"><h3>Experts teach it once. <span>Every attempt after that teaches it again.</span></h3></div>
+    <div class="prog" id="mbprog" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  </div>
+</section>
+
+<!-- THE PROBLEM -->
+<section class="block" id="problem">
+  <div class="wrap">
+    <span class="eyebrow reveal">The problem</span>
+    <h2 class="big sec-head reveal d1">A great demo is not a deployable robot.</h2>
+    <p class="lead reveal d1">Real work changes from room to room, shift to shift and person to person. Models trained on tidy demos fail on the variation, the sequence and the judgment that real service work demands.</p>
+    <div class="prob">
+      <figure class="reveal d1"><div class="ph"><img src="assets/story/problem-variation.webp" width="1280" height="716" alt="The same hotel guest room in two states: made up in morning light, and unmade at dusk with furniture moved and a tray on the floor. Concept image." loading="lazy"></div><figcaption><span class="n">01</span><b>Variation</b><span class="d">Layouts, objects and lighting change every day.</span></figcaption></figure>
+      <figure class="reveal d2"><div class="ph"><img src="assets/story/problem-workflow.webp" width="1280" height="716" alt="A guest room mid-turn: bed stripped, fresh linen waiting, housekeeping cart at the door, bathroom half done, a tray to clear, and a housekeeper carrying sheets. Concept image." loading="lazy"></div><figcaption><span class="n">02</span><b>Workflow</b><span class="d">Tasks take sequence, context and judgment.</span></figcaption></figure>
+      <figure class="reveal d3"><div class="ph"><img src="assets/story/problem-evidence.webp" width="1280" height="716" alt="A humanoid folding a towel at a test bench while an evaluator marks a checklist; one towel has slipped to the floor. Concept image." loading="lazy"></div><figcaption><span class="n">03</span><b>Evidence</b><span class="d">Reliability has to be tested, not assumed.</span></figcaption></figure>
+    </div>
+    <p class="prob-close reveal d2">Robotics teams need controlled access to real work <em>before customers trust deployment.</em> That access is what Metari builds.</p>
+  </div>
+</section>
+
+<!-- MODEL -->
+<section class="block" id="model">
+  <div class="wrap">
+    <span class="eyebrow reveal">How it works</span>
+    <h2 class="big sec-head reveal d1">From human expertise to real-world readiness.</h2>
+    <div class="cols3">
+      <div class="mcol reveal d1">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 19c0-3 2.5-5 5.5-5s5.5 2 5.5 5"/><rect x="15" y="5" width="6" height="4" rx="1"/></svg>
+        <div class="step mono">01 / Capture</div><h3>Capture expertise</h3>
+        <p>Experienced professionals do the real job at working speed, in rooms built for capture. Worn rigs and fixed ceiling, wall and working-height cameras record it on one clock, while the operator explains the decision behind each move and the standard it has to meet.</p>
+      </div>
+      <div class="mcol reveal d2">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 12l5 5L20 6"/><path d="M4 20h16"/></svg>
+        <div class="step mono">02 / Evaluate</div><h3>Evaluate capability</h3>
+        <p>Run the policy on the same task, in the same room, against the same acceptance criteria as the human demonstration. Nothing between the two runs has moved, so a change in the score is a change in the model and not a change in the building.</p>
+      </div>
+      <div class="mcol reveal d3">
+        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 7h13l5 5-5 5H3z"/><path d="M3 12h13"/></svg>
+        <div class="step mono">03 / Deploy</div><h3>Support deployment</h3>
+        <p>The building that produced the data becomes the floor where operators watch the work before they buy, then one of the first properties the humanoid actually works in, with the team that trained it already on site.</p>
+      </div>
+    </div>
+    <div class="shift" id="proactive">
+      <div class="shift-card reveal d1"><div class="sfig"><img width="1280" height="716" src="assets/story/capture-reactive.webp" alt="A housekeeper wearing a chest camera waits with her cart while guests with suitcases pass in a hotel corridor. Concept image." loading="lazy"></div><div class="ph">Reactive capture</div><h3>Record whatever happened today.</h3><p>Every wearable programme running inside occupied buildings is reactive: it records whatever happened to occur that day. Occupancy sets the ceiling, guests are present, and a good day yields one or two usable room turns.</p></div>
+      <div class="shift-card on reveal d2"><div class="sfig"><img width="1280" height="716" src="assets/story/capture-proactive.webp" alt="Two staff members stage a messy guest room for a capture run under ceiling cameras. Concept image." loading="lazy"></div><div class="ph">Proactive capture</div><h3>Name the scenario. We produce it.</h3><p>A dedicated environment inverts that. The partner names the scenario and we produce it, on schedule, to volume. No guests, reset and re-run on a shift pattern, against a task list the partner writes. Clutter, lighting, linen, spills and operator are changed deliberately between runs. Spills, breakages and maintenance faults can be staged on purpose, which is the long tail a live-building programme will almost never catch on camera.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- METARI BRAIN -->
+
+
+<!-- COMMAND CENTER -->
+<section class="block" id="command-center">
+  <div class="wrap">
+    <span class="eyebrow reveal">The operating layer</span>
+    <h2 class="big sec-head reveal d1">An order becomes an environment.</h2>
+    <p class="lead reveal d1">The Command Center is the software that runs a Metari campus: lab orders in, configured rooms, camera plans and reviewed evidence out. It exists today as a working prototype. Take the tour, then open it yourself.</p>
+    <div class="tour reveal d2" id="tour" data-steps='[{"crumb": "Property intelligence", "title": "See where work is happening.", "desc": "A heatmap of the campus shows activity, coverage gaps and where data is still missing, room by room."}, {"crumb": "Overview", "title": "One operating picture.", "desc": "Campus, capture metrics and the intelligence loop in a single view. Every module in the sidebar is one click away."}, {"crumb": "Data orders", "title": "A lab order arrives.", "desc": "Buyer briefs become traceable orders with an environment, an episode target and a priority."}, {"crumb": "Human ops", "title": "Experts are dispatched.", "desc": "Brief the expert, configure the room, capture the variation. Every assignment is tracked from queue to completion."}, {"crumb": "Capture & QA", "title": "Nothing ships unchecked.", "desc": "Every batch carries lineage, QA decisions and a structured manifest before a lab ever sees it."}, {"crumb": "Proactive collection", "title": "Gaps become the next brief.", "desc": "Weak coverage is scored and turned into the next collection plan, approved by a person before it runs."}, {"crumb": "Humanoid gallery", "title": "See it before you buy it.", "desc": "An experience space where operators watch supervised work and scope an evidence-led pilot."}]'>
+      <div class="tour-tabs" role="tablist" aria-label="Command Center tour">
+        <button class="tour-tab on" role="tab" type="button" aria-selected="true" data-i="0"><span class="n">01</span><span class="t">Property intelligence</span><i class="bar"><b></b></i></button>
+        <button class="tour-tab" role="tab" type="button" aria-selected="false" data-i="1"><span class="n">02</span><span class="t">Overview</span><i class="bar"><b></b></i></button>
+        <button class="tour-tab" role="tab" type="button" aria-selected="false" data-i="2"><span class="n">03</span><span class="t">Data orders</span><i class="bar"><b></b></i></button>
+        <button class="tour-tab" role="tab" type="button" aria-selected="false" data-i="3"><span class="n">04</span><span class="t">Human ops</span><i class="bar"><b></b></i></button>
+        <button class="tour-tab" role="tab" type="button" aria-selected="false" data-i="4"><span class="n">05</span><span class="t">Capture &amp; QA</span><i class="bar"><b></b></i></button>
+        <button class="tour-tab" role="tab" type="button" aria-selected="false" data-i="5"><span class="n">06</span><span class="t">Proactive collection</span><i class="bar"><b></b></i></button>
+        <button class="tour-tab" role="tab" type="button" aria-selected="false" data-i="6"><span class="n">07</span><span class="t">Humanoid gallery</span><i class="bar"><b></b></i></button>
+      </div>
+      <div class="tour-frame">
+        <div class="tour-bar"><i></i><i></i><i></i><span class="url">metari / command center / <b id="tourCrumb">Property intelligence</b></span><span class="sim">Simulated data</span></div>
+        <div class="tour-screens" role="tabpanel" aria-live="polite">
+          <img width="2400" height="1500" class="on" src="assets/tour/03-heatmap.webp" alt="Metari Command Center, Property intelligence screen. Simulated data." loading="eager" decoding="async">
+          <img width="2400" height="1500" src="assets/tour/01-overview.webp" alt="Metari Command Center, Overview screen. Simulated data." loading="lazy" decoding="async">
+          <img width="2400" height="1500" src="assets/tour/02-orders.webp" alt="Metari Command Center, Data orders screen. Simulated data." loading="lazy" decoding="async">
+          <img width="2400" height="1500" src="assets/tour/04-humans.webp" alt="Metari Command Center, Human ops screen. Simulated data." loading="lazy" decoding="async">
+          <img width="2400" height="1500" src="assets/tour/05-datasets.webp" alt="Metari Command Center, Capture and QA screen. Simulated data." loading="lazy" decoding="async">
+          <img width="2400" height="1500" src="assets/tour/06-proactive.webp" alt="Metari Command Center, Proactive collection screen. Simulated data." loading="lazy" decoding="async">
+          <img width="2400" height="1500" src="assets/tour/07-showroom.webp" alt="Metari Command Center, Humanoid gallery screen. Simulated data." loading="lazy" decoding="async">
+        </div>
+      </div>
+      <div class="tour-cap">
+        <div><div class="k" id="tourCount">01 / 07</div><h3 id="tourTitle">See where work is happening.</h3><p id="tourDesc">A heatmap of the campus shows activity, coverage gaps and where data is still missing, room by room.</p></div>
+        <div class="acts"><a href="https://command.metari.io" class="btn btn-primary btn-ext" target="_blank" rel="noopener">Open the Command Center</a><a href="#contact" class="btn" data-inquiry="Command Center access">Request access</a></div>
+      </div>
+      <p class="tour-note">Screens from the private prototype &middot; operating data is simulated &middot; no live lab activity</p>
+    </div>
+  </div>
+</section>
+
+<!-- FILM + PROGRAM TRACE -->
+<section class="block" id="film">
+  <div class="wrap">
+    <span class="eyebrow reveal">In motion</span>
+    <h2 class="big sec-head reveal d1">One building. Every step of the loop.</h2>
+    <p class="lead reveal d1">Follow one program through the building. A lab's task order becomes a configured room, expert and humanoid work, structured data, evaluation and supervised deployment. What the deployment teaches comes back as the next order.</p>
+    <div class="trace-stage reveal d2">
+      <div class="trace" id="trace">
+        <div class="trace-head"><span>Real-world intelligence <b>//</b> trace</span><span class="tag">Illustrative</span></div>
+        <div class="trace-body" id="traceBody"><span class="trace-fill" aria-hidden="true"></span><span class="trace-dot" aria-hidden="true"></span>
+        <ol class="trace-steps" id="traceSteps" aria-label="Program trace, seven steps. Select a step to jump the film to it.">
+          <li><button type="button" data-t="0" data-n="01" data-label="Task order received"><span class="tn" aria-hidden="true"></span><span><span class="tt"><i>01</i>Task order received</span><span class="td">&ldquo;Room-turn edge cases&rdquo; &middot; Guest Room &middot; DO-1042</span></span><span class="ts" aria-hidden="true">Queued</span></button></li>
+          <li><button type="button" data-t="2.56" data-n="02" data-label="Environment configured"><span class="tn" aria-hidden="true"></span><span><span class="tt"><i>02</i>Environment configured</span><span class="td">Room staged to the order &middot; cameras &middot; sensors &middot; lighting</span></span><span class="ts" aria-hidden="true">Queued</span></button></li>
+          <li><button type="button" data-t="7.31" data-n="03" data-label="Real-world interaction"><span class="tn" aria-hidden="true"></span><span><span class="tt"><i>03</i>Real-world interaction</span><span class="td">Expert demonstration, then humanoid execution</span></span><span class="ts" aria-hidden="true">Queued</span></button></li>
+          <li><button type="button" data-t="11.56" data-n="04" data-label="Data structured"><span class="tn" aria-hidden="true"></span><span><span class="tt"><i>04</i>Data structured</span><span class="td">Multimodal video &middot; actions &middot; trajectories &middot; outcomes &middot; metadata</span></span><span class="ts" aria-hidden="true">Queued</span></button></li>
+          <li><button type="button" data-t="13.69" data-n="05" data-label="Evaluation"><span class="tn" aria-hidden="true"></span><span><span class="tt"><i>05</i>Evaluation</span><span class="td">Task completion &middot; safety &middot; failure modes &middot; repeatability</span></span><span class="ts" aria-hidden="true">Queued</span></button></li>
+          <li><button type="button" data-t="17.94" data-n="06" data-label="Deployment validation"><span class="tn" aria-hidden="true"></span><span><span class="tt"><i>06</i>Deployment validation</span><span class="td">Humanoid assessed in production-like conditions</span></span><span class="ts" aria-hidden="true">Queued</span></button></li>
+          <li><button type="button" data-t="20.06" data-n="07" data-label="Operating data returns"><span class="tn" aria-hidden="true"></span><span><span class="tt"><i>07</i>Operating data returns</span><span class="td">New edge cases and performance signals</span></span><span class="ts" aria-hidden="true">Queued</span></button></li>
+        </ol></div>
+        <div class="trace-loop" id="traceLoop"><i aria-hidden="true">&#8635;</i><span>System learns. Next task order.</span></div>
+        <p class="trace-note">A scripted sequence over a concept film. Not a feed from a live system.</p>
+      </div>
+      <div class="film-frame" id="filmFrame">
+        <video id="storyVideo" muted loop playsinline preload="none" poster="assets/story/film-poster.webp" aria-label="Concept film loop: an order in the Command Center, staff staging a messy guest room, camera setup, expert demonstration, data review, evaluation and supervised deployment"><source data-src="assets/story/metari-film-loop.mp4" type="video/mp4" /><source data-src="assets/story/metari-film-loop.webm" type="video/webm" /></video>
+        <div class="film-ov">
+          <span class="film-now" id="filmNow" aria-hidden="true"></span>
+          <div class="film-ctl"><button class="btn" type="button" id="storyPause" aria-label="Pause film">Pause</button><button class="btn btn-primary" type="button" id="heroFilmBtn">Watch the full film &middot; 2:02</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONFIGURATIONS -->
+<section class="block" id="configurations">
+  <div class="wrap">
+    <span class="eyebrow reveal">Reconfigurable environments</span>
+    <h2 class="big sec-head reveal d1">One property. Many configurations.</h2>
+    <p class="lead reveal d1">Set the environment around the task, not the other way around. Hospitality is the first wedge; the same building is designed to be reset for other kinds of service work.</p>
+    <div class="cfg-grid">
+      <figure class="cfg reveal d1"><div class="ph"><img width="1000" height="750" src="assets/config/hospitality.webp" alt="A housekeeper makes a hotel bed under ceiling cameras while a humanoid stands in a marked zone. Concept image." loading="lazy"></div><figcaption><b>Hospitality</b><span>Guest rooms: bed making, linen, bathroom reset.</span></figcaption></figure>
+      <figure class="cfg reveal d2"><div class="ph"><img width="1000" height="750" src="assets/config/restaurant.webp" alt="A server and a humanoid lay a restaurant table while an evaluator takes notes. Concept image." loading="lazy"></div><figcaption><b>Restaurants</b><span>Table setting, service and clearing.</span></figcaption></figure>
+      <figure class="cfg reveal d3"><div class="ph"><img width="1000" height="750" src="assets/config/kitchen.webp" alt="A chef preps at a steel bench beside a humanoid in a marked test area, with an observer holding a tablet. Concept image." loading="lazy"></div><figcaption><b>Commercial kitchen</b><span>Prep, tool use and cleaning.</span></figcaption></figure>
+      <figure class="cfg reveal d1"><div class="ph"><img width="1000" height="750" src="assets/config/laundry.webp" alt="Laundry staff fold towels at steel tables surrounded by cameras on stands. Concept image." loading="lazy"></div><figcaption><b>Laundry</b><span>Sorting, folding and carts.</span></figcaption></figure>
+      <figure class="cfg reveal d2"><div class="ph"><img width="1000" height="750" src="assets/config/outdoor.webp" alt="A pool attendant rolls towels on a lounger while a humanoid stands on the path beside camera posts. Concept image." loading="lazy"></div><figcaption><b>Outdoor workflows</b><span>Pool, towels, furniture and grounds.</span></figcaption></figure>
+      <figure class="cfg reveal d3"><div class="ph"><img width="1000" height="750" src="assets/config/senior-living.webp" alt="Two staff members set up a humanoid in a mock living room under ceiling cameras. Concept image." loading="lazy"></div><figcaption><b>Senior living mock-up</b><span>Controlled mock rooms. No resident care.</span></figcaption></figure>
+    </div>
+    <p class="cfg-note reveal d2">Illustrative settings for demonstrations, evaluation and supervised pilots. Humanoid designs differ on purpose: programs are meant to run on each lab's own hardware.</p>
+  </div>
+</section>
+
+<section class="block" id="environments"><div class="wrap"><span class="eyebrow reveal">The environment library</span><h2 class="big sec-head reveal d1">A world built for humanoids to learn.</h2><p class="lead reveal d1">Twenty configurable environment types, each with its own task definitions, sensor plan and camera layout, managed from one library in the Command Center. Mock environments can be reset and densely instrumented without disrupting occupied rooms or active care settings.</p>
+    <div class="pframe reveal d2">
+      <div class="pbar"><i></i><i></i><i></i><span>Command Center &middot; Environment library</span><b>Simulated data</b></div>
+      <div class="pimg fade"><img width="1800" height="1191" src="assets/command-center-environments.webp" alt="Metari Command Center environment library: a grid of configurable environments such as guest room, bathroom and commercial kitchen, each with task definitions, sensors and a camera layout. Simulated data." loading="lazy"></div>
+      <div class="pcap"><div><h3>Every room is a product.</h3><p>Open an environment, see its task definitions, sensors and variation coverage, then configure it for the next order.</p></div><div class="chips"><span>20 environment types</span><span>Task definitions</span><span>Camera layouts</span></div></div>
+    </div>
+    <div class="env-strip reveal d2">
+      <span>Hotel room<small>bed making &middot; linen &middot; bathroom reset</small></span><span>Hotel lobby<small>luggage &middot; deliveries &middot; navigation</small></span><span>Commercial kitchen<small>prep &middot; tool use &middot; cleaning</small></span><span>Coffee shop<small>drink prep &middot; handoff</small></span><span>Laundry<small>sorting &middot; folding &middot; carts</small></span><span>Stairs + hallways<small>carrying &middot; multi-floor</small></span><span>Pool + landscaping<small>towels &middot; furniture &middot; tools</small></span><span>Hospital room<small>non-clinical support</small></span><span>Senior living<small>retrieval &middot; interaction</small></span><span>Maintenance workshop<small>tools &middot; inspection</small></span><span>Retail<small>stocking &middot; inventory</small></span><span class="more">Enterprise-specific rooms, configured around buyer requirements</span>
+    </div>
+    <div class="sec-cta reveal d3"><a href="https://command.metari.io" class="btn btn-ext" target="_blank" rel="noopener">Open the Environment library</a><span class="note">Private prototype &middot; sensors and counts are simulated</span></div>
+  </div></section>
+
+<!-- DELIVERABLE -->
+<section class="block" id="deliverable">
+  <div class="wrap">
+    <span class="eyebrow reveal">What a lab receives</span>
+    <h2 class="big sec-head reveal d1">An episode, not a pile of footage.</h2>
+    <p class="lead reveal d1">Every run is delivered as one package: synchronized views on a single clock, the task and environment it was captured against, the expert's decisions, and a review against the acceptance criteria the lab wrote. Rights are documented per episode.</p>
+    <div class="pframe reveal d2">
+      <div class="pbar"><i></i><i></i><i></i><span>Command Center &middot; Camera &amp; sensor layouts &middot; Guest room</span><b>Design estimate &middot; not surveyed</b></div>
+      <div class="pimg"><img width="1800" height="1365" src="assets/command-center-camera-layout.webp" alt="Metari Command Center camera and sensor layout for a guest room: a floor plan with six camera positions and their fields of view, task paths, coverage figures and a design preset panel. Simulated data." loading="lazy"></div>
+    </div>
+    <div class="sec-cta reveal d2" style="margin-top:18px"><span class="chips" style="display:flex;gap:8px;flex-wrap:wrap"><span style="padding:7px 10px;border:1px solid rgba(46,254,169,.3);border-radius:999px;font:10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#e5fff5">Ceiling &middot; wall &middot; wearable</span><span style="padding:7px 10px;border:1px solid rgba(46,254,169,.3);border-radius:999px;font:10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#e5fff5">Field of view per camera</span><span style="padding:7px 10px;border:1px solid rgba(46,254,169,.3);border-radius:999px;font:10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#e5fff5">Task paths</span><span style="padding:7px 10px;border:1px solid rgba(46,254,169,.3);border-radius:999px;font:10.5px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#e5fff5">One clock</span></span><span class="note">The capture design behind every episode. Each camera is placed, aimed and checked against the task before a run.</span></div>
+    <div class="spec" style="margin-top:40px">
+      <div class="manifest reveal d2" aria-label="Illustrative episode manifest">
+        <div class="mh"><span>Episode manifest &middot; <b>illustrative structure</b></span><span>EP-&#9135;&#9135;&#9135;&#9135;</span></div>
+        <div class="mv">
+          <div class="cam"><img width="960" height="538" src="assets/episode/view-ceiling.webp" alt="Overhead view from a ceiling camera: a housekeeper tucking the duvet at the corner of a guest-room bed. Concept image." loading="lazy"><span>CEILING</span></div>
+          <div class="cam"><img width="960" height="538" src="assets/episode/view-wall.webp" alt="The same moment from a wall camera high in the corner of the room. Concept image." loading="lazy"><span>WALL</span></div>
+          <div class="cam"><img width="960" height="538" src="assets/episode/view-pov.webp" alt="The same moment from the housekeeper's wearable camera: two hands pulling the duvet taut over the bed corner. Concept image." loading="lazy"><span>WEARABLE POV</span></div>
+        </div>
+        <dl>
+          <div><dt>Task</dt><dd>Guest-room bed setup</dd></div>
+          <div><dt>Environment</dt><dd>Guest room / GR &middot; config v&#9135;</dd></div>
+          <div><dt>Variation tags</dt><dd class="tag"><span>linen</span><span>lighting</span><span>clutter</span></dd></div>
+          <div><dt>Streams</dt><dd>3 &times; RGB &middot; depth &middot; IMU &middot; one clock</dd></div>
+          <div><dt>Decision notes</dt><dd>Loose edge noticed, corrected</dd></div>
+          <div><dt>Acceptance review</dt><dd class="ok">Meets finish standard</dd></div>
+          <div><dt>Rights</dt><dd>Operator consent on file &middot; licensed to buyer</dd></div>
+        </dl>
+      </div>
+      <ul class="spec-list reveal d2">
+        <li><span class="n">01</span><b>Synchronized views</b><span>Ceiling, wall and working-height cameras plus wearable POV, recorded on one clock. Depth and RGB-D where the brief asks for it.</span></li>
+        <li><span class="n">02</span><b>Task and environment metadata</b><span>The brief, the room configuration, and the variation tags that changed between runs, so episodes compare cleanly.</span></li>
+        <li><span class="n">03</span><b>Expert decision annotations</b><span>What the operator noticed, why they corrected it, and the standard the result had to meet.</span></li>
+        <li><span class="n">04</span><b>Acceptance review</b><span>Each episode checked against the lab's criteria before delivery. Accepted evidence, not raw footage.</span></li>
+        <li><span class="n">05</span><b>Rights and delivery</b><span>Consent and licence documented per episode. Delivered as per-episode bundles with a manifest, ready for model workflows.</span></li>
+      </ul>
+    </div>
+    <div class="sensor-strip reveal d3"><span>CEILING CAMERAS</span><span>WALL CAMERAS</span><span>RGB-D</span><span>DEPTH</span><span>WEARABLE POV</span><span>IMU</span><span>TOOL TRACKING</span><span>HUMANOID TELEMETRY</span><span>EDGE COMPUTE</span><span>SYNC TIMESTAMPS</span></div>
+    <p class="concept-note reveal d3">Illustrative structure. Field names and formats are set with each partner.</p>
+  </div>
+</section>
+
+<!-- EVALUATION -->
+<section class="block" id="evaluation">
+  <div class="wrap">
+    <span class="eyebrow reveal">Evaluation</span>
+    <h2 class="big sec-head reveal d1">Can it do the task when the room changes?</h2>
+    <p class="lead reveal d1">A successful demonstration is a starting point. Evaluation asks what happens with a different layout, unfamiliar objects, or a need for human help.</p>
+    <p class="concept-tag reveal d1" style="margin-top:20px">Illustrative evaluation &middot; task: place folded towels on a shelf</p>
+    <div class="eval-grid">
+      <div class="eval-card reveal d1">
+        <div class="ehead">Demonstration environment</div>
+        <div class="fig"><img width="1280" height="716" src="assets/story/eval-demo.webp" alt="A housekeeping expert places a stack of folded white towels on a chest-height shelf. Concept image." loading="lazy"></div>
+        <div class="ebody"><p>An expert demonstrates the task in a known layout, establishing the standard for a correct result.</p></div>
+      </div>
+      <div class="eval-card reveal d2">
+        <div class="ehead">Changed environment</div>
+        <div class="fig"><img width="1280" height="716" src="assets/story/eval-changed.webp" alt="A humanoid places rolled grey towels on a low shelf beside baskets while an evaluator with a tablet watches. Concept image." loading="lazy"></div>
+        <div class="ebody"><p>The shelf position and arrangement change, and the objects are presented differently.</p></div>
+      </div>
+      <div class="eval-card obs reveal d3">
+        <div class="ehead">Evaluator&rsquo;s observations</div>
+        <div class="ebody">
+          <ul class="obs-list">
+            <li>Was the task completed?<span>End state checked against the defined result.</span></li>
+            <li>Was the placement correct?<span>Position and orientation reviewed by an expert.</span></li>
+            <li>Was human assistance needed?<span>Any intervention is recorded for the next cycle.</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DEPLOYMENT + EXPERIENCE -->
+<section class="block" id="deployment">
+  <div class="wrap">
+    <span class="eyebrow reveal">Deployment and experience</span>
+    <h2 class="big sec-head reveal d1">The same building is where humanoids go to work.</h2>
+    <p class="lead reveal d1">A Metari campus is not only where data is collected. It is where operators and the public see humanoids work in real settings, and where a humanoid is prepared, evaluated and readied before it enters a customer's property. Experience builds belief; belief drives adoption.</p>
+    <div class="split2">
+      <div class="fig reveal d2"><img width="1280" height="716" src="assets/story/deploy-pilot.webp" alt="Hotel executives watch a humanoid smooth a duvet in a guest-room mock-up while a technician supervises. Concept image." loading="lazy"></div>
+      <ul class="pt-list reveal d2">
+        <li>Experience site<span>A public showroom and guided demonstrations where enterprise buyers and the community see the work done, supervised, in rooms that look like theirs.</span></li>
+        <li>Pilot floor<span>Supervised pilots run on the campus first, with the team that trained the model already on site, before anything moves into a live property.</span></li>
+        <li>Readiness<span>Diagnostics, calibration and repeat evaluation in a held-still room, so a deployment decision rests on evidence rather than a demo.</span></li>
+        <li>Deployment support<span>Hospitality operators and physical-AI teams meet on the same floor to plan real work, then carry the protocols into the first properties.</span></li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- OPERATING LOOP -->
+<section class="slide-sec split" id="loop" aria-label="Every program informs the next">
+  <div class="slide loopx" style="background:#FAF6ED">
+    <span class="ov s-eyebrow" style="--x:4.50%;--y:13.33%">Order-driven operating model</span>
+    <h2 class="ov s-title" style="--x:4.50%;--y:16.67%;--w:63.75%">Every program informs the next.</h2>
+    <p class="ov s-sub" style="--x:4.50%;--y:24.67%;--w:24.75%;--fs:1.25cqw">Closed loop from lab order to deployment feedback.</p>
+    <picture class="art"><source media="(max-width:1099px)" srcset="assets/slides/cycle-ring.webp" width="1000" height="1003"><img width="2560" height="1446" src="assets/slides/cycle.webp" srcset="assets/slides/cycle-1280.webp 1280w, assets/slides/cycle.webp 2560w" sizes="100vw" alt="A six-step ring: order, configure, capture, QA, evaluate and deploy, beside a glowing globe representing network intelligence." loading="lazy"></picture>
+    <ol class="s-list loop-steps-s">
+      <li class="ov" style="--x:40.13%;--y:26.00%;--w:17.25%;--al:left"><div><b>1. ORDER</b><span>Tasks and acceptance criteria.</span></div></li>
+      <li class="ov" style="--x:54.00%;--y:41.33%;--w:15.75%;--al:left"><div><b>2. CONFIGURE</b><span>Rooms, routes and task variations.</span></div></li>
+      <li class="ov" style="--x:54.00%;--y:66.67%;--w:15.75%;--al:left"><div><b>3. CAPTURE</b><span>Expert and humanoid data.</span></div></li>
+      <li class="ov" style="--x:40.13%;--y:80.00%;--w:18.75%;--al:left"><div><b>4. QA</b><span>Rights, quality and accepted evidence.</span></div></li>
+      <li class="ov" style="--x:2.25%;--y:66.67%;--w:13.88%;--al:right"><div><b>5. EVALUATE</b><span>Repeat runs in a held-still room.</span></div></li>
+      <li class="ov" style="--x:2.25%;--y:41.33%;--w:13.88%;--al:right"><div><b>6. DEPLOY</b><span>Supervised pilots and feedback.</span></div></li>
+    </ol>
+    <div class="net">
+      <h3>Network intelligence</h3>
+      <ul><li>Shared standards</li><li>Reusable protocols</li><li>Comparable evidence</li><li>Local configurations</li><li>Deployment feedback</li></ul>
+      <p>The point is not raw video volume. The point is accepted evidence against specific physical work requirements.</p>
+    </div>
+  </div>
+</section>
+
+<!-- STATUS -->
+<section class="block" id="status">
+  <div class="wrap">
+    <span class="eyebrow reveal">Where Metari is today</span>
+    <h2 class="big sec-head reveal d1">Software first. Facilities follow demand.</h2>
+    <p class="lead reveal d1">A plain account of what exists, what is in motion, and what is still a concept. Nothing on this page should be read as an operating facility or a signed program.</p>
+    <div class="status-grid">
+      <div class="st live reveal d1"><div class="sk"><i></i>Available now</div><h3>Command Center prototype</h3><p>The operating layer for orders, environment configuration, capture plans and evidence review. <a href="https://command.metari.io" target="_blank" rel="noopener">Open it</a> with investor access. Operating data is simulated.</p></div>
+      <div class="st live reveal d2"><div class="sk"><i></i>In motion</div><h3>Lab conversations</h3><p>Robotics and physical-AI teams in active discussions under NDA about scoped data and evaluation programs. Names are not published.</p></div>
+      <div class="st reveal d2"><div class="sk"><i></i>Planned</div><h3>Campus 01, hospitality</h3><p>The first capture and evaluation environment. Lease-first, instrumented in stages, capacity added against signed demand. No facility is operating yet.</p></div>
+      <div class="st reveal d3"><div class="sk"><i></i>In development</div><h3>Evaluation framework</h3><p>Metari Readiness: a structured scorecard for repeat runs in a held-still room. A report structure today, populated per program.</p></div>
+    </div>
+    <div class="program-row reveal d3">
+      <img src="assets/badges/nvidia-inception-program-badge.svg" alt="NVIDIA Inception Program member badge" width="167" height="72" loading="lazy">
+      <p>Metari is a member of NVIDIA Inception, a program that supports startups building with AI and accelerated computing.</p>
+    </div>
+  </div>
+</section>
+
+<!-- REVENUE -->
+<section class="block" id="revenue">
+  <div class="wrap">
+    <span class="eyebrow reveal">Business model</span>
+    <h2 class="big sec-head reveal d1">Revenue that starts with the first program, and compounds.</h2>
+    <p class="lead reveal d1">The first revenue line is scoped expert data and evaluation programs for physical-AI teams. The campus network and deployment layer scale on top of it.</p>
+    <div class="rev-grid">
+      <div class="rev-card reveal d1"><div class="ph">First</div><h3>Data collection &amp; training</h3><p>Made-to-order expert demonstration programs sold to robotics and physical-AI teams. The first revenue line, and the one current conversations are about.</p></div>
+      <div class="rev-card soon reveal d2"><div class="ph">Next</div><h3>Evaluation &amp; benchmarking</h3><p>Recurring evaluation of humanoids against real-world task standards as their models iterate.</p></div>
+      <div class="rev-card soon reveal d3"><div class="ph">As the network grows</div><h3>Deployment &amp; operations</h3><p>Readiness, deployment support, and the campus and real-estate layer that follows adoption.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- NETWORK SCALE -->
+<section class="block" id="network-scale">
+  <div class="wrap">
+    <span class="eyebrow reveal">How it scales</span>
+    <h2 class="big sec-head reveal d1">A capital-efficient path to a national network.</h2>
+    <p class="lead reveal d1">Hospitality gives us ready-made environments. The concept is to grow the campus network through real estate, not build every site from scratch.</p>
+    <div class="fig scale-fig reveal d2"><img width="1280" height="716" src="assets/story/scale-floor.webp" alt="Technicians fit small cameras to the ceiling of an ordinary hotel corridor; three room doors stand open with a camera on a tripod inside. Concept image." loading="lazy"></div>
+    <div class="rev-grid">
+      <div class="rev-card reveal d1"><div class="ph">Partner</div><h3>Lease hotel blocks</h3><p>Work with operators to instrument and run blocks or floors of existing hotels as live capture and demonstration space.</p></div>
+      <div class="rev-card reveal d2"><div class="ph">Convert</div><h3>Acquire &amp; convert</h3><p>Buy existing hotels and convert them into Physical Intelligence Campuses: experience, capture, and deployment under one roof.</p></div>
+      <div class="rev-card reveal d3"><div class="ph">Capital</div><h3>REIT &amp; fund partners</h3><p>Partner with REITs and funds that own the land and buildings while Metari operates and converts them, and acquire select properties directly.</p></div>
+      <div class="rev-card rev-wide reveal d3"><div class="ph">Supply</div><h3>Rooms, not construction</h3><p>The properties within reach hold room inventory in the thousands, across multiple markets and property classes. Capacity is added by taking floors out of inventory and instrumenting them, not by constructing buildings. The camera rig and its calibration are the expensive part, and they never move.</p></div>
+    </div>
+    <p class="lead reveal d3" style="margin-top:30px">Each property becomes a compounding asset: an experience destination, a data-generation engine, and a deployment hub. <span style="color:var(--faint)">A concept for how the network could scale, not a description of existing operations.</span></p>
+  </div>
+</section>
+
+<!-- FOUNDER -->
+<section class="block" id="founder">
+  <div class="wrap">
+    <span class="eyebrow reveal">Founder</span>
+    <h2 class="big sec-head reveal d1">Built from experience running the work.</h2>
+    <div class="founder-grid">
+    <div class="founder-inner">
+      <p class="f-quote reveal d1">Helping humanoids learn how real work should be <span class="accent">performed and evaluated</span>, from someone who has spent a career defining and running it.</p>
+      <p class="f-bio reveal d2">Steven Ortmann brings more than 20 years of hospitality operating experience, including leading teams, defining operating procedures, and managing service quality. Metari applies that perspective to a new challenge: helping humanoids learn how real work should be performed and evaluated.</p>
+      <div class="f-name reveal d3"><span class="nm">Steven Ortmann</span><span class="rl">Founder, Metari</span></div>
+    </div>
+    <figure class="founder-fig reveal d2"><img width="1400" height="874" src="assets/story/founder-steven-ortmann.webp" alt="Steven Ortmann, founder of Metari, in a navy blazer in front of a concept rendering of a Metari campus at dusk." loading="lazy"></figure>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact art" id="contact">
+  <div class="c-bg" aria-hidden="true"><img width="2560" height="1440" src="assets/story/closing-2560.webp" srcset="assets/story/closing-1280.webp 1280w, assets/story/closing-2560.webp 2560w" sizes="100vw" alt="" loading="lazy"></div>
+  <div class="wrap contact-inner"><div class="c-col">
+    <span class="eyebrow reveal">Start a conversation</span>
+    <h2 class="big reveal d1" style="margin:0 auto">What should a humanoid learn next?</h2>
+    <p class="lead reveal d1" style="margin-left:auto;margin-right:auto">Tell us about the task, environment, or partnership you have in mind.</p>
+    <form class="cform reveal d2" id="contactForm">
+      <div class="cf-row">
+        <input name="name" placeholder="Name" autocomplete="name" required aria-label="Name" />
+        <input name="email" type="email" placeholder="Work email" autocomplete="email" required aria-label="Work email" />
+      </div>
+      <input name="company" placeholder="Company" autocomplete="organization" aria-label="Company" />
+      <select name="inquiry" id="inquirySelect" required aria-label="Inquiry type">
+        <option value="" disabled selected>Inquiry type</option>
+        <option>Data collection</option>
+        <option>Evaluation</option>
+        <option>Command Center access</option>
+        <option>Operating partnership</option>
+        <option>Investment or strategic partnership</option>
+        <option>Other</option>
+      </select>
+      <textarea name="message" rows="4" placeholder="Task or opportunity description" aria-label="Task or opportunity description"></textarea>
+      <input type="hidden" name="access_key" value="a5793d2b-ff4c-42df-8576-fc5e67908f6b" />
+      <input type="hidden" name="subject" value="New Metari inquiry via metari.io" />
+      <input type="hidden" name="from_name" value="metari.io contact form" />
+      <input type="checkbox" name="botcheck" class="cf-hp" tabindex="-1" autocomplete="off" aria-hidden="true" />
+      <button type="submit" class="btn btn-primary btn-lg">Start a conversation</button>
+      <div class="cf-status" id="cfStatus" role="status" aria-live="polite"></div>
+    </form>
+    <p class="contact-direct reveal d2">Prefer email? Write to <a href="mailto:steve@metari.io?subject=Metari%20inquiry">steve@metari.io</a>.</p>
+  </div></div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <span class="brand"><span class="mt-mark"><svg viewBox="0 0 100 100" class="mt-svg" aria-hidden="true"><g class="mt-spin"><path d="M 50.0 3.0 L 54.59 38.91 L 83.23 16.77 L 61.09 45.41 L 97.0 50.0 L 61.09 54.59 L 83.23 83.23 L 54.59 61.09 L 50.0 97.0 L 45.41 61.09 L 16.77 83.23 L 38.91 54.59 L 3.0 50.0 L 38.91 45.41 L 16.77 16.77 L 45.41 38.91 Z" fill="url(#mtGlow)"/></g><circle class="mt-ring" cx="50" cy="50" r="9" fill="none" stroke="#2efea9" stroke-width="2.4"/><circle class="mt-ring mt-ring2" cx="50" cy="50" r="9" fill="none" stroke="#2efea9" stroke-width="2"/><circle class="mt-core" cx="50" cy="50" r="7" fill="#f2fff9"/></svg></span><span class="brand-word">METARI</span></span>
+      <p class="fnote">Expert-led data collection and evaluation infrastructure for physical AI, starting with hospitality.</p>
+      <img class="f-badge" src="assets/badges/nvidia-inception-program-badge.svg" alt="NVIDIA Inception Program member" width="111" height="48" loading="lazy">
+    </div>
+    <div class="fcols">
+      <div class="fcol"><h4>Explore</h4><a href="#problem">The problem</a><a href="#model">How it works</a><a href="#brain">The Metari Brain</a><a href="#command-center">Command Center</a><a href="#configurations">Environments</a><a href="#deliverable">What you receive</a><a href="#deployment">Deployment</a><a href="#status">Company</a><a href="#founder">Founder</a></div>
+      <div class="fcol"><h4>Company</h4><a href="https://command.metari.io" target="_blank" rel="noopener">Open the Command Center</a><a href="#contact">Contact</a><a href="mailto:steve@metari.io">steve@metari.io</a></div>
+    </div>
+  </div>
+  <div class="wrap">
+    <div class="fbottom">
+      <span>&copy; 2026 Metari. Physical Intelligence.</span>
+      <span>Images and film on this site are concept visualizations. No Metari facility is operating yet. Command Center operating data is simulated.</span>
+    </div>
+  </div>
+</footer>
+
+<a href="#contact" class="contact-now" id="contactNow" data-inquiry=""><i aria-hidden="true"></i>Contact now</a>
+
+<!-- FILM MODAL -->
+<div class="modal film-modal" id="filmModal" role="dialog" aria-modal="true" aria-label="Metari campus film">
+  <button class="modal-close" id="filmClose" aria-label="Close film">&times;</button>
+  <div class="film-box">
+    <video id="filmVideo" controls playsinline preload="none" poster="assets/metari-vision-poster.jpg">
+      <source src="assets/metari-vision-film.mp4" type="video/mp4" />
+    </video>
+  </div>
+</div>
+
+<script>
+(function(){
+  var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // nav scroll + mobile
+  var nav=document.getElementById('nav');
+  function onScroll(){ if(window.scrollY>24) nav.classList.add('scrolled'); else nav.classList.remove('scrolled'); }
+  onScroll(); window.addEventListener('scroll',onScroll,{passive:true});
+  var tgl=document.getElementById('navToggle'), links=document.getElementById('navLinks');
+  if(tgl){ tgl.addEventListener('click',function(){ var o=links.classList.toggle('open'); tgl.setAttribute('aria-expanded',o?'true':'false'); }); }
+  links && links.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ links.classList.remove('open'); tgl&&tgl.setAttribute('aria-expanded','false'); }); });
+  // grouped menus: hover on desktop, click/tap and keyboard everywhere
+  var groups=[].slice.call(document.querySelectorAll('#nav .nav-group'));
+  var canHover=window.matchMedia && window.matchMedia('(hover:hover) and (min-width:981px)');
+  function setGroup(g,o){ g.classList.toggle('open',o); g.querySelector('.nav-trigger').setAttribute('aria-expanded',o?'true':'false'); }
+  function closeAll(except){ groups.forEach(function(g){ if(g!==except) setGroup(g,false); }); }
+  groups.forEach(function(g){
+    var t=g.querySelector('.nav-trigger'), timer;
+    t.addEventListener('click',function(e){ e.stopPropagation(); var o=!g.classList.contains('open'); closeAll(g); setGroup(g,o); });
+    g.addEventListener('mouseenter',function(){ if(canHover&&canHover.matches){ clearTimeout(timer); closeAll(g); setGroup(g,true); } });
+    g.addEventListener('mouseleave',function(){ if(canHover&&canHover.matches){ timer=setTimeout(function(){ setGroup(g,false); },140); } });
+    g.addEventListener('focusout',function(e){ if(!g.contains(e.relatedTarget)) setGroup(g,false); });
+    g.querySelectorAll('a').forEach(function(a){ a.addEventListener('click',function(){ setGroup(g,false); }); });
+  });
+  document.addEventListener('click',function(e){ if(!e.target.closest('#nav .nav-group')) closeAll(); });
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ var o=document.querySelector('#nav .nav-group.open'); closeAll(); if(o) o.querySelector('.nav-trigger').focus(); } });
+
+  // reveal
+  var rev=[].slice.call(document.querySelectorAll('.reveal:not(.in)'));
+  if('IntersectionObserver' in window && !reduce){
+    var io=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} }); },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+    rev.forEach(function(el){ io.observe(el); });
+  } else { rev.forEach(function(el){ el.classList.add('in'); }); }
+
+  // campus selector
+  (function(){
+    var picks=[].slice.call(document.querySelectorAll('.cpick'));
+    var imgs=[].slice.call(document.querySelectorAll('#campusMedia img'));
+    var title=document.getElementById('campusTitle'), desc=document.getElementById('campusDesc');
+    var cur=0;
+    function show(i){ cur=i; picks.forEach(function(p,pi){ p.classList.toggle('active',pi===i); p.setAttribute('aria-selected',pi===i?'true':'false'); }); imgs.forEach(function(im){ im.classList.toggle('on', +im.getAttribute('data-i')===i); }); if(picks[i]){ title.textContent=picks[i].getAttribute('data-title'); desc.textContent=picks[i].getAttribute('data-desc'); } }
+    picks.forEach(function(p,i){ p.addEventListener('click',function(){ show(i); }); });
+    // swipe on mobile
+    var media=document.getElementById('campusMedia'), sx=0;
+    if(media){ media.addEventListener('touchstart',function(e){ sx=e.touches[0].clientX; },{passive:true}); media.addEventListener('touchend',function(e){ var dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40){ show((cur+(dx<0?1:picks.length-1))%picks.length); } },{passive:true}); }
+  })();
+
+  // story film: load only when near, play only while visible, chapters follow the playhead
+  (function(){
+    var v=document.getElementById('storyVideo'), frame=document.getElementById('filmFrame'), btn=document.getElementById('storyPause'); if(!v||!frame) return;
+    var steps=[].slice.call(document.querySelectorAll('#traceSteps button')), loaded=false, userPaused=reduce;
+    var trace=document.getElementById('trace'), list=document.getElementById('traceBody'), loopRow=document.getElementById('traceLoop'), now=document.getElementById('filmNow'), tag=document.getElementById('filmTag'), cur=-1;
+    function mid(i){ var n=steps[i].querySelector('.tn'); return n.offsetTop+n.offsetHeight/2; }
+    function rail(){ if(!list||!steps.length) return; var a=mid(0), z=mid(steps.length-1); list.style.setProperty('--r0',a+'px'); list.style.setProperty('--r1',(z-a)+'px'); if(cur>=0){ list.style.setProperty('--y',(mid(cur)-4.5)+'px'); list.style.setProperty('--h',(mid(cur)-a)+'px'); } }
+    function setStep(k){ if(k===cur) return; cur=k; trace&&trace.classList.add('run');
+      steps.forEach(function(s,i){ var li=s.parentNode, st=s.querySelector('.ts'); li.classList.toggle('on',i===k); li.classList.toggle('done',i<k); if(i===k) s.setAttribute('aria-current','step'); else s.removeAttribute('aria-current'); if(st) st.textContent=i<k?'Done':(i===k?'Active':'Queued'); });
+      if(now) now.textContent=steps[k].getAttribute('data-n')+' / '+steps[k].getAttribute('data-label'); if(tag) tag.textContent=tag.getAttribute(k===0?'data-screen':'data-film'); rail(); }
+    rail(); window.addEventListener('resize',rail); window.addEventListener('load',rail); if(document.fonts&&document.fonts.ready) document.fonts.ready.then(rail);
+    function load(){ if(loaded) return; loaded=true; [].slice.call(v.querySelectorAll('source')).forEach(function(s){ s.src=s.getAttribute('data-src'); }); v.preload='auto'; v.load(); }
+    function play(){ load(); var p=v.play&&v.play(); if(p&&p.catch)p.catch(function(){}); }
+    function label(){ if(btn){ btn.textContent=v.paused?'Play':'Pause'; btn.setAttribute('aria-label',v.paused?'Play film':'Pause film'); } }
+    v.addEventListener('play',label); v.addEventListener('pause',label);
+    btn&&btn.addEventListener('click',function(){ if(v.paused){ userPaused=false; play(); } else { userPaused=true; v.pause(); } label(); });
+    var want=null;
+    function sync(t){ var k=0; steps.forEach(function(s,i){ if(t>=+s.getAttribute('data-t')) k=i; }); setStep(k); if(loopRow) loopRow.classList.toggle('on',!!v.duration&&t>=v.duration-1.2); }
+    v.addEventListener('timeupdate',function(){ if(want===null&&!v.seeking&&(!v.paused||cur>=0)) sync(v.currentTime); });
+    function seek(t){ want=null; try{ v.currentTime=t+0.05; }catch(e){} }
+    steps.forEach(function(s){ s.addEventListener('click',function(){ var t=+s.getAttribute('data-t'); load(); sync(t); if(v.readyState>=1) seek(t); else { want=t; v.addEventListener('loadedmetadata',function f(){ v.removeEventListener('loadedmetadata',f); if(want!==null) seek(want); }); } if(!userPaused) play(); }); });
+    if('IntersectionObserver' in window){
+      new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting) load(); }); },{rootMargin:'600px 0px'}).observe(frame);
+      new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ if(!userPaused) play(); } else v.pause(); }); },{threshold:.35}).observe(frame);
+    } else { load(); }
+    label();
+  })();
+
+  // deck slides: fade overlay text in when the slide enters view
+  (function(){
+    var sl=[].slice.call(document.querySelectorAll('.slide'));
+    if(!('IntersectionObserver' in window) || reduce){ sl.forEach(function(x){ x.classList.add('in'); }); return; }
+    var o=new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); o.unobserve(e.target); } }); },{threshold:.2});
+    sl.forEach(function(x){ o.observe(x); });
+  })();
+
+  // operating loop: walk the six steps in order while the ring is on screen
+  (function(){
+    var items=[].slice.call(document.querySelectorAll('.loop-steps-s li>div')), sec=document.getElementById('loop'); if(!items.length||!sec||reduce) return;
+    var i=0,t=null;
+    function step(){ items.forEach(function(x,k){ x.classList.toggle('on',k===i); }); i=(i+1)%items.length; }
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ if(e.isIntersecting){ if(!t){ step(); t=setInterval(step,1700); } } else if(t){ clearInterval(t); t=null; } }); },{threshold:.3}).observe(sec); }
+  })();
+
+  // Command Center tour
+  (function(){
+    var tour=document.getElementById('tour'); if(!tour) return;
+    var steps=JSON.parse(tour.getAttribute('data-steps'));
+    var tabs=[].slice.call(tour.querySelectorAll('.tour-tab')), imgs=[].slice.call(tour.querySelectorAll('.tour-screens img'));
+    var crumb=document.getElementById('tourCrumb'), title=document.getElementById('tourTitle'), desc=document.getElementById('tourDesc'), count=document.getElementById('tourCount');
+    var cur=0, timer=null, inView=false, stopped=reduce, DUR=6500;
+    function pad(n){ return (n<10?'0':'')+n; }
+    function show(i){
+      cur=i;
+      tabs.forEach(function(t,k){ t.classList.toggle('on',k===i); t.setAttribute('aria-selected',k===i?'true':'false'); });
+      imgs.forEach(function(im,k){ if(k===i||k===(i+1)%imgs.length){ im.loading='eager'; } im.classList.toggle('on',k===i); });
+      crumb.textContent=steps[i].crumb; title.textContent=steps[i].title; desc.textContent=steps[i].desc; count.textContent=pad(i+1)+' / '+pad(steps.length);
+      var on=tabs[i]; if(on && on.parentNode.scrollWidth>on.parentNode.clientWidth){ on.parentNode.scrollTo({left:on.offsetLeft-22,behavior:'smooth'}); }
+      restartBar();
+    }
+    function restartBar(){ tour.classList.remove('playing'); if(!stopped && inView){ void tour.offsetWidth; tour.classList.add('playing'); } }
+    function schedule(){ clearTimeout(timer); if(stopped||!inView) return; timer=setTimeout(function(){ show((cur+1)%steps.length); schedule(); },DUR); }
+    tour.style.setProperty('--dur',DUR/1000+'s');
+    tabs.forEach(function(t,k){ t.addEventListener('click',function(){ stopped=true; clearTimeout(timer); show(k); }); });
+    tabs.forEach(function(t,k){ t.addEventListener('keydown',function(e){ var d=e.key==='ArrowRight'?1:e.key==='ArrowLeft'?-1:0; if(d){ e.preventDefault(); var n=(k+d+tabs.length)%tabs.length; tabs[n].focus(); tabs[n].click(); } }); });
+    if('IntersectionObserver' in window){ new IntersectionObserver(function(es){ es.forEach(function(e){ inView=e.isIntersecting; if(inView){ restartBar(); schedule(); } else { clearTimeout(timer); tour.classList.remove('playing'); } }); },{threshold:.35}).observe(tour); }
+    // links elsewhere on the page (the Metari Brain) open a specific screen
+    [].slice.call(document.querySelectorAll('[data-tour]')).forEach(function(a){ a.addEventListener('click',function(){ stopped=true; clearTimeout(timer); show(+a.getAttribute('data-tour')); }); });
+  })();
+
+  // sticky contact button: show after the hero, hide while the contact form is on screen
+  (function(){
+    var btn=document.getElementById('contactNow'), hero=document.getElementById('top'), contact=document.getElementById('contact');
+    if(!btn||!hero||!contact||!('IntersectionObserver' in window)) return;
+    var pastHero=false, onContact=false;
+    function sync(){ btn.classList.toggle('show', pastHero && !onContact); }
+    new IntersectionObserver(function(es){ es.forEach(function(e){ pastHero=!e.isIntersecting; }); sync(); },{threshold:.05}).observe(hero);
+    new IntersectionObserver(function(es){ es.forEach(function(e){ onContact=e.isIntersecting; }); sync(); },{threshold:.1}).observe(contact);
+  })();
+
+  // modals (shared helpers)
+  var lastFocus=null;
+  function openModal(m){ lastFocus=document.activeElement; m.classList.add('open'); document.body.style.overflow='hidden'; var c=m.querySelector('.modal-close'); c&&c.focus(); }
+  function closeModal(m){ m.classList.remove('open'); document.body.style.overflow=''; lastFocus&&lastFocus.focus&&lastFocus.focus(); }
+  document.addEventListener('keydown',function(e){ if(e.key==='Escape'){ var op=document.querySelector('.modal.open'); if(op){ stopVideoIn(op); closeModal(op);} } });
+  [].slice.call(document.querySelectorAll('.modal')).forEach(function(m){ m.addEventListener('click',function(e){ if(e.target===m){ stopVideoIn(m); closeModal(m);} }); });
+
+  // gallery
+  var gClose=document.getElementById('galleryClose'); gClose&&gClose.addEventListener('click',function(){ closeModal(gModal); });
+
+  // film modals (generalized: any stage with data-modal opens the matching modal)
+  function stopVideoIn(m){ var v=m&&m.querySelector('video'); if(v){ try{v.pause(); v.currentTime=0;}catch(x){} } }
+  function playVideoIn(m){ var v=m&&m.querySelector('video'); if(v){ var p=v.play&&v.play(); if(p&&p.catch)p.catch(function(){}); } }
+  [].slice.call(document.querySelectorAll('[data-modal]')).forEach(function(stage){
+    var m=document.getElementById(stage.getAttribute('data-modal'));
+    if(!m) return;
+    function open(){ openModal(m); playVideoIn(m); }
+    stage.addEventListener('click',open);
+    stage.addEventListener('keydown',function(e){ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); open(); } });
+    var c=m.querySelector('.modal-close'); c&&c.addEventListener('click',function(){ stopVideoIn(m); closeModal(m); });
+  });
+  var heroBtn=document.getElementById('heroFilmBtn'); heroBtn&&heroBtn.addEventListener('click',function(){ var m=document.getElementById('filmModal'); if(m){ openModal(m); playVideoIn(m); } });
+
+  // inquiry preselect
+  var sel=document.getElementById('inquirySelect');
+  [].slice.call(document.querySelectorAll('[data-inquiry]')).forEach(function(el){ el.addEventListener('click',function(){ var v=el.getAttribute('data-inquiry'); if(v && sel){ sel.value=v; } }); });
+
+  // contact form (Web3Forms)
+  (function(){
+    var f=document.getElementById('contactForm'); if(!f) return; var st=document.getElementById('cfStatus');
+    f.addEventListener('submit',function(e){
+      e.preventDefault();
+      st.className='cf-status'; st.textContent='Sending…';
+      var data={}; new FormData(f).forEach(function(v,k){ data[k]=v; });
+      fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(data)})
+        .then(function(r){return r.json();})
+        .then(function(j){ if(j&&j.success){ f.reset(); st.className='cf-status ok'; st.textContent='Thank you. We will be in touch shortly.'; } else { st.className='cf-status'; st.textContent='Something went wrong. Please try again.'; } })
+        .catch(function(){ st.className='cf-status'; st.textContent='Network error. Please try again.'; });
+    });
+  })();
+})();
+</script>
+<script>(function(){var t=document.getElementById("carTrack");if(!t)return;if(!t)return;function step(){var s=t.querySelector(".car-slide");return s?s.getBoundingClientRect().width+18:400;}var p=document.querySelector(".car-btn.prev"),n=document.querySelector(".car-btn.next");function nx(){if(Math.ceil(t.scrollLeft+t.clientWidth)>=t.scrollWidth-2){t.scrollTo({left:0,behavior:"smooth"});}else{t.scrollBy({left:step(),behavior:"smooth"});}}function pv(){if(t.scrollLeft<=2){t.scrollTo({left:t.scrollWidth,behavior:"smooth"});}else{t.scrollBy({left:-step(),behavior:"smooth"});}}var paused=false,timer=null,idle=null;function bump(){paused=true;clearTimeout(idle);idle=setTimeout(function(){paused=false;},6000);}p&&p.addEventListener("click",function(){pv();bump();});n&&n.addEventListener("click",function(){nx();bump();});t.addEventListener("mouseenter",function(){paused=true;});t.addEventListener("mouseleave",function(){paused=false;});t.addEventListener("touchstart",function(){bump();},{passive:true});function start(){stop();timer=setInterval(function(){if(!paused)nx();},3500);}function stop(){if(timer){clearInterval(timer);timer=null;}}var reduce=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;if(!reduce){if("IntersectionObserver" in window){new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting)start();else stop();});},{threshold:0.12}).observe(t);}else{start();}}})();</script>
+<!-- Vercel Web Analytics -->
+<script defer src="/_vercel/insights/script.js"></script>
+<script>
+(function(){
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const clamp=(x,a,b)=>Math.max(a,Math.min(b,x));
+const eo=x=>{x=clamp(x,0,1);return 1-Math.pow(1-x,3)};
+const eio=x=>{x=clamp(x,0,1);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2};
+const seg=(p,a,b)=>clamp((p-a)/(b-a),0,1);
+function rng(s){return function(){s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+
+const REG=[
+ {name:'Orders',col:[176,146,255]},{name:'Standards',col:[246,208,148]},{name:'Room library',col:[132,202,255]},
+ {name:'Expert lessons',col:[124,228,204]},{name:'Guardrails',col:[255,138,118]},{name:'Capture',col:[214,224,255]},
+ {name:'Perception',col:[255,128,196]},{name:'Memory',col:[198,236,120]},{name:'Judgment',col:[255,241,214]},{name:'Evaluation',col:[255,178,92]}];
+// entities: id, region, label
+const ENTS=[
+ ['ph_attempt',2],['ph_pov',2],['ph_chef',2],['ph_room',2],['ph_kitchen',2],['ph_linen',2],['ph_laundry',2],['ph_senior',2],['ph_vary',2],['ph_bed',2],['ph_review',2],['ph_table',2],['ph_corridor',2],['ph_outdoor',2],
+ ['o_bed',0],['o_next',0],['s_bed',1],['s_kitchen',1],['x_bed',3],['x_recovery',3],['x_narr',3],['g_zone',4],['g_heat',4],['g_match',4],
+ ['c_head',5],['c_ceiling',5],['p_grasp',6],['p_people',6],['p_speech',6],['p_pose',6],['m_fail',7],['m_runs',7],['j_cause',8],['j_route',8],['e_score',9],['e_retake',9]];
+const PHOTO={};ENTS.forEach(([id])=>{if(id.startsWith('ph_')){const im=new Image();im.src='assets/brain/'+id+'.jpg';PHOTO[id]=im}});
+
+const SCENES=[
+ {photo:'ph_attempt',cam:'Live · ceiling camera',where:'Run 14 · Guest room 1204',title:'Corner slipped. Why?',inset:'ph_pov',insetAt:5,insetCap:'The lesson it learned from',
+  out:['Failure traced to where it was learned','#ffb36b'],
+  steps:[['ph_attempt','Detected','Run 14 in view'],['p_grasp','Detected','Corner slipped at 0:41'],['s_bed','Retrieved','King bed standard'],['m_fail','Retrieved','Same slip in runs 9 and 12'],['x_bed','Retrieved','Learned from loose-sheet demos only'],['ph_pov','Retrieved','Expert lifts the edge first'],['j_cause','Decided','Root cause: lift before tuck'],['x_recovery','Created','Tight-sheet lessons queued']]},
+ {photo:'ph_chef',cam:'Live · pass camera',where:'Run 6 · Kitchen line',title:'Chef in reach. Held.',
+  out:['Paused safely, then resumed','#ffb36b'],
+  steps:[['ph_chef','Detected','Run 6 at the pass'],['p_people','Detected','Chef within reach'],['g_zone','Held','Person in reach: arm paused','h'],['g_heat','Held','Hot surface nearby','h'],['s_kitchen','Retrieved','Kitchen safety standard'],['j_route','Decided','Wait, then resume'],['m_runs','Action','Logged as a safety event']]},
+ {photo:'ph_pov',cam:'Live · expert head-cam',where:'Expert capture · Guest room 1204',title:'Do the words match the video?',inset:'ph_bed',insetAt:2,insetCap:'Ceiling camera, same clock',
+  out:['One segment re-recorded','#2efea9'],
+  steps:[['c_head','Detected','Head-cam and mic live'],['p_speech','Detected','"Corners first. Lift the edge."'],['c_ceiling','Retrieved','Ceiling camera, same clock'],['p_pose','Passed','Hands match the words'],['x_narr','Detected','At 1:12 says "pillows next"'],['g_match','Held','Words and video disagree','h'],['e_retake','Created','Segment re-recorded']]}
+];
+
+// ---------- brain point cloud (from the BrainFrame engine) ----------
+const R=rng(11);
+function gauss(){let u=R()||1e-9,v=R();return Math.sqrt(-2*Math.log(u))*Math.cos(2*Math.PI*v)}
+function regionOf(x,y,z,part){if(part==='cb')return 4;if(part==='st')return 5;if(part==='hc')return 7;if(z>0.8)return 8;if(z>0.36)return 0;if(y>0.42&&z>-0.2)return 9;if(z<-0.84)return 6;if(z<-0.5)return 2;if(y>0.2)return 1;return 3}
+function cere(shell){let u=R()*2-1,th=R()*Math.PI*2,s=Math.sqrt(1-u*u);let dx=s*Math.cos(th),dy=u,dz=s*Math.sin(th);const side=dx>=0?1:-1;
+ let r=shell?1:0.8+0.2*Math.sqrt(R());const fold=1+0.055*Math.sin(dz*15+dy*9)*Math.sin(dy*12-dz*6+dx*3);
+ let x=dx*0.9*r*fold,y=(dy>0?dy*0.82:dy*0.6)*r*fold,z=dz*1.22*r*fold;
+ if(z<-0.6)y*=0.85+0.15*(1+z/1.22)/0.5;if(dy<0&&Math.abs(dz)<0.5)y*=1.25;
+ x+=side*0.06;if(y<-0.3&&z>-0.15)y=-0.3+(y+0.3)*0.35;if(y<-0.42)y=-0.42+(y+0.42)*0.4;return [x,y,z]}
+const small=innerWidth<700;const N=[];
+function add(x,y,z,part,cl){N.push({x,y,z,r:regionOf(x,y,z,part),cl,ph:R()*6.28,sz:0.8+R()*0.8})}
+for(let i=0;i<(small?600:950);i++){const p=cere(false);add(p[0],p[1],p[2],'c',0)}
+for(let k=0;k<(small?50:85);k++){const p=cere(true);const n=6+Math.floor(R()*10);const sg=0.025+R()*0.022;for(let i=0;i<n;i++)add(p[0]+gauss()*sg,p[1]+gauss()*sg,p[2]+gauss()*sg,'c',1)}
+for(let i=0;i<220;i++){let u=R()*2-1,th=R()*6.28,s=Math.sqrt(1-u*u),r=0.85+0.15*R();let y=u*0.24*r;y=Math.round(y/0.05)*0.05+gauss()*0.008;add(s*Math.cos(th)*0.52*r,-0.52+y,-0.8+s*Math.sin(th)*0.3*r,'cb',0)}
+for(const sd of [-1,1])for(let i=0;i<95;i++){const u=R();add(sd*(0.3+0.05*Math.sin(u*3))+gauss()*0.025,-0.1-0.13*Math.sin(u*Math.PI)+gauss()*0.025,0.18-u*0.68+gauss()*0.02,'hc',R()<0.35?1:0)}
+for(let i=0;i<80;i++){const t=R(),a=R()*6.28,rr=0.08*Math.sqrt(R());add(Math.cos(a)*rr,-0.42-t*0.55,-0.32-t*0.12+Math.sin(a)*rr,'st',0)}
+const E=[];{const seen=new Set();for(let i=0;i<N.length;i++){const d=[];const a=N[i];for(let j=0;j<N.length;j++){if(i===j)continue;const b=N[j];const q=(a.x-b.x)**2+(a.y-b.y)**2+(a.z-b.z)**2;if(q<0.04)d.push([q,j])}
+ d.sort((p,q)=>p[0]-q[0]);for(const [,j] of d.slice(0,3)){const k=i<j?i*1e5+j:j*1e5+i;if(!seen.has(k)){seen.add(k);E.push([i,j])}}}}
+const NODE={};
+REG.forEach((rg,r)=>{const ents=ENTS.filter(e=>e[1]===r).map(e=>e[0]);let cand=N.map((n,i)=>i).filter(i=>N[i].r===r&&N[i].cl===1);
+ if(cand.length<ents.length*4)cand=N.map((n,i)=>i).filter(i=>N[i].r===r);
+ let cx=0,cy=0,cz=0;cand.forEach(i=>{cx+=N[i].x;cy+=N[i].y;cz+=N[i].z});cx/=cand.length;cy/=cand.length;cz/=cand.length;rg.c=[cx,cy,cz];if(!ents.length)return;
+ const picked=[cand.reduce((b,i)=>{const q=(N[i].x-cx)**2+(N[i].y-cy)**2+(N[i].z-cz)**2;return q<b[0]?[q,i]:b},[1e9,-1])[1]];
+ while(picked.length<ents.length){let best=-1,bd=-1;for(const i of cand){let m=1e9;for(const p of picked){const q=(N[i].x-N[p].x)**2+(N[i].y-N[p].y)**2+(N[i].z-N[p].z)**2;if(q<m)m=q}if(m>bd){bd=m;best=i}}picked.push(best)}
+ ents.forEach((id,k)=>{NODE[id]=picked[k];N[picked[k]].ent=id})});
+
+// ---------- canvas ----------
+const cv=document.getElementById('mbcv'),g=cv.getContext('2d');let W=0,H=0,DPR=1;
+function resize(){const r=cv.getBoundingClientRect();DPR=Math.min(2,devicePixelRatio||1);W=r.width;H=r.height;cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR)}
+addEventListener('resize',resize);resize();
+function sprite(col,hard){const s=document.createElement('canvas');s.width=s.height=64;const x=s.getContext('2d');const gr=x.createRadialGradient(32,32,0,32,32,32);const [r,gg,b]=col;
+ if(hard){gr.addColorStop(0,'rgba(255,255,255,1)');gr.addColorStop(.25,`rgba(${r},${gg},${b},.9)`);gr.addColorStop(.5,`rgba(${r},${gg},${b},.16)`);gr.addColorStop(1,`rgba(${r},${gg},${b},0)`)}
+ else{gr.addColorStop(0,`rgba(${r},${gg},${b},.5)`);gr.addColorStop(.4,`rgba(${r},${gg},${b},.12)`);gr.addColorStop(1,`rgba(${r},${gg},${b},0)`)}x.fillStyle=gr;x.fillRect(0,0,64,64);return s}
+const SPH=REG.map(r=>sprite(r.col,true)),SPG=REG.map(r=>sprite(r.col,false));const HEAD=sprite([205,240,228],true),HEADG=sprite([150,225,200],false);
+const cam={ry:1.45,rx:-0.18,scale:1,ox:0,oy:0};
+function proj(x,y,z){const S=Math.min(W/2.75,H/1.95)*cam.scale;const cy=Math.cos(cam.ry),sy=Math.sin(cam.ry);const X=x*cy+z*sy,Z=-x*sy+z*cy;const cx=Math.cos(cam.rx),sx=Math.sin(cam.rx);const Y2=y*cx-Z*sx,Z2=y*sx+Z*cx;const p=3.4/(3.4+Z2);return {x:W/2+cam.ox+X*S*p,y:H/2+cam.oy+12-Y2*S*p,z:Z2,p}}
+const P=new Array(N.length);
+function arcPts(a,b){const mx=(a.x+b.x)/2,my=(a.y+b.y)/2,dx=b.x-a.x,dy=b.y-a.y;let nx=-dy,ny=dx;const ox=mx-(W/2+cam.ox),oy=my-(H/2+cam.oy);if(nx*ox+ny*oy<0){nx=-nx;ny=-ny}return {cx:mx+nx*0.2,cy:my+ny*0.2}}
+function bez(a,b,c,u){return {x:(1-u)*(1-u)*a.x+2*(1-u)*u*c.cx+u*u*b.x,y:(1-u)*(1-u)*a.y+2*(1-u)*u*c.cy+u*u*b.y}}
+function drawArc(a,b,prog,col,alpha,width){const c=arcPts(a,b);const end=clamp(prog,0,1);if(end<=0)return;g.globalCompositeOperation='lighter';g.lineWidth=width;g.strokeStyle=`rgba(${col[0]},${col[1]},${col[2]},${alpha})`;g.beginPath();g.moveTo(a.x,a.y);
+ const n=28;let pe=a;for(let k=1;k<=n;k++){const u=k/n*end;pe=bez(a,b,c,u);g.lineTo(pe.x,pe.y)}g.stroke();
+ if(prog>0&&prog<1){g.globalAlpha=1;g.drawImage(HEAD,pe.x-12,pe.y-12,24,24);g.globalAlpha=.8;g.drawImage(HEADG,pe.x-36,pe.y-36,72,72);g.globalAlpha=1}}
+function bloom(q,r,amt,ring,hold){if(amt<=0)return;g.globalCompositeOperation='lighter';g.globalAlpha=clamp(amt,0,1);const s=56;g.drawImage(SPG[r],q.x-s,q.y-s,s*2,s*2);g.drawImage(SPH[r],q.x-11,q.y-11,22,22);
+ g.globalCompositeOperation='source-over';const c=hold?[255,179,107]:REG[r].col;g.strokeStyle=`rgba(${c[0]},${c[1]},${c[2]},${0.8*amt})`;g.lineWidth=1.4;g.beginPath();g.arc(q.x,q.y,hold?13:9,0,6.283);g.stroke();
+ if(hold){g.setLineDash([3,4]);g.beginPath();g.arc(q.x,q.y,19,0,6.283);g.stroke();g.setLineDash([])}g.globalAlpha=1}
+function label(q,top,name,col){g.font='600 10px "JetBrains Mono", ui-monospace, monospace';const w1=g.measureText(top).width+top.length*1.2;g.font='500 13px Inter, system-ui, sans-serif';const w2=g.measureText(name).width;
+ const w=Math.max(w1,w2)+18,h=40;const C=[[16,-h-8],[-w-16,-h-8],[16,12],[-w-16,12],[-w/2,-h-22],[-w/2,22]];let x=q.x+16,y=q.y-h-8;const hit=(r)=>AVOID.some(a=>r.x<a.x+a.w&&r.x+r.w>a.x&&r.y<a.y+a.h&&r.y+r.h>a.y);for(const [dx,dy] of C){const r={x:q.x+dx,y:q.y+dy,w,h};if(r.x<8||r.y<64||r.x+w>W-8||r.y+h>H-8)continue;if(!hit(r)){x=r.x;y=r.y;break}}
+ g.globalCompositeOperation='source-over';g.globalAlpha=1;g.fillStyle='rgba(5,10,12,.86)';g.strokeStyle=`rgba(${col[0]},${col[1]},${col[2]},.4)`;g.lineWidth=1;g.beginPath();g.roundRect(x,y,w,h,7);g.fill();g.stroke();
+ g.font='600 10px "JetBrains Mono", ui-monospace, monospace';g.fillStyle=`rgb(${col})`;if('letterSpacing' in g)g.letterSpacing='1.1px';g.fillText(top,x+9,y+16);if('letterSpacing' in g)g.letterSpacing='0px';
+ g.font='500 13px Inter, system-ui, sans-serif';g.fillStyle='#eef0f3';g.fillText(name,x+9,y+32)}
+function thumb(id,q,alpha,big){const im=PHOTO[id];if(!im||!im.complete)return;const w=(big?54:30)*Math.max(.7,q.p),h=w*0.5625;g.globalCompositeOperation='source-over';g.globalAlpha=clamp(alpha,0,1);
+ g.save();g.beginPath();g.roundRect(q.x-w/2,q.y-h/2,w,h,3);g.clip();g.drawImage(im,q.x-w/2,q.y-h/2,w,h);g.restore();g.strokeStyle='rgba(132,202,255,.7)';g.lineWidth=1;g.beginPath();g.roundRect(q.x-w/2,q.y-h/2,w,h,3);g.stroke();g.globalAlpha=1}
+
+// ---------- DOM for scenes ----------
+const layer=document.getElementById('mblayer');
+const S2=SCENES.map((sc,k)=>{
+ const card=document.createElement('div');card.className='card';card.innerHTML=`<img src="assets/brain/${sc.photo}.jpg" alt=""><div class="hud"><i></i>${sc.cam}</div><div class="tagx">Concept</div>`+(sc.inset?`<div class="inset"><img src="assets/brain/${sc.inset}.jpg" alt=""><span>${sc.insetCap}</span></div>`:'');
+ const tr=document.createElement('div');tr.className='mb-trace';
+ tr.innerHTML=`<div class="mb-k">${sc.where}</div><h4>${sc.title}</h4><ol>${sc.steps.map(s=>{const r=REG[ENTS.find(e=>e[0]===s[0])[1]];const c=s[3]?'#ffb36b':`rgb(${r.col})`;return `<li style="--c:${c}"><i></i><div><b>${s[1]} · ${r.name}</b><span>${s[2]}</span></div></li>`}).join('')}</ol><div class="out" style="--o:${sc.out[1]}">${sc.out[0]}</div>`;
+ layer.appendChild(card);layer.appendChild(tr);return {card,tr,lis:[...tr.querySelectorAll('li')],out:tr.querySelector('.out'),inset:card.querySelector('.inset')}});
+
+// ---------- scroll timeline ----------
+const sec=document.getElementById('brain'),title=document.getElementById('mbtitle'),closing=document.getElementById('mbclosing'),dots=[...document.querySelectorAll('#mbprog i')];
+// stops: 0 intro .00-.12 · expand .12-.24 · scene0 .24-.46 · scene1 .46-.66 · scene2 .66-.86 · close .86-1
+const SC=[[.24,.46],[.46,.66],[.66,.86]];
+const heroEl=document.getElementById('top');let HH=0;
+function fitHero(){HH=heroEl?heroEl.offsetHeight:0;sec.style.marginTop=(-HH)+'px';sec.style.height=`calc(640vh + ${HH}px)`;sec.style.scrollMarginTop=(-HH)+'px'}
+fitHero();addEventListener('resize',fitHero);if(document.fonts)document.fonts.ready.then(fitHero);
+function heroP(){const r=sec.getBoundingClientRect();return clamp(-r.top/Math.max(1,HH),0,1)}
+function progress(){const r=sec.getBoundingClientRect();const tot=r.height-HH-innerHeight;return clamp((-r.top-HH)/tot,0,1)}
+let t0=performance.now();let D0=null;let AVOID=[];
+function layoutTargets(){const mob=W<820;
+ if(mob){const cw=W-32,ch=cw*0.5625;const th=D0?D0.tr.offsetHeight:170;const top=72,bot=H-th-84;return {card:{x:16,y:top,w:cw,h:ch},trace:{x:16,y:bot},brain:{scale:.7,ox:0,oy:((top+ch)+bot)/2-H/2}}}
+ const cw=Math.min(W*0.3,540),ch=cw*0.5625;return {card:{x:W*0.04,y:H/2-ch/2-30,w:cw,h:ch},trace:{x:W-24-Math.min(360,W*0.26),y:Math.max(96,H*0.14)},brain:{scale:.84,ox:W*0.02,oy:0}}}
+
+function frame(now){
+ const t=(now-t0)/1000;const p=progress();const hp=eio(heroP());const mobH=W<820;D0=S2[Math.max(0,SC.findIndex(([a,b])=>p>=a-.02&&p<b+.02))];
+ const L=layoutTargets();
+ // camera: grows in the expand stop, shifts aside during scenes, returns at close
+ const grow=eio(seg(p,.08,.24));const scn=eio(seg(p,.22,.27))*(1-eio(seg(p,.84,.9)));
+ const cl=eio(seg(p,.86,.94));const mobK=W<820?1.3:1;const baseScale=(.55+.33*grow-.16*cl)*mobK;cam.scale=baseScale+(L.brain.scale*mobK-baseScale)*scn;
+ cam.ox=L.brain.ox*scn+(mobH?0:W*0.2)*(1-hp);cam.oy=L.brain.oy*scn-H*.07*cl+(mobH?-H*0.24:H*0.02)*(1-hp);cam.scale*=1+(mobH?.05:.16)*(1-hp);
+ cam.ry=1.45+p*Math.PI*1.3+(RM?0:t*0.04);
+ for(let i=0;i<N.length;i++){const n=N[i];P[i]=proj(n.x,n.y,n.z)}
+ g.setTransform(DPR,0,0,DPR,0,0);g.clearRect(0,0,W,H);
+ const dim=Math.min(1,(.62+.38*grow)*(1+.75*(1-hp)));const active=SC.findIndex(([a,b])=>p>=a&&p<b);const focus=active>=0?.5:1;
+ // region reveal during expand
+ const regA=REG.map((_,r)=>Math.max(.55+.45*clamp((grow*REG.length*1.1)-r*0.9,0,1),.95*(1-hp)));
+ g.globalCompositeOperation='lighter';g.lineWidth=1;
+ for(let r=0;r<REG.length;r++){const c=REG[r].col;g.strokeStyle=`rgba(${(c[0]+190)>>1},${(c[1]+228)>>1},${(c[2]+210)>>1},${0.1*dim*focus*regA[r]})`;g.beginPath();
+  for(const [i,j] of E){if(N[i].r!==r)continue;const a=P[i],b=P[j];if(a.z+b.z>1.6)continue;g.moveTo(a.x,a.y);g.lineTo(b.x,b.y)}g.stroke()}
+ for(let i=0;i<N.length;i++){const n=N[i],q=P[i];if(n.ent&&n.ent.startsWith('ph_'))continue;const d=clamp((1.5-q.z)/2.3,0.2,1);const tw=RM?1:0.86+0.14*Math.sin(t*1.3+n.ph);
+  const a=d*tw*dim*focus*regA[n.r];const s=(n.sz+(n.cl?0.5:0))*q.p*cam.scale;const hs=s*7;g.globalAlpha=clamp(a*0.9,0,1);g.drawImage(SPH[n.r],q.x-hs/2,q.y-hs/2,hs,hs);
+  if(n.cl&&a>0.3){const gs=s*18;g.globalAlpha=a*0.25;g.drawImage(SPG[n.r],q.x-gs/2,q.y-gs/2,gs,gs)}}
+ g.globalAlpha=1;
+ // photo nodes
+ ENTS.forEach(([id])=>{if(!id.startsWith('ph_'))return;const q=P[NODE[id]];const d=clamp((1.4-q.z)/2.2,0.15,1);thumb(id,q,d*grow*(active>=0?.7:1),false)});
+ // region labels during expand
+ const lab=seg(p,.14,.22)*(1-seg(p,.22,.26));if(lab>0){REG.forEach((r,i)=>{const q=proj(r.c[0],r.c[1],r.c[2]);g.globalAlpha=lab*clamp(regA[i],0,1);g.font='600 10.5px "JetBrains Mono", monospace';if('letterSpacing' in g)g.letterSpacing='1.4px';g.fillStyle=`rgb(${r.col})`;g.textAlign='center';g.fillText(r.name.toUpperCase(),q.x,q.y);g.textAlign='left';if('letterSpacing' in g)g.letterSpacing='0px'});g.globalAlpha=1}
+ // scenes
+ SCENES.forEach((sc,k)=>{const [a,b]=SC[k];const D=S2[k];const local=seg(p,a,b);const inS=p>=a-.02&&p<b+.02;
+  const lift=eio(seg(p,a,a+.04)),drop=eio(seg(p,b-.03,b));const vis=lift*(1-drop);
+  const q=P[NODE[sc.photo]];const sw=30*q.p,sh=sw*.5625;const from={x:q.x-sw/2,y:q.y-sh/2,w:sw,h:sh};const to=L.card;const u=vis;
+  const x=from.x+(to.x-from.x)*u,y=from.y+(to.y-from.y)*u,w=from.w+(to.w-from.w)*u,h=from.h+(to.h-from.h)*u;
+  D.card.style.display=inS&&vis>0.01?'block':'none';D.card.style.transform=`translate(${x}px,${y}px)`;D.card.style.width=w+'px';D.card.style.height=h+'px';D.card.style.opacity=Math.min(1,vis*3);
+  D.card.querySelectorAll('.hud,.tagx').forEach(e=>e.style.opacity=clamp((u-.7)/.3,0,1));
+  D.tr.style.left=L.trace.x+'px';D.tr.style.top=L.trace.y+'px';D.tr.style.opacity=vis>0.5?Math.min(1,(vis-.5)*2):0;
+  if(!inS)return;
+  // trace progress inside the scene (leave a little room at both ends)
+  const tp=seg(local,.12,.86)*sc.steps.length;const reached=Math.min(sc.steps.length-1,Math.floor(tp));
+  D.lis.forEach((li,i)=>{li.classList.toggle('on',i<=reached&&vis>0.5);li.classList.toggle('cur',i===reached)});
+  D.out.classList.toggle('on',local>.88);
+  if(D.inset)D.inset.classList.toggle('on',reached>=sc.insetAt&&vis>.8);
+  AVOID=[{x:x-6,y:y-6,w:w+12,h:h+12}];const tb=D.tr.getBoundingClientRect();AVOID.push({x:tb.left-6,y:tb.top-6,w:tb.width+12,h:tb.height+12});
+  if(vis<0.6)return;
+  sc.steps.forEach((s,i)=>{const e=s[0];const qn=P[NODE[e]];if(i>0){const pa=P[NODE[sc.steps[i-1][0]]];const pr=clamp(tp-i+0.6,0,1)/0.6;if(tp>i-0.6)drawArc(pa,qn,pr,s[3]?[255,179,107]:[190,238,220],pr>=1?.45:.9,pr>=1?1.4:2)}
+   if(tp>=i){const amt=eo((tp-i)/0.4);const r=ENTS.find(x=>x[0]===e)[1];if(e.startsWith('ph_'))thumb(e,qn,1,true);else bloom(qn,r,amt*(i===reached?1:.65),true,!!s[3])}});
+  const cur=sc.steps[reached];const rr=REG[ENTS.find(x=>x[0]===cur[0])[1]];label(P[NODE[cur[0]]],(cur[3]?'GUARDRAIL · HELD':rr.name.toUpperCase()),cur[2],cur[3]?[255,179,107]:rr.col);
+ });
+ title.style.opacity=Math.min(seg(heroP(),.55,.95),1-seg(p,.12,.2));title.style.transform=`translateY(${-seg(p,.12,.2)*30}px)`;
+ closing.style.opacity=seg(p,.88,.94);
+ const stop=p<.24?0:p<.46?1:p<.66?2:p<.86?3:4;dots.forEach((d,i)=>d.classList.toggle('on',i===stop));
+ requestAnimationFrame(frame)}
+(document.fonts&&document.fonts.ready||Promise.resolve()).then(()=>requestAnimationFrame(frame));
+})();
+</script>
+</body>
+</html>
