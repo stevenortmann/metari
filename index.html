@@ -42,6 +42,7 @@
 </script>
 <link rel="stylesheet" href="/assets/type/metari.css">
 <link rel="stylesheet" href="/assets/metari-replay/studio.css">
+<link rel="stylesheet" href="/assets/metari-replay/task.css?v=1">
 </head>
 <body id="top">
 <svg class="mt-defs" width="0" height="0" aria-hidden="true"><defs><radialGradient id="mtGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f2fff9"/><stop offset="16%" stop-color="#3affb2"/><stop offset="46%" stop-color="#2efea9" stop-opacity="0.72"/><stop offset="100%" stop-color="#2efea9" stop-opacity="0"/></radialGradient></defs></svg>
@@ -281,38 +282,60 @@
 <section class="sec" id="physical">
   <div class="wrap">
     <h2 class="h2">The expert does it first. Then the humanoid.</h2>
-    <p class="sub">A kitchen prep episode seen from the ceiling, the wall and the chef's own eyes, all on one clock. The expert's demonstration is captured first, then the humanoid's attempts are scored against the lab's acceptance criteria. Metari does not build robots; labs train their own models. Capture is planned at partner locations, not Metari-owned facilities.</p>
-    <div class="phys-grid" id="physGrid">
-      <figure class="cam"><video src="/assets/duplex/media/kitchen-ceiling.mp4" poster="/assets/duplex/img/kitchen-ceiling-poster.jpg" muted loop playsinline preload="metadata" aria-label="Ceiling camera: the chef slicing tomatoes on a cutting board, seen from above. Concept video."></video><span class="chip">Ceiling cam</span><span class="chip tc mono">00:00.000</span></figure>
-      <figure class="cam"><video src="/assets/duplex/media/kitchen-wall.mp4" poster="/assets/duplex/img/kitchen-wall-poster.jpg" muted loop playsinline preload="metadata" aria-label="Wall camera: the same moment from the side of the kitchen. Concept video."></video><span class="chip">Wall cam</span><span class="chip tc mono">00:00.000</span></figure>
-      <figure class="cam"><video src="/assets/duplex/media/kitchen-headcam.mp4" poster="/assets/duplex/img/kitchen-headcam-poster.jpg" muted loop playsinline preload="metadata" aria-label="Wearable camera: the chef's own view of the knife and tomato, with a humanoid in the background. Concept video."></video><span class="chip">Wearable POV, expert</span><span class="chip tc mono">00:00.000</span></figure>
-      <div class="trace" id="trace">
-        <div class="tr-h"><span class="tr-t">Physical reasoning trace</span><span class="mono tr-r">run 14 · kitchen_prep_0418</span></div>
-        <ol class="tr-list">
-          <li style="--c:#ff80c4"><span class="mono ts">00:01.200</span><div><span class="kk">Detected</span><p data-t="Chef switches to a claw grip before the third slice">Chef switches to a claw grip before the third slice</p></div></li>
-          <li style="--c:#c6ec78"><span class="mono ts">00:02.050</span><div><span class="kk">Retrieved</span><p data-t="Slice width target: 6 mm, from the chef's demo (0418)">Slice width target: 6 mm, from the chef's demo (0418)</p></div></li>
-          <li style="--c:#fff1d6"><span class="mono ts">00:03.100</span><div><span class="kk">Decided</span><p data-t="Hold the blade angle, advance 6 mm per slice">Hold the blade angle, advance 6 mm per slice</p></div></li>
-          <li style="--c:#7ce4cc"><span class="mono ts">00:04.600</span><div><span class="kk">Created</span><p data-t="New lesson: claw grip on round produce">New lesson: claw grip on round produce</p></div></li>
-        </ol>
-        <div class="tr-f"><span class="pill pass mono">Outcome · Pass</span><span class="tr-n">Concept visualization, illustrative</span></div>
+    <p class="sub">Watch a chef slice a tomato from above and from the chef’s point of view. Switch the instruction to see how the same demonstration scores against a different task.</p>
+    <div id="prep-demo" aria-label="Simulated kitchen task" role="region">
+      <div class="prep-cams">
+        <figure class="cam"><video id="prep-overhead" src="/assets/duplex/media/kitchen-ceiling.mp4" poster="/assets/duplex/img/kitchen-ceiling-poster.jpg" muted playsinline preload="metadata" aria-label="Simulated overhead view of the chef cutting a tomato"></video><span class="chip">Overhead</span><span class="chip tc mono" aria-hidden="true">00:00.000</span></figure>
+        <figure class="cam"><video id="prep-pov" src="/assets/duplex/media/kitchen-headcam.mp4" poster="/assets/duplex/img/kitchen-headcam-poster.jpg" muted playsinline preload="metadata" aria-label="Simulated chef’s view with estimated wrist positions and knife tip annotations"></video>
+          <span class="chip">Chef’s POV</span><span class="chip tc mono" aria-hidden="true">00:00.000</span>
+          <canvas id="prep-pins" width="960" height="540" aria-hidden="true"></canvas>
+        </figure>
       </div>
+      <section class="prep-trace" aria-labelledby="prep-title">
+        <div class="prep-head">
+          <div><h3 id="prep-title">Physical task trace</h3><span class="prep-sim mono">KITCHEN PREP &nbsp;/&nbsp; SIMULATION</span></div>
+          <div class="prep-switch" role="group" aria-label="Change the task">
+            <button type="button" data-goal="rounds" aria-pressed="true">Slice into rounds</button>
+            <button type="button" data-goal="cubes" aria-pressed="false">Dice into cubes</button>
+          </div>
+        </div>
+        <div class="prep-rail">
+          <button type="button" id="prep-toggle" aria-label="Play kitchen replay" aria-controls="prep-overhead prep-pov"><svg viewBox="0 0 22 22" width="19" height="19" aria-hidden="true"><path id="prep-icon" d="M5 3L19 11L5 19Z"/></svg></button>
+          <div class="prep-bar">
+            <div class="prep-track" aria-hidden="true"><div id="prep-fill"></div></div>
+            <input id="prep-seek" type="range" min="1" max="121" step="1" value="1" aria-label="Kitchen replay frame" aria-controls="prep-overhead prep-pov" />
+          </div>
+          <span id="prep-counter" class="mono">001 / 121</span>
+          <button type="button" id="prep-inspect" aria-haspopup="dialog" aria-controls="inspect-motion">Inspect frame <span aria-hidden="true">↗</span></button>
+        </div>
+        <div class="prep-row">
+          <div class="prep-cell"><span class="prep-key">Tool call</span><code id="prep-tool">evaluate_cut("rounds")</code><span id="prep-request">Waiting for replay</span></div>
+          <div class="prep-cell"><span class="prep-key">POV motion</span><strong id="prep-action">Loading frame</strong><span id="prep-marks">Estimated landmarks</span></div>
+          <div class="prep-cell"><span class="prep-key">Outcome</span><strong id="prep-result">Awaiting final frame</strong><span id="prep-check">Target · Round slices</span></div>
+        </div>
+        <div class="prep-bottom">
+          <span>Estimated wrists and annotated knife tip. The tool checks the task against a scripted outcome.</span>
+          <button type="button" id="prep-rerun">Run check again <span aria-hidden="true">↻</span></button>
+        </div>
+        <p id="prep-alert" role="alert" hidden></p>
+        <span class="sr-only" id="prep-announcement" role="status"></span>
+      </section>
     </div>
     <table class="spec">
       <caption>Episode fields</caption>
-      <tr><th scope="row" class="mono">episode</th><td class="mono">kitchen_prep_0418, run 14</td></tr>
-      <tr><th scope="row" class="mono">observation.images</th><td>ceiling, wall, ego (one MP4 per camera, 24 fps)</td></tr>
-      <tr><th scope="row" class="mono">observation.state</th><td>joint positions, gripper</td></tr>
-      <tr><th scope="row" class="mono">expert.hands</th><td>wrist trackers, 21 points per hand</td></tr>
-      <tr><th scope="row" class="mono">reasoning_trace</th><td>Detected, Retrieved, Decided, Created, timestamped</td></tr>
-      <tr><th scope="row" class="mono">timestamp</th><td>shared clock across every camera</td></tr>
-      <tr><th scope="row" class="mono">acceptance / outcome</th><td>slices 6 mm ± 1 mm, under 60 s: pass</td></tr>
+      <tr><th scope="row" class="mono">episode</th><td class="mono">kitchen_prep_0418 · run 14</td></tr>
+      <tr><th scope="row" class="mono">observation.images</th><td>Overhead and chef’s POV · two simulated views on a shared playback clock</td></tr>
+      <tr><th scope="row" class="mono">expert.hands</th><td>21 estimated landmarks per hand in the POV footage</td></tr>
+      <tr><th scope="row" class="mono">tool_call</th><td>evaluate_cut compares the requested shape with the labeled outcome</td></tr>
+      <tr><th scope="row" class="mono">timestamp</th><td>121 source frames at 24 fps · replay at half speed</td></tr>
+      <tr><th scope="row" class="mono">outcome</th><td>Round tomato slices visible in the last frame</td></tr>
     </table>
     <div class="envs">
       <figure><img src="/assets/duplex/img/phys-retail.webp" alt="A retail stockroom with a humanoid and an associate. Concept image." width="1400" height="783" loading="lazy" decoding="async" /><figcaption><span>Retail stockroom</span><span class="tag t-ai">Concept image</span></figcaption></figure>
       <figure><img src="/assets/duplex/img/phys-hospital.webp" alt="A hospital supply room with a humanoid and a staff member. Concept image." width="1400" height="783" loading="lazy" decoding="async" /><figcaption><span>Hospital supply room</span><span class="tag t-ai">Concept image</span></figcaption></figure>
       <figure><img src="/assets/duplex/img/phys-hotel.webp" alt="A hotel room with a humanoid and a housekeeper. Concept image." width="1400" height="783" loading="lazy" decoding="async" /><figcaption><span>Hotel room</span><span class="tag t-ai">Concept image</span></figcaption></figure>
     </div>
-    <p class="src">Concept visualization. Episode values are illustrative. Exports as LeRobot v3 / RLDS.</p>
+    <p class="src">Simulated footage. This example uses video annotations. It contains no glove or robot sensor data.</p>
   </div>
 </section>
 
@@ -676,6 +699,7 @@
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/assets/duplex/loop.js?v=1" defer></script>
 <script src="/assets/duplex/home.js?v=7" defer></script>
-<script src="/assets/metari-replay/studio.js" defer></script>
+<script src="/assets/metari-replay/studio.js?v=2" defer></script>
+<script src="/assets/metari-replay/task.js?v=1" defer></script>
 </body>
 </html>

@@ -254,7 +254,7 @@ function showFrame(n,update=true){
  frame=clamp(Math.round(n),0,120);
  const f=frames[frame],id=++seq;
  const tip=f.blade_visible===false?null:f.blade;
- if(update){cam.currentTime=(frame+.2)/12;paint()}
+ if(update&&!fromPrep){cam.currentTime=(frame+.2)/12;paint()}
  const seek=mi('seek');
  seek.value=frame+1;seek.setAttribute('aria-valuetext','Frame '+(frame+1)+' of 121');
  mi('index').textContent=String(frame+1).padStart(3,'0');
@@ -292,7 +292,11 @@ mi('next').onclick=()=>showFrame(frame+1);
 mi('seek').oninput=e=>showFrame(Number(e.target.value)-1);
 mi('close').onclick=()=>inspection.close();
 let pendingHands;
-inspectBtn.addEventListener('click',async()=>{
+let fromPrep=false;
+const prepOpen=byId('prep-inspect');
+async function openInspector(sourceFrame){
+ if(inspection.open)return;
+ fromPrep=Number.isInteger(sourceFrame);
  inspection.showModal();
  sync();
  inspection.scrollTop=0;
@@ -311,15 +315,22 @@ inspectBtn.addEventListener('click',async()=>{
  }
  inspectorStatus.hidden=true;
  inspectorBody.hidden=false;
- showFrame(Math.floor(cam.currentTime*12+1e-5),false);
-});
+ showFrame(fromPrep?sourceFrame:Math.floor(cam.currentTime*12+1e-5),false);
+}
+inspectBtn.addEventListener('click',()=>openInspector());
+prepOpen.addEventListener('prepframe',e=>openInspector(e.detail));
 inspection.addEventListener('keydown',e=>{
  if(!frames||e.target===rig||e.target===mi('seek')||e.target===mi('code'))return;
  if(e.key==='ArrowLeft'||e.key==='ArrowRight'){
   e.preventDefault();showFrame(frame+(e.key==='ArrowLeft'?-1:1));
  }
 });
-inspection.addEventListener('close',()=>{inspectBtn.focus({preventScroll:true});sync();});
+inspection.addEventListener('close',()=>{
+ const back=fromPrep?prepOpen:inspectBtn;
+ if(fromPrep&&frames)prepOpen.dispatchEvent(new CustomEvent('prepreturn',{detail:frame}));
+ fromPrep=false;
+ back.focus({preventScroll:true});sync();
+});
 inspection.addEventListener('click',e=>{if(e.target!==inspection)return;const r=inspection.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)inspection.close()});
 
 tabs.forEach((t,i)=>{
