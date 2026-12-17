@@ -10,8 +10,13 @@ export default function kitchenTask(req, res) {
     return send(405, { error: 'Use GET.' });
   }
   const query = new URL(req.url, 'https://metari.io').searchParams;
-  const target = query.get('target');
-  if (query.size !== 1 || (target !== 'rounds' && target !== 'cubes')) {
+  // Hosts may expose a parsed query separately or attach routing parameters.
+  // Only the single, allowlisted task selector is used in the check.
+  const values = query.getAll('target');
+  const parsed = req.query?.target;
+  const target = values.length ? values[0] : parsed;
+  if (values.length > 1 || (parsed !== undefined && parsed !== target) ||
+      (target !== 'rounds' && target !== 'cubes')) {
     return send(400, { error: 'Choose rounds or cubes.' });
   }
   return send(200, {
