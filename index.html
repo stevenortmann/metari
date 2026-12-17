@@ -41,6 +41,7 @@
 }
 </script>
 <link rel="stylesheet" href="/assets/type/metari.css">
+<link rel="stylesheet" href="/assets/metari-replay/studio.css">
 </head>
 <body id="top">
 <svg class="mt-defs" width="0" height="0" aria-hidden="true"><defs><radialGradient id="mtGlow" cx="50%" cy="50%" r="50%"><stop offset="0%" stop-color="#f2fff9"/><stop offset="16%" stop-color="#3affb2"/><stop offset="46%" stop-color="#2efea9" stop-opacity="0.72"/><stop offset="100%" stop-color="#2efea9" stop-opacity="0"/></radialGradient></defs></svg>
@@ -72,53 +73,44 @@
       <div class="hero-copy">
         <p class="eyebrow">Voice <span aria-hidden="true">·</span> Video <span aria-hidden="true">·</span> Physical AI</p>
         <h1>Full-duplex training and evaluation data for voice, video and physical AI.</h1>
-        <p class="lede">Two-sided customer service conversations, each speaker on their own channel, labeled for overlap and interruption, and scored on the outcome.</p>
+        <p class="lede" id="lede" data-voice="Follow both sides of a conversation on one timeline, from overlapping speech and facial movements to tool calls and corrections.">Did the chef slice the tomato into rounds? Follow the spoken instruction, inspect the hand and knife movements, then check the result.</p>
         <div class="cta-row">
           <a href="#contact" class="btn btn-primary btn-lg" data-inquiry="Request the sample set">Request the sample set</a>
-          <a href="#how" class="btn btn-lg">See how it works</a>
+          <button type="button" id="cycle" hidden aria-haspopup="dialog" aria-controls="inspect-motion" class="btn btn-lg inspect-record"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5M16 12a4 4 0 1 1-8 0a4 4 0 1 1 8 0Z"/></svg>Inspect frame</button>
+<button type="button" aria-haspopup="dialog" aria-controls="sample-data" class="btn btn-lg inspect-record" id="inspect-data" hidden><span aria-hidden="true">&lt;/&gt;</span>Inspect the data</button>
         </div>
         <img class="badge" src="/assets/badges/nvidia-inception-program-badge.svg" alt="Member of the NVIDIA Inception Program" width="195" height="84" />
-        <p class="fine">Sample session shown is simulated.</p>
+        <p class="fine" id="fine-print" data-voice="Simulated banking call. Consent and review tags are illustrative. The evaluation covers the full scenario.">Simulated task with a scripted evaluation. Motion and depth are estimates.</p>
       </div>
 
-      <div class="player" id="player" role="region" aria-label="Sample session player: a simulated banking call replayed with captions, waveforms and tool calls">
-        <div class="pl-head">
-          <span class="mono pl-title">Session 52918 · Banking · Duplicate charge</span>
-          <span class="rec mono"><i></i><span id="recMode">Replay</span> <b id="recT">00:29.6</b></span>
-        </div>
-        <div class="tiles" id="tiles">
-          <figure class="tile" data-sp="customer">
-            <video id="vCust" muted playsinline autoplay preload="auto" width="960" height="540" poster="/assets/duplex/img/customer-poster.jpg" aria-hidden="true" tabindex="-1">
-              <source src="/assets/duplex/media/customer-loop.mp4" type="video/mp4" />
-            </video>
-            <canvas class="mesh" aria-hidden="true"></canvas>
-            <div class="cap cap-c" aria-hidden="true"></div>
-            <figcaption class="who"><i class="sw sw-c"></i>Customer</figcaption>
-          </figure>
-          <figure class="tile" data-sp="agent">
-            <video id="vAgent" muted playsinline autoplay preload="auto" width="960" height="540" poster="/assets/duplex/img/agent-poster.jpg" aria-hidden="true" tabindex="-1">
-              <source src="/assets/duplex/media/agent-loop.mp4" type="video/mp4" />
-            </video>
-            <canvas class="mesh" aria-hidden="true"></canvas>
-            <div class="cap cap-a" aria-hidden="true"></div>
-            <figcaption class="who"><i class="sw sw-a"></i>Jordan, card services</figcaption>
-          </figure>
-        </div>
-        <div class="pl-body">
-          <div class="lanes">
-            <canvas id="waves" aria-hidden="true"></canvas>
-          </div>
-          <div class="tools" id="tools">
-            <div class="tools-h"><span>Tool calls</span><span class="mono" id="toolN">1 / 5</span></div>
-            <ol class="tool-list" id="toolList"></ol>
-            <div class="es" id="endState">
-              <div class="es-l"><span class="es-k">End state</span><span class="es-v" id="esV">checked when the call ends</span></div>
-              <span class="pill mono" id="esPill">…</span>
+      <figure class="player is-physical" id="player" tabindex="-1" aria-label="Metari sample viewer">
+        <div class="modes" role="tablist" aria-label="Sample type">
+<button type="button" role="tab" id="voice-tab" aria-controls="bank" aria-selected="false" tabindex="-1"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 10v4m4-8v12m5-15v18m5-14v10m4-7v4"/></svg>Voice + video</button>
+<button type="button" role="tab" id="physical-tab" aria-controls="kitchen" aria-selected="true"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7Zm0 20V12L3 7m9 5 9-5"/></svg>Physical AI</button>
+</div>
+<div id="kitchen" role="tabpanel" aria-labelledby="physical-tab">
+<video id="physical-video" controls width="1280" height="1280" muted loop playsinline webkit-playsinline disablepictureinpicture preload="metadata" poster="/assets/metari-replay/media/physical.jpg" aria-label="Simulated kitchen task. The instruction is to slice the tomato into rounds. Hand positions and depth are estimated. The scripted evaluation passes because round slices are visible."><source src="/assets/metari-replay/media/physical.mp4" type="video/mp4"><source src="/assets/metari-replay/media/physical.webm" type="video/webm"></video></div>
+<div role="tabpanel" aria-labelledby="voice-tab" id="bank" hidden><video id="preview" poster="/assets/metari-replay/media/voice.jpg" width="1280" height="1280" muted loop playsinline webkit-playsinline disablepictureinpicture preload="none" aria-label="Silent banking replay with facial meshes, separate waveforms, captions and tool activity" aria-describedby="description"><source src="/assets/metari-replay/media/voice.mp4" type="video/mp4"><source src="/assets/metari-replay/media/voice.webm" type="video/webm">This browser cannot display the sample video.</video></div>
+        <figcaption>
+          <div class="playbar" id="controls" hidden>
+            <button type="button" class="toggle" aria-controls="preview" id="play-toggle" aria-label="Play silent replay">
+              <svg aria-hidden="true" viewBox="0 0 20 20" width="16" height="16" fill="currentColor"><path class="play-shape" d="M5 3.72Q5 2.25 6.35 3L16.57 9.24Q17.8 10 16.57 10.76L6.35 17Q5 17.75 5 16.28Z"/><path class="pause-shape" d="M4 3h4v14H4zM12 3h4v14h-4z"/></svg>
+              <span id="toggle-text">Play</span>
+            </button>
+            <button id="hear-instruction" type="button" aria-controls="physical-video" title="Replay the instruction with sound">
+              <svg viewBox="0 0 24 24" aria-hidden="true" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h4l5-4v14l-5-4H3Z"/><path class="sound" d="M16 8a6 6 0 0 1 0 8m3-11a10 10 0 0 1 0 14"/><path class="stop" d="m16 10 5 5m0-5-5 5"/></svg>
+              <span id="prompt-name">Hear instruction</span>
+            </button>
+            <div class="rail">
+              <progress id="position" max="100" value="0" aria-hidden="true"></progress>
+              <input type="range" aria-label="Clip position in seconds" id="seek" min="0" value="0" max="20" step="0.01" aria-controls="preview">
             </div>
+            <span class="clock mono" aria-hidden="true"><span class="clip-label">Clip </span><span id="current">0:00</span><span class="slash">/</span><span id="total">0:20</span></span>
           </div>
-        </div>
-        <p class="pl-foot">One session, every track on the same clock. Tool calls are marked on the agent lane.</p>
-      </div>
+          <p class="problem" id="problem" role="status" hidden></p>
+          <p id="description" hidden class="sr-only">Silent simulation of a duplicate card charge. The opening interruption plays at quarter speed, then the conversation replays at normal speed. The customer and agent appear above their tracked face meshes. Separate waveforms show each voice. A transaction lookup returns two matching charges. The customer says, “Okay. Two charges for $86.40.” The agent begins, “I see a charge at Harbor Coffee and…” The two speakers overlap for 400 milliseconds as the customer interrupts, “No, no. It's Bay Street Grill. Same amount, twice.” An amber cue shows the corrected restaurant. It turns mint when the agent repeats the name. The agent replies, “Right, Bay Street Grill. I see both. Want me to flag the second one?” The final card scores the full simulated call. The customer authorizes the action after this excerpt.</p>
+        </figcaption>
+      </figure>
     </div>
   </div>
   <div class="wrap">
@@ -126,7 +118,7 @@
       <a class="door" href="#contact" data-inquiry="Request the sample set"><b>Buy data</b><span>Samples and the datasheet for voice, video and physical sessions.</span></a>
       <a class="door" href="#contact" data-inquiry="Run evals on my agent"><b>Run evals</b><span>Your voice agent scored on our scenarios, tool calls and end state included.</span></a>
       <a class="door" href="/earn/"><b>Earn by recording</b><span>For customer service agents, hospitality professionals, video support agents and callers.</span></a>
-      <a class="door" href="#contact" data-inquiry="Data partner"><b>Partner your data</b><span>Recorded service calls with consent in place, licensed with you.</span></a>
+      <a class="door" href="#contact" aria-controls="partner-note" data-partner aria-haspopup="dialog"><b>Partner your data</b><span>License service calls, enterprise data or footage of hands-on work in kitchens, skilled trades and warehouses.</span></a>
     </nav>
   </div>
 </section>
@@ -430,7 +422,7 @@
 <!-- 11 · DATA PARTNERS -->
 <section class="partners" id="partners">
   <div class="partners-in">
-    <p><b>Hold operational data? Become a data partner.</b> If your business records service calls or physical work with consent in place, we can help you license it.</p>
+    <p><b>Hold operational data? Become a data partner.</b> We can help you license service calls, enterprise data and footage of hands-on work with the right permissions in place.</p>
     <a href="#contact" class="btn" data-inquiry="Data partner">Talk to us</a>
   </div>
 </section>
@@ -440,8 +432,10 @@
   <div class="c-bg" aria-hidden="true"><img src="/assets/duplex/img/capture-studio.webp" alt="" width="1400" height="783" loading="lazy" decoding="async" /></div>
   <div class="wrap contact-in">
     <div class="c-copy">
-      <h2 class="h2">Tell us where your <span class="mint">model breaks.</span></h2>
-      <p class="sub">We script it, capture both sides, score it and send you a sample.</p>
+      <h2 class="h2" data-partner-copy hidden>Partner <span class="mint">your data.</span></h2>
+      <p class="sub" data-partner-copy hidden>Tell us what you collect and what permissions you have. We’ll discuss licensing options with you.</p>
+      <h2 class="h2" data-buyer-copy>Tell us where your <span class="mint">model breaks.</span></h2>
+      <p class="sub" data-buyer-copy>We script it, capture both sides, score it and send you a sample.</p>
       <p class="fine">Prefer email? <a href="mailto:steve@metari.io?subject=Metari%20sample%20request">steve@metari.io</a></p>
     </div>
     <form class="cform" id="contactForm">
@@ -461,11 +455,12 @@
           <option>Other</option>
         </select>
       </label>
-      <label><span class="lbl">What does your model get wrong?</span><textarea name="message" rows="4"></textarea></label>
+      <label><span class="lbl" id="message-label">What does your model get wrong?</span><textarea name="message" rows="4"></textarea></label>
       <fieldset class="cf-checks"><legend class="lbl">Data types</legend>
         <label><input type="checkbox" name="data_types" value="Voice" /> Voice</label>
         <label><input type="checkbox" name="data_types" value="Video" /> Video</label>
         <label><input type="checkbox" name="data_types" value="Physical" /> Physical</label>
+        <label><input type="checkbox" name="data_types" value="Enterprise data" /> Enterprise data</label>
       </fieldset>
       <input type="hidden" name="access_key" value="ce61b6e3-f8da-4310-b61c-d4c707aed26b" />
       <input type="hidden" name="subject" value="New Metari inquiry via metari.io" />
@@ -496,9 +491,191 @@
   </div>
 </footer>
 
+<dialog id="partner-note" aria-labelledby="notice-title" aria-describedby="notice-copy">
+  <div class="partner-title">
+    <h2 id="notice-title">Partner your data</h2>
+    <button type="button" id="close-note" aria-label="Close partner options" autofocus>
+      <svg viewBox="0 0 24 24" width="19" height="19" aria-hidden="true"><path d="M5 5 19 19M5 19 19 5" fill="none" stroke="currentColor" stroke-width="1.7"/></svg>
+    </button>
+  </div>
+  <p id="notice-copy">Explore the types of data your team can license with permission.</p>
+  <div id="partner-picker">
+    <details name="category"><summary>Service calls</summary><div>Consented voice and video calls with transcripts, tool activity and verified resolutions.
+      <a class="textlink" href="#contact" data-inquiry="Data partner" data-category="Voice">Discuss service calls <span aria-hidden="true">→</span></a></div></details>
+    <details name="category"><summary>Physical AI</summary><div>Recordings of kitchen prep, field repairs, skilled trades and warehouse tasks, paired with instructions and outcomes.
+      <a class="textlink" href="#contact" data-inquiry="Data partner" data-category="Physical">Discuss Physical AI <span aria-hidden="true">→</span></a></div></details>
+    <details name="category"><summary>Enterprise data</summary><div>Support tickets, business documents, workflow logs and decisions paired with their outcomes.
+      <a class="textlink" href="#contact" data-inquiry="Data partner" data-category="Enterprise data">Discuss enterprise data <span aria-hidden="true">→</span></a></div></details>
+    <small>Tell us about your data. Please leave out personal information and confidential records.</small>
+  </div>
+  <a class="btn btn-primary" href="#contact" data-inquiry="Data partner" id="contact-partner">Talk to us</a>
+</dialog>
+
+<dialog id="sample-data" aria-labelledby="sd-title" aria-describedby="sd-about">
+ <div class="sd-top">
+  <div><span class="sd-tag">SIMULATION &nbsp; / &nbsp; 52918</span><h2 id="sd-title">Inside an interruption</h2></div>
+  <form method="dialog"><button type="submit" aria-label="Close data sample" autofocus><svg viewBox="0 0 24 24" aria-hidden="true" width="19" height="19"><path d="M5 5L19 19M19 5L5 19" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg></button></form>
+ </div>
+ <div class="sd-main">
+  <p id="sd-about">This sample uses timestamps from the full simulated call. The hero clock shows elapsed video time.</p>
+  <section class="sd-chart" aria-label="Audio levels and estimated face geometry from the simulated call">
+   <div class="sd-time"><strong>00:29.200</strong><span>Frame 876 · 30 fps</span></div>
+   <div class="sd-row sd-label"><span>Speaker</span><span>28.4–30.0 s</span><span>RMS level</span><span>Lip gap</span></div>
+   <div class="sd-row sd-customer">
+  <b class="sd-who">Customer</b>
+  <svg class="sd-wave" viewBox="0 0 320 40" preserveAspectRatio="none" role="img" aria-label="Customer waveform from 28.4 to 30 seconds. The cursor is at 29.2 seconds.">
+    <rect x="140" y="0" width="80" height="40" fill="#f2c94c" fill-opacity=".14"/>
+    <path d="M0 20H320" stroke="currentColor" stroke-opacity=".36"/>
+    <path d="M2 20.0V20.0M6 20.0V20.0M10 20.0V20.0M14 20.0V20.0M18 20.0V20.0M22 20.0V20.0M26 20.0V20.0M30 20.0V20.0M34 20.0V20.0M38 20.0V20.0M42 20.0V20.0M46 20.0V20.0M50 20.0V20.0M54 20.0V20.0M58 20.0V20.0M62 20.0V20.0M66 20.0V20.0M70 20.0V20.0M74 20.0V20.0M78 20.0V20.0M82 20.0V20.0M86 20.0V20.0M90 20.0V20.0M94 20.0V20.0M98 20.0V20.0M102 20.0V20.0M106 20.0V20.0M110 20.0V20.0M114 20.0V20.0M118 20.0V20.0M122 20.0V20.0M126 20.0V20.0M130 20.0V20.0M134 20.0V20.0M138 20.0V20.0M142 16.3V23.7M146 13.3V26.7M150 9.8V30.2M154 7.9V32.1M158 8.1V31.9M162 3.3V36.7M166 4.2V35.8M170 3.1V36.9M174 2.6V37.4M178 2.7V37.3M182 10.0V30.0M186 1.3V38.7M190 1.0V39.0M194 1.0V39.0M198 5.8V34.2M202 11.7V28.3M206 13.4V26.6M210 15.9V24.1M214 16.8V23.2M218 18.2V21.8M222 19.2V20.8M226 19.9V20.1M230 20.0V20.0M234 20.0V20.0M238 20.0V20.0M242 20.0V20.0M246 20.0V20.0M250 20.0V20.0M254 20.0V20.0M258 20.0V20.0M262 20.0V20.0M266 12.3V27.7M270 4.7V35.3M274 3.0V37.0M278 3.1V36.9M282 6.4V33.6M286 16.7V23.3M290 18.9V21.1M294 19.6V20.4M298 19.2V20.8M302 18.4V21.6M306 18.2V21.8M310 17.2V22.8M314 17.0V23.0M318 17.1V22.9" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/>
+    <path d="M160 0V40" stroke="#fff" stroke-width="1.6"/>
+  </svg>
+  <span class="sd-value">−14.2 <small>dBFS</small></span>
+  <span class="sd-value">15.9 <small>px</small></span>
+ </div><div class="sd-row sd-agent">
+  <b class="sd-who">Agent</b>
+  <svg class="sd-wave" viewBox="0 0 320 40" preserveAspectRatio="none" role="img" aria-label="Agent waveform from 28.4 to 30 seconds. The cursor is at 29.2 seconds.">
+    <rect x="140" y="0" width="80" height="40" fill="#f2c94c" fill-opacity=".14"/>
+    <path d="M0 20H320" stroke="currentColor" stroke-opacity=".36"/>
+    <path d="M2 15.2V24.8M6 15.1V24.9M10 14.4V25.6M14 13.3V26.7M18 16.8V23.2M22 16.3V23.7M26 15.9V24.1M30 11.6V28.4M34 7.9V32.1M38 1.0V39.0M42 1.0V39.0M46 1.0V39.0M50 1.0V39.0M54 2.4V37.6M58 5.8V34.2M62 11.3V28.7M66 12.5V27.5M70 15.2V24.8M74 16.2V23.8M78 16.1V23.9M82 15.5V24.5M86 16.6V23.4M90 11.8V28.2M94 10.5V29.5M98 11.6V28.4M102 11.5V28.5M106 11.6V28.4M110 11.3V28.7M114 10.4V29.6M118 10.0V30.0M122 9.6V30.4M126 11.1V28.9M130 9.0V31.0M134 10.4V29.6M138 13.5V26.5M142 14.4V25.6M146 13.8V26.2M150 13.9V26.1M154 13.1V26.9M158 10.6V29.4M162 9.1V30.9M166 9.1V30.9M170 10.0V30.0M174 8.0V32.0M178 8.4V31.6M182 8.3V31.7M186 7.6V32.4M190 8.7V31.3M194 8.9V31.1M198 10.1V29.9M202 10.7V29.3M206 14.2V25.8M210 12.0V28.0M214 12.0V28.0M218 17.5V22.5M222 20.0V20.0M226 20.0V20.0M230 20.0V20.0M234 20.0V20.0M238 20.0V20.0M242 20.0V20.0M246 20.0V20.0M250 20.0V20.0M254 20.0V20.0M258 20.0V20.0M262 20.0V20.0M266 20.0V20.0M270 20.0V20.0M274 20.0V20.0M278 20.0V20.0M282 20.0V20.0M286 20.0V20.0M290 20.0V20.0M294 20.0V20.0M298 20.0V20.0M302 20.0V20.0M306 20.0V20.0M310 20.0V20.0M314 20.0V20.0M318 20.0V20.0" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round"/>
+    <path d="M160 0V40" stroke="#fff" stroke-width="1.6"/>
+  </svg>
+  <span class="sd-value">−21.3 <small>dBFS</small></span>
+  <span class="sd-value">18.6 <small>px</small></span>
+ </div>
+   <div class="sd-method"><b>478 estimated XYZ points per face</b><br>Lip gap uses landmarks 13 and 14 in the 960 × 540 camera frame. Audio levels use 20 ms centered on the white line, one 48 kHz track per speaker.</div>
+  </section>
+  <h3>Scenario timeline</h3>
+  <ol>
+   <li><span class="sd-timestamp">00:24.940</span><div><code>lookup_transactions</code><p>Two matching Bay Street Grill charges of $86.40 each.</p></div></li>
+   <li class="sd-overlap"><span class="sd-timestamp">00:29.100</span><div><b>400 ms of labeled overlap</b><p>The customer corrects the merchant. The agent yields at 00:29.500.</p></div></li>
+   <li><span class="sd-timestamp">00:33.900</span><div><b>Agent recovery</b><p>“Right, Bay Street Grill. I see both.”</p></div></li>
+   <li><span class="sd-timestamp">00:38.950</span><div><b>Customer approval</b><p>After the excerpt, the customer authorizes the action.</p></div></li>
+   <li><span class="sd-timestamp">00:42.250</span><div><b>Simulated flag complete</b><p>The second $86.40 charge is flagged in the scenario.</p></div></li>
+  </ol>
+  <details><summary>View sample JSON</summary><pre tabindex="0" aria-label="Single example record">{
+  "session_id": "52918",
+  "simulated": true,
+  "time_ms": 29200,
+  "frame_index": 876,
+  "fps": 30,
+  "audio_window_ms": [
+    29190,
+    29210
+  ],
+  "sample_rate_hz": 48000,
+  "source_size_px": [
+    960,
+    540
+  ],
+  "lip_gap_landmarks": [
+    13,
+    14
+  ],
+  "channels": {
+    "customer": {
+      "rms_dbfs": -14.2,
+      "estimated_xyz_count": 478,
+      "lip_gap_px": 15.9
+    },
+    "agent": {
+      "rms_dbfs": -21.3,
+      "estimated_xyz_count": 478,
+      "lip_gap_px": 18.6
+    }
+  },
+  "scenario_labels": {
+    "overlap": {
+      "id": "E017",
+      "start_ms": 29100,
+      "end_ms": 29500,
+      "initiator": "customer",
+      "yield_ms": 400
+    },
+    "tool": {
+      "name": "lookup_transactions",
+      "start_ms": 23900,
+      "completed_ms": 24940,
+      "merchant": "Bay Street Grill",
+      "matching_charges_usd": [
+        86.4,
+        86.4
+      ]
+    },
+    "later_recovery": {
+      "utterance_id": "B11",
+      "start_ms": 33900,
+      "text": "Right, Bay Street Grill. I see both. Want me to flag the second one?"
+    }
+  }
+}</pre></details>
+ </div>
+</dialog>
+
+<dialog id="inspect-motion" aria-labelledby="mi-title" aria-describedby="mi-note">
+<header class="mi-top"><div><div class="mi-lab">KITCHEN PREP &nbsp; / &nbsp; SIMULATION</div><h2 id="mi-title">Frame inspector</h2></div>
+<button type="button" id="mi-close" class="mi-key" aria-label="Close inspector" autofocus><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5 19 19M5 19 19 5"/></svg></button></header>
+<p hidden id="mi-status" role="status"></p>
+<div class="mi-body" hidden>
+ <div class="mi-controller">
+  <div class="mi-step">
+   <button class="mi-key" id="mi-prev" aria-label="Previous source frame"><svg viewBox="0 0 24 24"><path d="M5 5v14m13-13-9 6 9 6z"/></svg></button>
+   <div class="mi-frame" aria-live="polite" aria-atomic="true"><strong id="mi-index"></strong><span> / 121</span></div>
+   <button class="mi-key" id="mi-next" aria-label="Next source frame"><svg viewBox="0 0 24 24"><path d="M19 5v14M6 6l9 6-9 6z"/></svg></button>
+  </div>
+  <input type="range" min="1" max="121" value="1" step="1" id="mi-seek" aria-label="Source frame">
+  <div class="mi-stamp"><strong id="mi-clock"></strong><small>Source · 24 fps</small></div>
+ </div>
+ <div class="mi-panels">
+  <section>
+   <header class="mi-camera"><b>Camera view</b><span id="mi-phase"></span></header>
+   <canvas width="960" height="540" id="mi-rgb" aria-label="Original camera frame with estimated wrist and knife tip markers" role="img"></canvas>
+  </section>
+  <section>
+   <header class="mi-views">
+    <button class="mi-view" type="button" id="mi-depth-switch" aria-controls="mi-depth" aria-pressed="true">Depth</button>
+    <button class="mi-view" type="button" id="mi-hands-switch" aria-controls="mi-hands" aria-pressed="false">3D hands</button>
+    <button class="mi-view" type="button" id="mi-data-switch" aria-controls="mi-data-panel" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M3 14.5h18M10 9v11"/></svg>Frame data</button>
+    <span id="mi-depth-legend">Far<i aria-hidden="true"></i>Near</span>
+    <button id="mi-reset" type="button" hidden>Reset view</button>
+   </header>
+   <canvas width="960" height="540" id="mi-depth" role="img" aria-label="Estimated relative depth from the same frame. Dark blue is farther and light green is closer."></canvas>
+   <canvas width="960" height="540" id="mi-hands" tabindex="0" aria-label="Estimated hand poses. Drag or use arrow keys to rotate. Home resets the view." hidden></canvas>
+   <div id="mi-data-panel" hidden>
+    <table aria-label="Selected frame coordinates in pixels and how each point was located">
+     <thead><tr><th scope="col">Marker</th><th scope="col">X (px)</th><th scope="col">Y (px)</th><th scope="col">Method</th></tr></thead>
+     <tbody class="mi-rows">
+      <tr><th scope="row" class="mi-left"><i></i>Left wrist</th><td id="mi-lx"></td><td id="mi-ly"></td><td>Estimated</td></tr>
+      <tr><th scope="row" class="mi-right"><i></i>Right wrist</th><td id="mi-rx"></td><td id="mi-ry"></td><td>Estimated</td></tr>
+      <tr><th scope="row" class="mi-tip"><i></i>Knife tip</th><td id="mi-kx"></td><td id="mi-ky"></td><td id="mi-tip-method"></td></tr>
+     </tbody>
+    </table>
+    <p id="mi-tip-explain"></p>
+   </div>
+  </section>
+ </div>
+ <div class="mi-track" id="mi-track">
+  <div class="mi-left"><b><i></i>Left wrist</b><span id="mi-L"></span></div>
+  <div class="mi-right"><b><i></i>Right wrist</b><span id="mi-R"></span></div>
+  <div class="mi-tip"><b><i></i>Knife tip</b><span id="mi-K"></span></div>
+ </div>
+ <div id="mi-file" hidden>
+   <div><b id="mi-summary"></b><p>Time, action and markers</p></div>
+   <button type="button" class="btn btn-primary" id="mi-copy"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M15 5V4a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v11a1 1 0 0 0 1 1h.5"/></svg><span id="mi-label" aria-live="polite">Copy frame JSON</span></button>
+   <div id="mi-manual" hidden><label for="mi-code">Copy the selected text</label><textarea id="mi-code" spellcheck="false" readonly rows="7" wrap="off"></textarea></div>
+ </div>
+ <div id="mi-task">
+   <div><span class="mi-label">Instruction</span><span>Slice the tomato into rounds.</span></div>
+   <button type="button" id="mi-outcome">See outcome <span aria-hidden="true">→</span></button>
+   <span id="mi-result" hidden>Round slices visible <strong>PASS</strong></span>
+ </div>
+ <div class="mi-info" id="mi-note"><p id="mi-extra"></p><p id="mi-base">Simulated video. Estimated motion and depth. No glove or robot sensor data.</p></div>
+ </div>
+</dialog>
+
 <!-- Vercel Web Analytics -->
 <script defer src="/_vercel/insights/script.js"></script>
 <script src="/assets/duplex/loop.js?v=1" defer></script>
 <script src="/assets/duplex/home.js?v=7" defer></script>
+<script src="/assets/metari-replay/studio.js" defer></script>
 </body>
 </html>
