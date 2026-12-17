@@ -112,12 +112,15 @@
   position(0);
   const controller=new AbortController(),alarm=setTimeout(()=>controller.abort(),9000);
   try{
-   const [reply,poses]=await Promise.all([
+   const [reply,poses,source]=await Promise.all([
     fetch('/api/kitchen-task?target='+target,{cache:'no-store',credentials:'omit',signal:controller.signal}),
-    import('./poses.js')
+    import('./poses.js'), import('./read-motion.js')
    ]);
    if(!reply.ok)throw Error('Endpoint unavailable');
-   const d=await reply.json();
+   const outcome=await reply.json();
+   const trace=source.readAnnotations();
+   if(!trace||outcome.episode!=='kitchen_prep_0418'||outcome.frame!==trace.frameCount)throw Error('Mismatched episode');
+   const d={...outcome,...trace};
    if(serial!==request)return;
    if(d.tool!=='evaluate_cut'||d.basis!=='scripted'||d.target!==goal||d.observed!=='rounds'||d.fps!==rate||
       d.frameCount!==121||d.frames.length!==121||!Array.isArray(d.strokes)||poses.default.length!==121||
