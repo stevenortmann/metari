@@ -295,7 +295,7 @@ function peakMax(arr, rate, t0, t1){
 /* ---------- 1. HERO SESSION PLAYER ---------- */
 function initHero(S){
   var vC = $('#vCust'), vA = $('#vAgent'); if(!vC || !vA) return;
-  var cv = $('#waves'), recT = $('#recT'), list = $('#toolList'), toolN = $('#toolN');
+  var cv = $('#waves'), recT = $('#recT'), recMode = $('#recMode'), list = $('#toolList'), toolN = $('#toolN');
   var es = $('#endState'), esV = $('#esV'), esPill = $('#esPill');
   var tiles = { customer: $('.tile[data-sp="customer"]'), agent: $('.tile[data-sp="agent"]') };
   var caps = { customer: $('.cap-c'), agent: $('.cap-a') };
@@ -321,17 +321,26 @@ function initHero(S){
   }
 
   function renderTools(t, final){
-    var ms = t*1000, sig = '', n = 0, html = '';
-    S.tools.forEach(function(tl){
+    var ms = t*1000, sig = '', n = 0;
+    S.tools.forEach(function(tl, i){
       var st = final ? 'done' : ms < tl.start_ms ? 'hide' : ms < tl.start_ms + tl.latency_ms ? 'run' : 'done';
       sig += st[0];
       if(st === 'hide') return;
       n++;
-      html += '<li class="tc ' + st + '"><div class="tc-call">' + esc(tl.name + '(' + argStr(tl.arguments) + ')') + '</div>' +
+      // Keep completed rows mounted so their entrance animation doesn't replay.
+      if(toolSig[i] === st[0]) return;
+      var row = list.children[n-1] || document.createElement('li');
+      row.className = 'tc ' + st;
+      row.innerHTML = '<div class="tc-call">' + esc(tl.name + '(' + argStr(tl.arguments) + ')') + '</div>' +
         '<div class="tc-row"><span class="tc-res">' + (st === 'run' ? 'running…' : '<b>→</b>' + esc(tl.result)) + '</span>' +
-        '<span class="tc-meta">' + fmtCall(tl.start_ms) + '<br>' + (st === 'done' ? tl.latency_ms + ' ms' : '&nbsp;') + '</span></div></li>';
+        '<span class="tc-meta">' + fmtCall(tl.start_ms) + '<br>' + (st === 'done' ? tl.latency_ms + ' ms' : '&nbsp;') + '</span></div>';
+      if(!row.parentNode) list.appendChild(row);
     });
-    if(sig !== toolSig){ toolSig = sig; list.innerHTML = html; toolN.textContent = n + ' / ' + S.tools.length; list.scrollTop = list.scrollHeight; list.classList.toggle('ovf', list.scrollHeight > list.clientHeight + 1); }
+    if(sig !== toolSig){
+      while(list.children.length > n) list.lastElementChild.remove();
+      toolSig = sig; toolN.textContent = n + ' / ' + S.tools.length;
+      list.scrollTop = list.scrollHeight; list.classList.toggle('ovf', list.scrollHeight > list.clientHeight + 1);
+    }
     var done = final || ms >= ES.check_ms;
     if(done !== esDone){
       esDone = done;
@@ -369,7 +378,13 @@ function initHero(S){
       { sp:'customer', label:'Customer', col:C.cust, y: 74*k, ly: 40*k },
       { sp:'agent',    label:'Agent',    col:C.agent, y: 142*k, ly: 108*k }
     ];
-    var hh = 23*k, step = W < 420 ? 3 : 3, bw = 2;
+    if(w <= 0) return;
+    var hh = 23*k, bw = 2;
+    // Group samples on the recording clock. Each bar keeps its height and
+    // moves with the same fractional x offset as the markers and tool dots.
+    var samples = Math.max(1, Math.round(3*SPAN*RATE/w));
+    var first = Math.max(0, Math.floor(tA*RATE/samples)*samples);
+    var end = Math.ceil((tA + SPAN)*RATE);
     // overlap band(s)
     inter.forEach(function(ev){
       var a = X(ev.start_ms/1000), b = X(ev.end_ms/1000);
@@ -392,15 +407,18 @@ function initHero(S){
       // silence line
       ctx.fillStyle = rgba(L.col, 0.35); ctx.fillRect(x0, L.y - 0.5, w, 1);
       var arr = WF[L.sp];
-      for(var px = x0; px < x1; px += step){
-        var s0 = tA + (px - x0)/w*SPAN, s1 = s0 + step/w*SPAN;
-        if(s1 < 0 || s0 > 60) continue;
-        var p = peakMax(arr, RATE, s0, s1);
+      ctx.fillStyle = L.col;
+      for(var i = first; i < end && i < arr.length; i += samples){
+        var p = 0, stop = Math.min(i + samples, arr.length);
+        for(var j = i; j < stop; j++) p = Math.max(p, arr[j]);
         if(p < 0.015) continue;
-        var h = Math.max(1, p*hh);
-        ctx.fillStyle = s0 <= t ? L.col : rgba(L.col, 0.32);
-        ctx.fillRect(px, L.y - h, bw, h*2);
+        var h = Math.max(1, p*hh), x = X((i + stop)/(2*RATE));
+        var left = Math.max(x0, x - bw/2), right = Math.min(x1, x + bw/2);
+        if(right <= left) continue;
+        ctx.globalAlpha = 0.32 + 0.68*clamp((X(t) - x)/bw + 0.5, 0, 1);
+        ctx.fillRect(left, L.y - h, right - left, h*2);
       }
+      ctx.globalAlpha = 1;
     });
     // tool dots on the agent lane
     var dy = lanes[1].y + hh + 18*k;
@@ -421,20 +439,23 @@ function initHero(S){
 
   function render(){
     var t = callTime();
-    var tv = mode === 'hold' ? frozenT : t;              // faces and audio stay on the frozen last frame during the hold
-    recT.textContent = fmtRec(t);
+    var tv = mode === 'hold' ? frozenT : t;              // the video excerpt ends before the final account check
+    var time = fmtRec(t);
+    if(recT.textContent !== time) recT.textContent = time;
     renderTools(t, false);           // the still at 00:29.6 shows only what had happened by then
     renderCaps(tv);
-    if(visible) drawWaves(tv);
+    if(visible) drawWaves(t);
   }
 
   function enterHold(){
     if(mode === 'hold') return;
     mode = 'hold'; frozenT = L0 + Math.min(vC.duration || 26, vC.currentTime || 26); holdStart = performance.now();
+    if(recMode) recMode.textContent = 'Review';
     vC.pause(); vA.pause();
   }
   function restart(){
     mode = 'play'; toolSig = ''; esDone = null; rvfcT = null;
+    if(recMode) recMode.textContent = 'Replay';
     try{ vC.currentTime = 0; vA.currentTime = 0; }catch(e){}
     var p1 = vC.play(), p2 = vA.play();
     if(p1 && p1.catch) p1.catch(function(err){ if(err && err.name === 'NotAllowedError') goStatic(); });
