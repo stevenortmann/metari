@@ -4,11 +4,11 @@ const byId=id=>document.getElementById(id);
 const tabs=[...byId('player').querySelectorAll('[role=tab]')], clips=[byId('physical-video')],inspection=byId('inspect-motion');
 const movie=byId('preview'), all=[...clips,movie], note=byId('partner-note'), sample=byId('sample-data'), launch=byId('inspect-data'), toggle=byId('play-toggle'), seek=byId('seek'), controls=byId('controls'), problem=byId('problem');
 const motion=matchMedia('(prefers-reduced-motion: reduce)');
-let physical=true, requested=!motion.matches, visible=!('IntersectionObserver' in window), pending=0, ticket=0;
+let physical=false, requested=!motion.matches, visible=!('IntersectionObserver' in window), pending=0, ticket=0;
 const current=()=>physical?clips:[movie];
 const master=()=>current()[0];
-const headline=byId('lede').dataset.voice, fine=byId('fine-print').dataset.voice;
-const taskCopy=byId('lede').textContent,taskFine=byId('fine-print').textContent;
+const headline=byId('lede').textContent, fine=byId('fine-print').textContent;
+const taskCopy=byId('lede').dataset.physical,taskFine=byId('fine-print').dataset.physical;
 const clock=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
 const promptButton=byId('hear-instruction');
 function sound(on){
@@ -366,7 +366,7 @@ watch(motion,()=>{requested=!motion.matches;sync();});
 controls.hidden=false;
 
 clips[0].controls=false;
-selectTab(1);
+selectTab(0);
 
 // Keep the existing data partner inquiry and data_types fields on the contact form.
 const inquiry=byId('inquirySelect'), form=byId('contactForm'), messageLabel=byId('message-label');
